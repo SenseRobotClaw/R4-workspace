@@ -7,6 +7,7 @@
 | 只读 App，需要现场专项验收 | 只读快速验证 | `./r4 deploy --verify --serial SERIAL --app APP.ipk --sha256 SHA256` |
 | 运动 App，已有获批平台适配器和兼容清单 | 受控部署 | `./r4 deploy --adapter ADAPTER --target TARGET --app APP.ipk --sha256 SHA256 --apply` |
 | 运动 App，只有 USB ADB 开发机 | **当前无正式一键入口** | 按[开发机运行运动 App](run-motion-app.md)执行受控手工步骤；不要调用 verify_device.py 的内部函数 |
+| 安装后要在桌面保留、重启后还能打开 | Launcher 持久交付 | 见[登记、兼容包与重启验收](launcher-delivery.md)；当前无通用一键登记命令 |
 | 没有设备，只做开发或文档核对 | 本地检查/预览 | `./r4 check APP`、`./r4 preview APP`、`./r4 verify-docs APP` |
 | profiles 为空，或没有批准的签名发行配置 | 尚未配置正式平台部署 | 不猜适配器和版本，不把空清单当下载问题；开发机调试与正式发行分开处理 |
 
@@ -37,7 +38,7 @@
 | `preflight --target <id>` | 轻量只读查询并返回 JSON。字段为 `deviceId`、`model`、`architecture`、`state`、`busy`、`outcomeUnknown`、`otherController`。可返回可靠的 `bootId` 和 `platformGeneration`。外部安装改变平台组件时必须改变平台代次。 |
 | `inspect --target <id>` | 返回相同设备字段及完整的平台 `packages` 版本映射。 |
 | `sync --target <id> --manifest <file> --packages-dir <dir> --expected <JSON>` | 写入前复核预期身份、版本和设备守卫；以 Service、Plugins、Runtime 顺序执行受控同步并校验包版本、服务和插件状态。 |
-| `deploy-app --target <id> --app-ipk <file> --sha256 <hash> --expected <JSON>` | 写入前复核预期身份、版本和设备守卫，以及 App 所需的权限、能力和依赖。走受控安装并按产品策略登记 Launcher。 |
+| `deploy-app --target <id> --app-ipk <file> --sha256 <hash> --expected <JSON>` | 写入前复核预期身份、版本和设备守卫，以及 App 所需的权限、能力和依赖。走受控安装并按产品策略登记 Launcher；适配器须有实际登记实现和可核对回执，不能将本表要求视为已实现。 |
 
 写入操作成功返回退出码 0，失败返回非零。更新失败或更新后版本复核失败时，工作区暂停后续 App 安装。
 
@@ -59,3 +60,5 @@
 App 在任务结束时通过控制台发送一条 `R4_TASK_RESULT {"state":"blocked","code":"GRID_TRANSFER_UNAVAILABLE","timingsMs":{"total":7000}}`。工具只读取本次 App 版本和新 Runtime 会话的结果，收到后立即报告。运行状态空闲后停止验收会话，恢复原先的 Launcher 或停止状态。未知结果、超时或控制端改变时保留现场。默认等待结果最多 25 秒，按需使用 `--timeout` 调整。
 
 每阶段耗时写到 `.r4/logs/`。分别输出到任务结果和到恢复完成的时间。诊断导出到 `output/diagnostics/`。此流程使用现有设备组件。需要更新平台、Launcher 登记或验证实际机械臂取放时，按对应交付流程执行。
+
+桌面持久交付的包边界、源码范围、版本规则和完成标准见 [Launcher 持久交付](launcher-delivery.md)。`--verify` 不承担这项交付。

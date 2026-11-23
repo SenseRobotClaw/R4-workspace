@@ -1,6 +1,6 @@
 # 在已连接的 ADB 开发机运行运动 App
 
-**状态：受控手工调试流程，尚无正式一键 CLI。** 不依赖本机临时脚本，也不绕过只读 deploy --verify 的权限限制。Agent 负责以下技术操作；用户无需选择版本、查摘要或敲命令。正式 Launcher 子页交付仍按[平台部署](platform-deployment.md)和获批适配器执行。
+**状态：受控手工调试流程，尚无正式一键 CLI。** 不依赖本机临时脚本，也不绕过只读 deploy --verify 的权限限制。Agent 负责以下技术操作；用户无需选择版本、查摘要或敲命令。正式 Launcher 子页及重启保留交付按[Launcher 持久交付](launcher-delivery.md)和获批适配器执行。
 
 本页只读命令已于 2026-11-23 在样机逐条核对（`--status`、`opkg`、`ps`、`--validate`、`simulate_key` 存在性）；安装、Service 重启、启动和按键注入等写命令未在本次核对中重放，执行前仍按设备和会话守卫确认。命令中的占位参数必须由 Agent 从当前设备取得，不直接照抄。
 

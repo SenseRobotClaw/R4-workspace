@@ -29,3 +29,5 @@ SDK、类型和能力目录版本由 [平台锁](platform.lock.json) 固定。�
 App 修改后从工作区运行 `./r4 verify-docs apps/<app-id>`。该命令运行 App Node 测试并核对版本声明、打包脚本、当前验证摘要及本地 IPK；不证明新真机效果。见[文档事实源与升级清单](docs/reference/documentation.md)、[错误原文](docs/reference/errors.md)、[按键](docs/reference/keys.md)、[资源生命周期](docs/reference/lifecycle.md)。
 
 运动 App 只有 ADB 开发机时，按[受控运行与终态采集](docs/run-motion-app.md)操作。
+
+安装后需要桌面卡片及正常重启后保留，按 [Launcher 持久交付](docs/launcher-delivery.md) 执行。
