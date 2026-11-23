@@ -1,0 +1,41 @@
+schema_version: 1
+model_version: r4_v2
+simulation_only: true
+
+runtime:
+  timestep_s: 0.002
+  control_rate_hz: 100.0
+  joint_state_rate_hz: 50.0
+  command_timeout_s: {value: 15.0, units: s, status: provisional_simulation_only}
+  coordinate_pick_contact_search_m: {value: 0.002, units: m, status: provisional_simulation_only, source: user_authorized_visual_z_contact_search}
+  go_coordinate_pick_contact_search_m: {value: 0.003, units: m, status: provisional_simulation_only, source: go_4.7_mm_piece_height_simulation_contact_geometry}
+  grid_place_contact_search_m: {value: 0.0005, units: m, status: provisional_simulation_only, source: simulation_margin_above_0.00025_m_jtc_goal_tolerance}
+
+joints:
+  joint_1:
+    type: revolute
+    axis: [0.0, 0.0, 1.0]
+    limits: {lower: -0.593411945678, upper: 2.059488517353}
+    home: {value: 0.0, units: rad, source: CAD_zero_pose}
+    max_velocity: {value: 1.70, units: rad_s, status: provisional_simulation_only, source: path_tolerance_limited_4_86_times_baseline_simulation_speed}
+    max_acceleration: {value: 16.51, units: rad_s2, status: provisional_simulation_only, source: path_tolerance_limited_4_86_times_baseline_simulation_speed}
+    effort_limit: {value: 20.0, units: N_m, status: provisional_simulation_only}
+    position_tolerance: {value: 0.001, units: rad, status: provisional_simulation_only}
+  joint_2:
+    type: revolute
+    axis: [0.0, 0.0, 1.0]
+    limits: {lower: -3.019419605950, upper: 0.0}
+    home: {value: 0.0, units: rad, source: CAD_zero_pose}
+    max_velocity: {value: 2.10, units: rad_s, status: provisional_simulation_only, source: user_authorized_six_times_baseline_simulation_speed}
+    max_acceleration: {value: 25.20, units: rad_s2, status: provisional_simulation_only, source: user_authorized_six_times_baseline_simulation_speed}
+    effort_limit: {value: 15.0, units: N_m, status: provisional_simulation_only}
+    position_tolerance: {value: 0.001, units: rad, status: provisional_simulation_only}
+  tool_slide_joint:
+    type: prismatic
+    axis: [0.0, 0.0, 1.0]
+    limits: {lower: 0.0, upper: 0.0365}
+    home: {value: 0.0, units: m, source: CAD_highest_position}
+    max_velocity: {value: 0.12, units: m_s, status: provisional_simulation_only, source: user_authorized_six_times_baseline_simulation_speed}
+    max_acceleration: {value: 2.88, units: m_s2, status: provisional_simulation_only, source: user_authorized_six_times_baseline_simulation_speed}
+    effort_limit: {value: 50.0, units: N, status: provisional_simulation_only}
+    position_tolerance: {value: 0.00025, units: m, status: provisional_simulation_only, source: accelerated_x9_repeated_round_residual_0.000180_m_2026_09_01}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R4 MuJoCo 仿真</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="sdk.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>R4 MuJoCo 仿真</h1>
+    <p>象棋单子取放 · A (1, 2) → B (2, 4)</p>
+    <canvas id="board" width="420" height="390" aria-label="仿真棋面俯视图"></canvas>
+    <div class="actions">
+      <button id="home" disabled>回零</button>
+      <button id="transfer" disabled>取放棋子</button>
+      <button id="reset" disabled>重置场景</button>
+    </div>
+    <p id="status" role="status">正在连接仿真</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<mujoco model="r4_v2_table_staging">
+  <compiler angle="radian" autolimits="true" />
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" />
+  <statistic center="0 0.12 0.10" extent="0.55" />
+  <visual>
+    <headlight ambient="0.34 0.35 0.38" diffuse="0.15 0.15 0.14" specular="0.025 0.025 0.025" />
+    <global offwidth="1920" offheight="1080" azimuth="-90" elevation="-24" />
+  </visual>
+  <default>
+    <default class="visual">
+      <geom contype="0" conaffinity="0" group="2" />
+    </default>
+    <default class="collision">
+      <geom contype="1" conaffinity="1" group="3" rgba="0.1 0.5 0.8 0.2" />
+    </default>
+  </default>
+  <worldbody>
+    <light name="sun_key" pos="0.45 -0.25 1.2" dir="-0.35 0.22 -1" directional="true" castshadow="true" ambient="0 0 0" diffuse="0.46 0.42 0.36" specular="0.08 0.07 0.06" />
+    <light name="sky_fill" pos="-0.45 0.45 0.9" dir="0.35 -0.25 -1" directional="true" castshadow="false" ambient="0 0 0" diffuse="0.22 0.26 0.32" specular="0.02 0.025 0.03" />
+    <light name="front_fill" pos="0 -0.55 0.7" dir="0 1 -0.35" directional="true" castshadow="false" ambient="0 0 0" diffuse="0.15 0.15 0.14" specular="0.005 0.005 0.005" />
+    <light name="rear_fill" pos="0 0.55 0.7" dir="0 -1 -0.35" directional="true" castshadow="false" ambient="0 0 0" diffuse="0.15 0.15 0.14" specular="0.005 0.005 0.005" />
+    <light name="left_fill" pos="-0.55 0 0.7" dir="1 0 -0.35" directional="true" castshadow="false" ambient="0 0 0" diffuse="0.15 0.15 0.14" specular="0.005 0.005 0.005" />
+    <light name="right_fill" pos="0.55 0 0.7" dir="-1 0 -0.35" directional="true" castshadow="false" ambient="0 0 0" diffuse="0.15 0.15 0.14" specular="0.005 0.005 0.005" />
+    <geom name="floor" type="plane" pos="0 0 -0.014" size="1 1 0.1" rgba="0.2 0.2 0.2 1" />
+    <body name="board" mocap="true">
+      <geom name="board_grid_rank_1" class="visual" type="box" pos="0 0.05253383741246 -0.0112" size="0.1103 0.00045 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_rank_2" class="visual" type="box" pos="0 0.08011383741246 -0.0112" size="0.1103 0.00045 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_rank_3" class="visual" type="box" pos="0 0.10769383741246 -0.0112" size="0.1103 0.00045 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_rank_4" class="visual" type="box" pos="0 0.13527383741246 -0.0112" size="0.1103 0.00045 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_rank_5" class="visual" type="box" pos="0 0.16285383741246 -0.0112" size="0.1103 0.00045 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_rank_6" class="visual" type="box" pos="0 0.19043383741246 -0.0112" size="0.1103 0.00045 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_rank_7" class="visual" type="box" pos="0 0.21801383741246 -0.0112" size="0.1103 0.00045 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_rank_8" class="visual" type="box" pos="0 0.24559383741246 -0.0112" size="0.1103 0.00045 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_rank_9" class="visual" type="box" pos="0 0.27317383741246 -0.0112" size="0.1103 0.00045 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_rank_10" class="visual" type="box" pos="0 0.30075383741246 -0.0112" size="0.1103 0.00045 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_1" class="visual" type="box" pos="-0.1103 0.17665 -0.0112" size="0.00045 0.12411 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_9" class="visual" type="box" pos="0.1103 0.17665 -0.0112" size="0.00045 0.12411 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_2_lower" class="visual" type="box" pos="-0.082725 0.10769383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_2_upper" class="visual" type="box" pos="-0.082725 0.24559383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_3_lower" class="visual" type="box" pos="-0.05515 0.10769383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_3_upper" class="visual" type="box" pos="-0.05515 0.24559383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_4_lower" class="visual" type="box" pos="-0.027575 0.10769383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_4_upper" class="visual" type="box" pos="-0.027575 0.24559383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_5_lower" class="visual" type="box" pos="0 0.10769383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_5_upper" class="visual" type="box" pos="0 0.24559383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_6_lower" class="visual" type="box" pos="0.027575 0.10769383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_6_upper" class="visual" type="box" pos="0.027575 0.24559383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_7_lower" class="visual" type="box" pos="0.05515 0.10769383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_7_upper" class="visual" type="box" pos="0.05515 0.24559383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_8_lower" class="visual" type="box" pos="0.082725 0.10769383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_grid_file_8_upper" class="visual" type="box" pos="0.082725 0.24559383741246 -0.0112" size="0.00045 0.05516 0.0001" euler="0 0 0" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_palace_lower_left_to_right" class="visual" type="box" pos="0 0.08011383741246 -0.0112" size="0.0390004746765985 0.00045 0.0001" euler="0 0 0.785488817009746" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_palace_lower_right_to_left" class="visual" type="box" pos="0 0.08011383741246 -0.0112" size="0.0390004746765985 0.00045 0.0001" euler="0 0 -0.785488817009746" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_palace_upper_left_to_right" class="visual" type="box" pos="0 0.27317383741246 -0.0112" size="0.0390004746765985 0.00045 0.0001" euler="0 0 0.785488817009746" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_palace_upper_right_to_left" class="visual" type="box" pos="0 0.27317383741246 -0.0112" size="0.0390004746765985 0.00045 0.0001" euler="0 0 -0.785488817009746" rgba="0.07 0.075 0.07 1" />
+      <geom name="board_collision" class="collision" type="box" pos="0 0.17665 -0.013" size="0.1498 0.1483 0.001" />
+      <geom name="board_central_visual" class="visual" type="box" pos="0 0.17665 -0.013" size="0.1498 0.1483 0.001" contype="0" conaffinity="0" rgba="0.72 0.72 0.68 1" />
+    </body>
+    <body name="base_link">
+      <geom name="base_collision" class="collision" type="cylinder" pos="0 -0.05761134111902 0.043" size="0.060 0.043" />
+      <site name="camera_1_optical_frame" type="box" pos="0.0385014004731187 0.0173265839703615 0.279930723370168" quat="-0.00494317915433068 0.00503224097540694 0.981614045949258 0.190746182991275" size="0.006 0.004 0.002" rgba="0.2 0.8 1 0" />
+      <camera name="camera_1" mode="fixed" pos="0.0385014004731187 0.0173265839703615 0.279930723370168" quat="0.00503224097540694 0.00494317915433068 -0.190746182991275 0.981614045949258" resolution="1920 1080" sensorsize="1920 1080" focalpixel="955.12702457692 961.949917267343" principalpixel="-6.6038372985315 25.1474040865534" />
+      <site name="camera_2_optical_frame" type="box" pos="-0.0370773013654887 0.0173265839703615 0.279930723370168" quat="0.00062559214604273 0.00153136026229369 0.980198245181443 0.198011776703894" size="0.006 0.004 0.002" rgba="0.2 0.8 1 0" />
+      <camera name="camera_2" mode="fixed" pos="-0.0370773013654887 0.0173265839703615 0.279930723370168" quat="-0.00153136026229369 0.00062559214604273 0.198011776703894 -0.980198245181443" resolution="1920 1080" sensorsize="1920 1080" focalpixel="952.317680847073 959.860508579248" principalpixel="2.9740472461434 3.3647808509081" />
+      <body name="arm_link_1" pos="-4e-13 -0.05761134111902 0.083259213228258" euler="0 2.723e-12 -9.60652805e-07" gravcomp="1">
+        <inertial pos="0.04729 0.000745 0.014497" mass="0.613679" fullinertia="0.000420649028 0.004573638921 0.004524622452 -0.00010253107 3.1160462e-05 1.518186e-06" />
+        <joint name="joint_1" type="hinge" axis="0 0 1" range="-0.593411945678 2.059488517353" damping="0.20" frictionloss="0.05" armature="1e-05" />
+        <geom name="arm_1_collision" class="collision" type="capsule" fromto="0.02 0 0.02 0.24 0 0.02" size="0.018" />
+        <body name="arm_link_2" pos="0.23699998990343 0.01051022767471 7.86772387e-07" euler="0 2.723e-12 -3.14159169293702" gravcomp="1">
+          <inertial pos="0.055927 -0.022703 0.0039" mass="0.212828" fullinertia="0.000148402436 0.000872867044 0.000925715658 0.000172394352 -4.0765548e-05 2.1493971e-05" />
+          <joint name="joint_2" type="hinge" axis="0 0 1" range="-3.019419605950 0" damping="0.16" frictionloss="0.04" armature="1.0048e-05" />
+          <geom name="arm_2_collision" class="collision" type="capsule" fromto="0.02 -0.005 0 0.16 -0.035 0" size="0.014" />
+          <body name="tool_slide" pos="0.171500000000004 -0.037499999999995 0.01156" euler="3.14159265358979 0 -3.14159265358974" gravcomp="1">
+            <inertial pos="1.7e-05 -0.000214 0.029293" mass="0.015147" fullinertia="4.433686e-06 4.492971e-06 1.844813e-06 1.0335e-08 4.517e-09 -1.7154e-08" />
+            <joint name="tool_slide_joint" type="slide" axis="0 0 1" range="0 0.0365" damping="0.5" armature="0.0120190214158239" />
+            <geom name="tool_slide_collision" class="collision" type="cylinder" pos="0 0 0.018995343" size="0.015 0.025000343" />
+            <geom name="suction_body_collision" class="collision" type="cylinder" pos="0 0 0.054116153" size="0.0081179415 0.010120467" />
+            <geom name="suction_contact_collision" class="collision" type="cylinder" pos="0 0 0.0657161525" size="0.004110778 0.0014795335" />
+            <site name="suction_contact_center" type="sphere" pos="0 0 0.067195686" size="0.002" rgba="0.2 0.8 1 0" />
+            <geom name="tool_slide_portable_visual" class="visual" type="cylinder" pos="0 0 0.018995343" size="0.015 0.025000343" contype="0" conaffinity="0" rgba="0.72 0.72 0.68 1" />
+            <geom name="suction_body_portable_visual" class="visual" type="cylinder" pos="0 0 0.054116153" size="0.0081179415 0.010120467" contype="0" conaffinity="0" rgba="0.72 0.72 0.68 1" />
+            <geom name="suction_contact_portable_visual" class="visual" type="cylinder" pos="0 0 0.0657161525" size="0.004110778 0.0014795335" contype="0" conaffinity="0" rgba="0.72 0.72 0.68 1" />
+          </body>
+          <geom name="arm_2_portable_visual" class="visual" type="capsule" fromto="0.02 -0.005 0 0.16 -0.035 0" size="0.014" contype="0" conaffinity="0" rgba="0.72 0.72 0.68 1" />
+        </body>
+        <geom name="arm_1_portable_visual" class="visual" type="capsule" fromto="0.02 0 0.02 0.24 0 0.02" size="0.018" contype="0" conaffinity="0" rgba="0.72 0.72 0.68 1" />
+      </body>
+      <geom name="base_portable_visual" class="visual" type="cylinder" pos="0 -0.05761134111902 0.043" size="0.060 0.043" contype="0" conaffinity="0" rgba="0.72 0.72 0.68 1" />
+    </body>
+    <body name="black_advisor_1" pos="-0.218 0.0194779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_advisor_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_advisor_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_advisor_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_advisor_2" pos="-0.192 0.0194779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_advisor_2_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_advisor_2_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_advisor_2_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_cannon_1" pos="-0.218 0.0444779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_cannon_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_cannon_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_cannon_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_cannon_2" pos="-0.192 0.0444779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_cannon_2_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_cannon_2_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_cannon_2_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_elephant_1" pos="-0.218 0.0694779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_elephant_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_elephant_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_elephant_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_elephant_2" pos="-0.192 0.0694779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_elephant_2_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_elephant_2_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_elephant_2_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_general_1" pos="-0.218 0.0944779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_general_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_general_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_general_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_horse_1" pos="-0.192 0.0944779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_horse_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_horse_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_horse_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_horse_2" pos="-0.218 0.119477923540398 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_horse_2_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_horse_2_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_horse_2_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_rook_1" pos="-0.192 0.119477923540398 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_rook_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_rook_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_rook_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_rook_2" pos="-0.218 0.144477923540398 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_rook_2_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_rook_2_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_rook_2_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_soldier_1" pos="-0.192 0.144477923540398 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_soldier_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_soldier_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_soldier_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_soldier_2" pos="-0.218 0.169477923540398 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_soldier_2_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_soldier_2_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_soldier_2_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_soldier_3" pos="-0.192 0.169477923540398 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_soldier_3_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_soldier_3_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_soldier_3_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_soldier_4" pos="-0.218 0.194477923540399 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_soldier_4_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_soldier_4_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_soldier_4_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="black_soldier_5" pos="-0.192 0.194477923540399 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="black_soldier_5_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="black_soldier_5_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="black_soldier_5_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.18 0.24 0.32 1" />
+    </body>
+    <body name="red_advisor_1" pos="0.192 0.0194779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_advisor_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_advisor_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_advisor_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_advisor_2" pos="0.218 0.0194779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_advisor_2_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_advisor_2_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_advisor_2_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_cannon_1" pos="0.192 0.0444779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_cannon_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_cannon_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_cannon_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_cannon_2" pos="0.218 0.0444779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_cannon_2_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_cannon_2_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_cannon_2_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_elephant_1" pos="0.192 0.0694779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_elephant_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_elephant_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_elephant_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_elephant_2" pos="0.218 0.0694779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_elephant_2_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_elephant_2_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_elephant_2_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_general_1" pos="0.192 0.0944779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_general_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_general_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_general_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_horse_1" pos="0.218 0.0944779235403985 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_horse_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_horse_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_horse_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_horse_2" pos="0.192 0.119477923540398 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_horse_2_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_horse_2_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_horse_2_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_rook_1" pos="0.218 0.119477923540398 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_rook_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_rook_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_rook_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_rook_2" pos="0.192 0.144477923540398 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_rook_2_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_rook_2_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_rook_2_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_soldier_1" pos="0.218 0.144477923540398 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_soldier_1_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_soldier_1_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_soldier_1_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_soldier_2" pos="0.192 0.169477923540398 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_soldier_2_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_soldier_2_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_soldier_2_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_soldier_3" pos="0.218 0.169477923540398 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_soldier_3_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_soldier_3_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_soldier_3_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_soldier_4" pos="0.192 0.194477923540399 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_soldier_4_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_soldier_4_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_soldier_4_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+    <body name="red_soldier_5" pos="0.218 0.194477923540399 -0.014" euler="0 0 0" gravcomp="1">
+      <freejoint name="red_soldier_5_free" />
+      <inertial pos="2e-06 -2e-06 0.003628" mass="0.003138" fullinertia="1.22231e-07 1.22272e-07 2.1706e-07 1e-12 -2.3e-11 2.6e-11" />
+      <geom name="red_soldier_5_collision" class="collision" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" />
+      <geom name="red_soldier_5_portable_visual" class="visual" type="cylinder" pos="0 0 0.00365" size="0.01175 0.00365" friction="0.8 0.01 0.001" contype="0" conaffinity="0" rgba="0.86 0.18 0.15 1" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="base_link" body2="arm_link_1" />
+    <exclude body1="board" body2="tool_slide" />
+  </contact>
+  <equality>
+    <weld name="suction_weld_black_advisor_1" body1="tool_slide" body2="black_advisor_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_advisor_2" body1="tool_slide" body2="black_advisor_2" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_cannon_1" body1="tool_slide" body2="black_cannon_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_cannon_2" body1="tool_slide" body2="black_cannon_2" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_elephant_1" body1="tool_slide" body2="black_elephant_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_elephant_2" body1="tool_slide" body2="black_elephant_2" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_general_1" body1="tool_slide" body2="black_general_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_horse_1" body1="tool_slide" body2="black_horse_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_horse_2" body1="tool_slide" body2="black_horse_2" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_rook_1" body1="tool_slide" body2="black_rook_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_rook_2" body1="tool_slide" body2="black_rook_2" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_soldier_1" body1="tool_slide" body2="black_soldier_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_soldier_2" body1="tool_slide" body2="black_soldier_2" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_soldier_3" body1="tool_slide" body2="black_soldier_3" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_soldier_4" body1="tool_slide" body2="black_soldier_4" active="false" solref="0.01 1" />
+    <weld name="suction_weld_black_soldier_5" body1="tool_slide" body2="black_soldier_5" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_advisor_1" body1="tool_slide" body2="red_advisor_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_advisor_2" body1="tool_slide" body2="red_advisor_2" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_cannon_1" body1="tool_slide" body2="red_cannon_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_cannon_2" body1="tool_slide" body2="red_cannon_2" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_elephant_1" body1="tool_slide" body2="red_elephant_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_elephant_2" body1="tool_slide" body2="red_elephant_2" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_general_1" body1="tool_slide" body2="red_general_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_horse_1" body1="tool_slide" body2="red_horse_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_horse_2" body1="tool_slide" body2="red_horse_2" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_rook_1" body1="tool_slide" body2="red_rook_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_rook_2" body1="tool_slide" body2="red_rook_2" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_soldier_1" body1="tool_slide" body2="red_soldier_1" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_soldier_2" body1="tool_slide" body2="red_soldier_2" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_soldier_3" body1="tool_slide" body2="red_soldier_3" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_soldier_4" body1="tool_slide" body2="red_soldier_4" active="false" solref="0.01 1" />
+    <weld name="suction_weld_red_soldier_5" body1="tool_slide" body2="red_soldier_5" active="false" solref="0.01 1" />
+    <weld name="board_hold_weld_black_advisor_1" body1="board" body2="black_advisor_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_advisor_2" body1="board" body2="black_advisor_2" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_cannon_1" body1="board" body2="black_cannon_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_cannon_2" body1="board" body2="black_cannon_2" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_elephant_1" body1="board" body2="black_elephant_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_elephant_2" body1="board" body2="black_elephant_2" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_general_1" body1="board" body2="black_general_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_horse_1" body1="board" body2="black_horse_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_horse_2" body1="board" body2="black_horse_2" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_rook_1" body1="board" body2="black_rook_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_rook_2" body1="board" body2="black_rook_2" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_soldier_1" body1="board" body2="black_soldier_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_soldier_2" body1="board" body2="black_soldier_2" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_soldier_3" body1="board" body2="black_soldier_3" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_soldier_4" body1="board" body2="black_soldier_4" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_black_soldier_5" body1="board" body2="black_soldier_5" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_advisor_1" body1="board" body2="red_advisor_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_advisor_2" body1="board" body2="red_advisor_2" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_cannon_1" body1="board" body2="red_cannon_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_cannon_2" body1="board" body2="red_cannon_2" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_elephant_1" body1="board" body2="red_elephant_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_elephant_2" body1="board" body2="red_elephant_2" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_general_1" body1="board" body2="red_general_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_horse_1" body1="board" body2="red_horse_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_horse_2" body1="board" body2="red_horse_2" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_rook_1" body1="board" body2="red_rook_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_rook_2" body1="board" body2="red_rook_2" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_soldier_1" body1="board" body2="red_soldier_1" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_soldier_2" body1="board" body2="red_soldier_2" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_soldier_3" body1="board" body2="red_soldier_3" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_soldier_4" body1="board" body2="red_soldier_4" active="true" solref="0.01 1" />
+    <weld name="board_hold_weld_red_soldier_5" body1="board" body2="red_soldier_5" active="true" solref="0.01 1" />
+  </equality>
+  <actuator>
+    <position name="joint_1" joint="joint_1" kp="120" kv="14.7" ctrlrange="-0.593411945678 2.059488517353" forcerange="-20 20" />
+    <position name="joint_2" joint="joint_2" kp="130" kv="14.7" ctrlrange="-3.019419605950 0" forcerange="-15 15" />
+    <position name="tool_slide_joint" joint="tool_slide_joint" kp="400" kv="15.5" ctrlrange="0 0.0365" forcerange="-50 50" />
+  </actuator>
+</mujoco>

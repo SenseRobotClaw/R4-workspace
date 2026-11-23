@@ -1,0 +1,7 @@
+/apps/
+/references/
+/output/
+/.r4/
+__pycache__/
+.venv/
+.DS_Store

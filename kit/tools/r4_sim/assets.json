@@ -1,0 +1,9 @@
+{
+  "ros2_ws/src/r4_description/mjcf/portable_table_staging.xml": "80770bc2cb0ae6bf4dc810c268c964ff85bdcb8f523e6404b3481befea071ef5",
+  "ros2_ws/src/r4_motion/config/board_grid.yaml": "36d2da879af9f88d5e46fa3b03bf9dfd7027736ac10b79fbe9c94f99fdb57c12",
+  "ros2_ws/src/r4_motion/config/kinematics.yaml": "c4de5b9b211d954e1f9100ef0c3aaa5b7506cfaa4ea72bc211820ad1671f51c8",
+  "ros2_ws/src/r4_motion/config/runtime.yaml": "14295b743ebe1cf9a12a3987e24aa043fd2b2b4f5dbd8c7e41037caed69853b6",
+  "ros2_ws/src/r4_motion/r4_motion/board_grid.py": "63ec8d00c33f30c54c6ef9bf3bc15e1004cd66fd61606d6797bfb77f8f18f800",
+  "ros2_ws/src/r4_motion/r4_motion/runtime_config.py": "dfc4f208d465d5dcd75bf19aa1aa40137c83a82dee424787b44d008c9082d74c",
+  "ros2_ws/src/r4_motion/r4_motion/scara_kinematics.py": "c42cf9204b1d37515de270ed7b6afb4704836d6ead427d399b12fa1beb358029"
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "kind": "contract-release",
+  "release": null,
+  "contract": {
+    "version": "1.3.0",
+    "status": "released",
+    "sha256": "bda3cd42beb4c8cd84cb78a3f8e4e42b2682e6349b0a8fed5c132b1e8d659684",
+    "packageSha256": "84c483a0c0670991451405f2d56cc4469cf2f51746e6a0634d17408b81df4ae7"
+  },
+  "implementation": {
+    "runtimeMinimum": "0.3.0-r127",
+    "runtimeVersion": "0.3.0-r138",
+    "serviceVersion": "0.3.0-r79",
+    "plugins": {
+      "app-storage": {
+        "package": "sdk-plugin-app-storage",
+        "packageVersion": "0.3.0-r10",
+        "minimumServiceVersion": "0.3.0-r70"
+      },
+      "arm-control": {
+        "package": "sdk-plugin-arm-control",
+        "packageVersion": "0.3.0-r30",
+        "minimumServiceVersion": "0.3.0-r78"
+      },
+      "asr-control": {
+        "package": "sdk-plugin-asr-control",
+        "packageVersion": "0.3.0-r42",
+        "minimumServiceVersion": "0.3.0-r69"
+      },
+      "audio-control": {
+        "package": "sdk-plugin-audio-control",
+        "packageVersion": "0.3.0-r43",
+        "minimumServiceVersion": "0.3.0-r78"
+      },
+      "camera-control": {
+        "package": "sdk-plugin-camera-control",
+        "packageVersion": "0.3.0-r22",
+        "minimumServiceVersion": "0.3.0-r69"
+      },
+      "game-engine": {
+        "package": "sdk-plugin-game-engine",
+        "packageVersion": "0.3.0-r30",
+        "minimumServiceVersion": "0.3.0-r69"
+      },
+      "mcu-control": {
+        "package": "sdk-plugin-mcu-control",
+        "packageVersion": "0.3.0-r41",
+        "minimumServiceVersion": "0.3.0-r78"
+      },
+      "piece-placement": {
+        "package": "sdk-plugin-piece-placement",
+        "packageVersion": "0.3.0-r69",
+        "minimumServiceVersion": "0.3.0-r78"
+      },
+      "screen-capture": {
+        "package": "sdk-plugin-screen-capture",
+        "packageVersion": "0.3.0-r15",
+        "minimumServiceVersion": "0.3.0-r69"
+      },
+      "system-setting": {
+        "package": "sdk-plugin-system-setting",
+        "packageVersion": "0.3.0-r31",
+        "minimumServiceVersion": "0.3.0-r72"
+      },
+      "tts-control": {
+        "package": "sdk-plugin-tts-control",
+        "packageVersion": "0.3.0-r41",
+        "minimumServiceVersion": "0.3.0-r69"
+      },
+      "vad-control": {
+        "package": "sdk-plugin-vad-control",
+        "packageVersion": "0.3.0-r9",
+        "minimumServiceVersion": "0.3.0-r69"
+      },
+      "vision-chess": {
+        "package": "sdk-plugin-vision-chess",
+        "packageVersion": "0.3.0-r37",
+        "minimumServiceVersion": "0.3.0-r69"
+      },
+      "vision-control": {
+        "package": "sdk-plugin-vision-control",
+        "packageVersion": "0.3.0-r16",
+        "minimumServiceVersion": "0.3.0-r69"
+      },
+      "vision-observe": {
+        "package": "sdk-plugin-vision-observe",
+        "packageVersion": "0.3.0-r120",
+        "minimumServiceVersion": "0.3.0-r69"
+      },
+      "voice-assistant": {
+        "package": "sdk-plugin-voice-assistant",
+        "packageVersion": "0.3.0-r40",
+        "minimumServiceVersion": "0.3.0-r78"
+      },
+      "wake-control": {
+        "package": "sdk-plugin-wake-control",
+        "packageVersion": "0.3.0-r9",
+        "minimumServiceVersion": "0.3.0-r69"
+      }
+    },
+    "sources": {
+      "web-runtime": "d597b490993720ea056af42631d43d527579890d",
+      "web-plugins": "815dc0ad4db851f31f19fffb65bdbc5f014d256a"
+    },
+    "sourceState": "release 2026.11.18 exact committed sources"
+  },
+  "previousRelease": {
+    "schemaVersion": 1,
+    "release": "2026.10.9",
+    "tag": "v2026.10.9",
+    "commit": "98bc12d30c9760a2b4697952a102589a559b6fdb",
+    "manifest": "releases/2026.10.9/manifest.json",
+    "manifestSha256": "14d597757c9fbfd9cc447aa0dd560e592d7d5f39dff7fbbb5840836c80ce23e4",
+    "requirements": {
+      "minimumRuntimeVersion": "0.3.0-r56",
+      "capabilities": [
+        "asr.recognize",
+        "camera.sessionOpen",
+        "system.wifiScan",
+        "tts.speak"
+      ]
+    }
+  },
+  "contractRelease": {
+    "tag": "contract-v1.3.0",
+    "commit": "12fbfcf4f5760ad9e76deb4d122453fd5b105d42",
+    "implementationSha256": "ee036cce7e2cc502c29e4525e45472f4afda6d3a42efe22255e79e8af00793de"
+  }
+}

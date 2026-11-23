@@ -1,0 +1,194 @@
+"""Plan or apply App deployment, fetching a platform release only when needed."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import NamedTemporaryFile, TemporaryDirectory
+import time
+from zipfile import BadZipFile
+
+from platform_release import fetch_release, json_object, require, safe_directory, sha256, token, verify_release
+
+
+KIT = Path(__file__).resolve().parents[1]
+CACHE_SECONDS = 24 * 60 * 60
+PLATFORM_COMPONENT = re.compile(r"(?:web-runtime|sdk-service|sdk-plugin-[a-z0-9-]+)")
+
+
+def backend(args, operation, *extra):
+    result = subprocess.run(
+        [str(args.adapter), operation, "--target", args.target, *map(str, extra)],
+        capture_output=True, text=True, timeout=600,
+    )
+    require(result.returncode == 0, f"{operation} 失败，停止后续操作。{result.stderr.strip()}")
+    return json_object(result.stdout) if operation in ("preflight", "inspect") else None
+
+
+def safe_device(device):
+    for key in ("deviceId", "model", "architecture"):
+        token(device.get(key))
+    require(device.get("state") in ("running", "stopped") and
+            all(device.get(key) is False for key in ("busy", "outcomeUnknown", "otherController")),
+            "设备忙、状态未知或存在其他控制端")
+
+
+def device_identity(device):
+    return [device.get(key) for key in
+            ("deviceId", "model", "architecture", "bootId", "platformGeneration")]
+
+
+def package_versions(packages):
+    require(isinstance(packages, dict) and {"sdk-service", "web-runtime"} <= packages.keys(),
+            "设备平台组件信息不完整")
+    for name, version in packages.items():
+        require(PLATFORM_COMPONENT.fullmatch(name) is not None, "组件名超出平台范围")
+        token(version)
+    return packages
+
+
+def device_packages(args, device, cache):
+    """Reuse daily inspection only with a matching boot and package generation."""
+    identity = device_identity(device)
+    reusable = all(isinstance(part, str) and part for part in identity)
+    cache_key = hashlib.sha256(json.dumps([args.target, device["deviceId"]]).encode()).hexdigest()
+    path = cache / (cache_key + ".json")
+    now = int(time.time())
+    if reusable and not args.refresh and not path.is_symlink() and path.is_file():
+        try:
+            old = json_object(path.read_bytes())
+            if old["identity"] == identity and 0 <= now - old["checkedAt"] < CACHE_SECONDS:
+                return package_versions(old["packages"])
+        except (ValueError, OSError, KeyError, TypeError):
+            pass
+    full = backend(args, "inspect")
+    safe_device(full)
+    require(device_identity(full) == identity, "设备在读取期间发生变化，请重新检查")
+    packages = package_versions(full["packages"])
+    if reusable:
+        with NamedTemporaryFile(dir=cache, prefix=".device-", delete=False, mode="w", encoding="utf-8") as pending:
+            temp = Path(pending.name)
+            try:
+                json.dump({"identity": identity, "checkedAt": now, "packages": packages}, pending)
+                pending.close()
+                temp.replace(path)
+            finally:
+                temp.unlink(missing_ok=True)
+    return packages
+
+
+def read_profile(config_path, device):
+    config = json_object(config_path.read_bytes())
+    lock = json_object((KIT / "platform.lock.json").read_bytes())
+    require(config.get("schemaVersion") == 1
+            and config.get("sdkContractVersion") == lock["contract"]["version"],
+            "设备兼容配置与当前 SDK 契约不一致")
+    profiles = [item for item in config["profiles"]
+                if (item["model"], item["architecture"]) == (device["model"], device["architecture"])]
+    require(len(profiles) == 1, "没有该设备型号和架构的已批准兼容配置")
+    return {**profiles[0], "sdkContractVersion": config["sdkContractVersion"]}
+
+
+def decision(profile, packages):
+    for candidate in profile["compatible"]:
+        if package_versions(candidate["packages"]) == packages:
+            return "ready", candidate
+    release = profile.get("update")
+    require(release and any(package_versions(item) == packages for item in release["upgradeFrom"]),
+            "当前设备版本无已批准的更新路径")
+    require(any(item["id"] == release["id"] and item["packages"] == release["packages"]
+                for item in profile["compatible"]), "目标平台版本未列入已验证的兼容配置")
+    return "update-required", release
+
+
+def print_result(data):
+    print(json.dumps(data, ensure_ascii=False, indent=2))
+
+
+def run(args):
+    require(args.workspace.is_dir(), "工作区目录不存在")
+    apps = (args.workspace / "apps").resolve()
+    require(not args.adapter.is_relative_to(apps) and not args.compat.resolve().is_relative_to(apps),
+            "设备适配器和兼容清单须由工作区或平台维护方提供")
+    require(args.app.suffix == ".ipk" and sha256(args.app) == args.sha256, "App IPK 摘要不匹配")
+    device = backend(args, "preflight")
+    safe_device(device)
+    profile = read_profile(args.compat, device)
+    state_dir = args.workspace / ".r4"
+    require(not state_dir.is_symlink(), "工作区 .r4 不能是符号链接")
+    state_dir.mkdir(exist_ok=True)
+    cache = safe_directory(state_dir, "device-checks")
+    packages = device_packages(args, device, cache)
+    status, release = decision(profile, packages)
+    plan = {"status": status, "target": args.target, "identity": device_identity(device),
+            "appSha256": args.sha256, "current": packages, "release": release["id"],
+            "plannedPackages": release["packages"]}
+    if status == "update-required":
+        plan["releaseSha256"] = release["sha256"]
+        plan["approval"] = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
+    if not args.apply or status == "update-required" and not args.approve_update:
+        print_result(plan)
+        return
+    if status == "update-required":
+        require(args.approve_update == plan["approval"], "设备、App 或目标发行已变化，须重新确认")
+        device = sync_platform(args, profile, release, device, packages, state_dir)
+    require(sha256(args.app) == args.sha256, "App IPK 在部署前已变化")
+    backend(args, "deploy-app", "--app-ipk", args.app, "--sha256", args.sha256,
+            "--expected", expected_state(device, release["packages"]))
+    print_result({**plan, "status": "deployed", "platformUpdated": status == "update-required"})
+
+
+def expected_state(device, packages):
+    return json.dumps({"identity": device_identity(device), "packages": packages}, sort_keys=True)
+
+
+def sync_platform(args, profile, release, device, packages, state_dir):
+    platform_cache = safe_directory(state_dir, "platform")
+    with TemporaryDirectory(prefix=".verify-", dir=platform_cache) as temporary:
+        temporary = Path(temporary)
+        bundle, cache_entry = fetch_release(platform_cache, temporary, release, args.bundle, args.workspace)
+        stage = temporary / "packages"
+        stage.mkdir()
+        manifest = verify_release(bundle, stage, profile, release, args.compat)
+        if bundle != cache_entry:
+            bundle.replace(cache_entry)
+        latest = backend(args, "inspect")
+        safe_device(latest)
+        require(device_identity(latest) == device_identity(device)
+                and latest["packages"] == packages, "设备在下载期间已变化，须重新确认")
+        backend(args, "sync", "--manifest", manifest, "--packages-dir", stage,
+                "--expected", expected_state(latest, packages))
+    updated = backend(args, "inspect")
+    safe_device(updated)
+    require(device_identity(updated)[:3] == device_identity(device)[:3]
+            and package_versions(updated["packages"]) == release["packages"],
+            "平台更新后的设备身份或组件版本与计划不一致")
+    return updated
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workspace", required=True, type=lambda p: Path(p).resolve())
+    parser.add_argument("--target", required=True)
+    parser.add_argument("--adapter", required=True, type=lambda p: Path(p).resolve())
+    parser.add_argument("--app", required=True, type=lambda p: Path(p).resolve())
+    parser.add_argument("--sha256", required=True)
+    parser.add_argument("--compat", type=Path, default=KIT / "platform-compat.json")
+    parser.add_argument("--bundle", type=Path, help="从本地读取已批准的签名 ZIP")
+    parser.add_argument("--refresh", action="store_true", help="跳过当日平台检查缓存")
+    parser.add_argument("--apply", action="store_true", help="执行已授权的 App 部署")
+    parser.add_argument("--approve-update", help="用户确认的平台更新计划标识")
+    args = parser.parse_args()
+    try:
+        run(args)
+    except (OSError, KeyError, TypeError, ValueError, BadZipFile, subprocess.SubprocessError) as error:
+        print(str(error), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
