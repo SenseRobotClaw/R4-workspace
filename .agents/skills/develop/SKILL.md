@@ -16,6 +16,8 @@ description: 创建 R4 App、接入 SDK，并用浏览器或 MuJoCo 验证功能
 
 「移棋并复核」的目标格在 App 的 `task-config.js` 中。修改后根据预览提示重启服务。先验证空目标格，确认起点为空且目标格有预期棋子；再预占目标格，确认请求被拒绝且棋面保持原样。
 
+先按用户目标查[应用开发案例索引](../../../kit/docs/case-studies/README.md)。选案例后，按实际玩法提取最小 API、权限和验收场景，再核对当前契约。
+
 先查 [SDK 方法与权限](../../../kit/docs/sdk/api-reference.md) 再接入新能力。连接后读取 `device.getCapabilities()`，按公告的 `available`、`actions`、`options` 和 App 权限决定行为。超时或断线时保留结果未知。
 
 练习 SDK 调用时可用 `./r4 create apps/hello-robot --example hello-robot`，再用 `./r4 simulate apps/hello-robot` 在本机 MuJoCo 验证。

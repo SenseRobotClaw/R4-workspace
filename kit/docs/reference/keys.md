@@ -7,12 +7,15 @@
 | OK | `Enter` | `Enter` | `E` |
 | Home | `Home` | — | `M` |
 | Back | `Back` | `Escape` / `Backspace` | `B` |
+| 落子确认（设备提供时） | `PlaceConfirm` | — | 未核对 |
 | 上 | `ArrowUp` | `ArrowUp` | 未核对，不猜测 |
 | 下 | `ArrowDown` | `ArrowDown` | 未核对，不猜测 |
 | 左 | `ArrowLeft` | `ArrowLeft` | 未核对，不猜测 |
 | 右 | `ArrowRight` | `ArrowRight` | 未核对，不猜测 |
 
 OK 不是回调字符串“OK”。Enter/Return 是 PC 键帽名称，Runtime 的 OK 回调使用 Enter。浏览器没有自动的 Home 导航保证；当前 Demo 的 DOM 键盘只映射 Enter、Escape、Backspace。某些 App 接受 Escape 作为返回别名，不改变设备 Back 的标准逻辑名。
+
+`PlaceConfirm` 是参考 App 使用的可选逻辑键，用于提示或落子确认。不是所有设备都提供，也不是 SDK 的统一键名。App 必须在 `onKey` 中显式处理；没有该键的设备要保留 `Enter` 等价入口，不能把 `PlaceConfirm` 当成必然出现。
 
 ## 已核对的设备调试工具
 

@@ -3,7 +3,9 @@
 调用前先查[资源生命周期与同页重复](../reference/lifecycle.md)、[错误原文](../reference/errors.md)、[按键](../reference/keys.md)。字母观察后不要循环初始化另一相机配置。
 
 
-首次接入请先读[核心概念与调用流程](core-concepts.md)。按能力选方法和示例时，查 [SDK API 与 Demo 对照表](api-reference.md)。
+首次接入请先读[核心概念与调用流程](core-concepts.md)。按能力选方法和示例时，查 [SDK API 与 Demo 对照表](api-reference.md)。按用户目标选应用案例时，查[应用开发案例索引](../case-studies/README.md)。
+
+做字母/字块游戏、离线音频、学习记录或语音指令时，先读 [Word Games 案例](../case-studies/word-games.md)和对应指南：四区观察、字块取放、音频与存储、语音助手。
 
 [平台版本锁](../../platform.lock.json)记录契约及实现映射。[SDK 类型](../../sdk/sdk-generated.d.ts)和[能力目录](../../sdk/capabilities.json)与生成的浏览器 SDK 一并交付。构建工具在临时运行目录引入 [页面生命周期](../../framework/app-lifecycle.js)。
 

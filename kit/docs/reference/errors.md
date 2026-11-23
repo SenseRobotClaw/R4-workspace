@@ -14,6 +14,10 @@
 
 含义：旧相机资源收尾尚未确认。只读核对实际资源状态，不把 BUSY 当成功，也不抢占另一消费者。BUSY 也可能来自机械臂互斥；必须同时看原文、方法和阶段。
 
+`Another SDK request is running`
+
+含义：同一 SDK 事务锁被其他请求占用。只读能力查询可以在有限次数内重试；运动、音频、存储写入等请求不得并发，也不要用重试绕过互斥。参考 App 在 Remote 页面重载后对 `device.getCapabilities` 做有限次重试，其他请求遇到占用直接拒绝。
+
 ## INVALID_ARGUMENT
 
 `Invalid handRegion`

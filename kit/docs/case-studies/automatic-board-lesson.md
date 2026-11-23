@@ -1,0 +1,30 @@
+# 自动摆题课程｜先摆题，再由学生作答
+
+**用户目标**：选题后机器人先摆好局面，学生落子并确认，应用判分、反馈并记录学习结果。
+
+## 核心流程
+
+1. 用 `device.getCapabilities` 和 `piecePlacement.getProfiles` 核对棋种、任务场景及人机协作模式。用 `piecePlacement.getActiveJob` 确认是否已有任务；按当前任务身份判断应继续、等待还是取消。
+2. 用 `piecePlacement.submit` 提交题目目标，保存返回的 `jobId`。用 `piecePlacement.getStatus` 跟踪同一任务。允许协作时，提示用户完成指定补棋，再按同一任务身份调用 `piecePlacement.resume`。
+3. 只有任务状态报告完成后才进入作答。`completed` 是否包含最终实体复核，按该版 `getStatus` 返回和 App 验收记录核对；不能只凭 `completed` 假定题面正确。学生实际落子后的判定仍要启动独立视觉流程，读取新鲜观察并与题目答案比较。
+4. 答对或答错时给出反馈。按需记录题目、结果和用时。收到退出要求时调用 `piecePlacement.cancel`，继续查询任务结束状态；超时或结果未知时保留当前任务身份并暂停后续动作。
+
+| SDK 能力 | 权限与边界 |
+| --- | --- |
+| `device.getCapabilities` | `device.read`；能力、动作与选项均需核对。 |
+| `piecePlacement.getProfiles`、`getActiveJob`、`submit`、`getStatus`、`resume`、`cancel` | `piece.placement`。表中简称均属于 `piecePlacement`。应用按任务状态推进，底层取放由插件编排。 |
+| `visionControl.initialize`、`classify`、`locate`、`observe`、`release` | `vision.observe`。用于课堂判分；同一会话完成观察后释放资源。 |
+| `audio.play`、`tts.speak` | 分别为 `audio.play`、`tts.speak`。固定提示音可离线打包，联网播报按需接入。 |
+| `storage.createSession`、`storage.appendEvent`、`storage.putRecord` | `storage.write`。需要读取已有记录时另加 `storage.read`。 |
+
+参考[摆棋契约](../sdk/generated/piece-placement.md)、[棋类视觉](../sdk/guides/vision-control.md)及[生命周期](../reference/lifecycle.md)。若课程另有机械臂控制，按实际调用增加权限；参考 App 的完整清单不能直接用于新应用。
+
+## 源码与验收
+
+参考 `web-apps` 提交 `7e6d854f`。通用摆棋 `placement-game@1.0.0-52` 的任务衔接见 `placement-game/app.js` 和 `placement-game/placement-core.js`。象棋一步杀 `course-xiangqi-lesson1@1.1.0-31` 的目标构建、任务轮询、视觉判分分别详见 `course-core.js`、`course-flow.js`，学习进度见 `app.js`。验收线索在该 App 的 `tests/course-flow.test.js`、`tests/mock.test.js`。
+
+| 验收场景 | 方法与通过条件 |
+| --- | --- |
+| 摆题成功且学生答对 | Mock 让任务进入 `completed` 后才启用落子确认。提供新鲜答题帧，确认判分一次、记录一次。 |
+| 补棋、取消或状态查询失败 | Mock 检查同一 `jobId` 的继续或取消。任务未结束时保持等待；状态未知时不重复提交，不启用作答。 |
+| 真实摆题到判分 | 真机确认实体题面正确，再由学生落子并确认。核对视觉判分、反馈和学习记录。Mock 仅验证状态和调用顺序。 |

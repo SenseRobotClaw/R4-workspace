@@ -20,6 +20,7 @@ uv sync --project kit --locked
 - 工作区更新与离线分发见[发布说明](bootstrap/README.md)。
 
 - 真实 App 的开发、调试、验证及耗时复盘见[棋盘 A 放入左棋盒案例](kit/docs/case-studies/board-a-to-left-tray.md)。
+- 按用户目标选案例见[应用开发案例索引](kit/docs/case-studies/README.md)。
 
 - 使用 Agent 开发时的分工及按现象排查入口见[问题知识库](kit/docs/knowledge/README.md)，无需用户自行判断接口、参数或版本。
 - 不熟悉机器人时的提问、证据和交付规则见[Vibe Coding 协作规程](kit/docs/vibe-coding.md)。

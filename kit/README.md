@@ -6,6 +6,7 @@
 | --- | --- |
 | 单页或课堂 App | [原生 JavaScript](docs/getting-started/README.md) |
 | 多模块及 npm 依赖 | [TypeScript + Vite](docs/getting-started/typescript-vite.md) |
+| 做字母/单词/学习类游戏 | [Word Games 案例](docs/case-studies/word-games.md) |
 | 浏览器验证页面和复核逻辑 | [移棋并复核](examples/move-and-verify/) |
 | 调用 SDK 并在仿真中执行回零 | [Hello Robot](examples/hello-robot/README.md) |
 | 调试 MuJoCo 棋盘和运动 | [本机仿真](simulation/mujoco/README.md) |
@@ -17,6 +18,8 @@ SDK、类型和能力目录版本由 [平台锁](platform.lock.json) 固定。�
 遇到能力组合或坐标问题，先查[开发者 FAQ](docs/faq.md)，按交付清单准备平台支持材料。
 
 ## 真实开发案例
+
+按用户目标选案例，见[应用开发案例索引](docs/case-studies/README.md)。索引覆盖离线小游戏、Word Games、自动摆题课程和棋盘 A 搬运。
 
 [棋盘 A 放入左棋盒](docs/case-studies/board-a-to-left-tray.md)：从自然语言需求、接口排查和独立动作诊断，到新观察证明实物结果。包含已验证边界、耗时和其他 App 可以复用的方法；不随套件分发用户 App。
 

@@ -12,12 +12,16 @@
 | 读取同一帧候选 | `vision.getObservationPage` | `vision.observe` | 按摘要页数读取，校验同一 observationId |
 | 查看同帧图像 | `vision.getObservationPreview` | `vision.observe` | 同源图片 URI 和图片元数据 |
 | 查询棋盘和适配器 | `arm.getStatus` | `device.read` | 格位范围、board.mode、worldTransfer |
-| 独立升降、吸取与 XY 移动 | `mcu.servo`、`mcu.cap`、`mcu.moveTcp` | `mcu.control` | 当前样机组合取放，见[逐步动作](vision-and-motion.md#棋盘-a-放入左棋盒的逐步动作)；原生行程不是毫米 |
+| 独立升降、吸取与 XY 移动 | `mcu.servo`、`mcu.cap`、`mcu.moveTcp` | `mcu.control` | 当前样机组合取放，见[逐步动作](vision-and-motion.md#棋盘-a-放入左棋盒的逐步动作)和 [mcu 接入](guides/mcu-control.md)；原生行程不是毫米 |
 | 单步取子或放子 | `arm.moveTo` | `arm.motion` | 当前模式的 board/grid；支持动作和帧见公告 |
 | 按世界坐标复合取放 | `arm.transferPiece` | `arm.pieceTransfer` | 当前适配器的 arm-world/mm 来源与目标 |
 | 定位棋盘并观察棋子 | `visionControl.initialize/classify/locate/observe` | `vision.observe` | 会话化棋类视觉 |
 | 解析本步精确取放点 | `visionControl.resolveCoordinates` | `vision.observe` | 当前棋类观察的 board/grid 坐标 |
 | 编排整盘摆棋 | `piecePlacement.*` | `piece.placement` | 由平台作业编排，查摆棋参考 |
+
+## 游戏类 App 入口
+
+做字母、单词、字块、学习或复习类 App 时，先读 [Word Games 案例](../case-studies/word-games.md)。案例给出能力、权限、最小流程、源码入口和验收；四区观察、字块取放、音频与存储、语音助手的字段细节见案例第 5 节的配套指南。
 
 ## 随 Starter Kit 交付
 
@@ -39,7 +43,7 @@
 | --- | --- | --- | --- |
 | 相机预览与拍照 | `camera.open`、`camera.startPreview`、`camera.close` 使用 `camera.control`。`camera.getPreviewFrame` 使用 `camera.read`。`camera.takePhoto` 使用 `camera.photo`。 | `web-apps/web-camera/app.js`，见打开会话、拉取 JPEG、拍照与关闭会话。 | 桌面 Mock 可检查页面和不可用提示。镜头切换、预览画面及拍照结果在具备相机插件的设备上检查。 |
 | 手势识别 | `vision.recognizeGestures`、`vision.getObservationPreview` 使用 `vision.observe`。 | `web-apps/gesture-demo/app.js`，识别后按同一 `observationId` 取标注图。 | 浏览器的示例数据可验证关键点显示。真实识别需对应相机与视觉能力。 |
-| 离线音频播报 | `audio.play` 使用 `audio.play`，通过应用内置 WAV 播报。查询 `audio.getStatus` 另需 `audio.read`。 | `web-apps/course-xiangqi-lesson1/app.js` 的 `playVoiceFile` 展示课程提示音。`web-apps/hello-demo/app.js` 展示按 `playbackId` 核对完成。 | 设备现场确认是否出声。`hello-demo` 的完整启动流程也包含机械臂动作，音频参考可只读对应源码。 |
+| 离线音频播报 | `audio.play` 使用 `audio.play`，通过应用内置 WAV 或 MP3 播报。查询 `audio.getStatus` 另需 `audio.read`。 | `web-apps/course-xiangqi-lesson1/app.js` 的 `playVoiceFile` 展示课程提示音。`web-apps/hello-demo/app.js` 展示按 `playbackId` 核对完成。 | 设备现场确认是否出声。`hello-demo` 的完整启动流程也包含机械臂动作，音频参考可只读对应源码。MP3 和轮询完成判据见[离线音频与存储](guides/audio-storage.md)。 |
 | 棋盘识别 | `visionControl.initialize`、`visionControl.locate`、`visionControl.observe`、`visionControl.release` 均使用 `vision.observe`。 | `web-apps/web-xiangqi/game.js`，依次查视觉会话建立、棋盘定位、棋面观测和释放。 | 套件内 MuJoCo 可提供仿真棋子真值。真实相机识别、识别准确率和设备权限单独验收。 |
 
 ## 核对参数与结果
@@ -50,6 +54,6 @@
 
 ## 完整开发过程参考
 
-[棋盘 A 放入左棋盒案例](../case-studies/board-a-to-left-tray.md)展示从查公开能力、核对坐标、分解动作到真实验收的过程。案例不是新的 SDK 契约，也不把原生样机参数推广到其他设备。
+[棋盘 A 放入左棋盒案例](../case-studies/board-a-to-left-tray.md)展示从查公开能力、核对坐标、分解动作到真实验收的过程。按用户目标选其他案例见[应用开发案例索引](../case-studies/README.md)。案例不是新的 SDK 契约，也不把原生样机参数推广到其他设备。
 
 按“看得到却不动”“只到上方未吸”等现象排查时，从[分类处理卡](../knowledge/README.md)开始；先查本次证据，再按本表进入接口。

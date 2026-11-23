@@ -13,6 +13,8 @@ App 先描述要选的对象和目标格，再核对底层返回的来源坐标�
 | 棋类棋子偏离交点 | initialize → classify → locate → observe → resolveCoordinates → moveTo | 当前棋类快照解析的精确 board/grid 来源和目标 |
 | 整盘摆棋 | piecePlacement 的发现、创建和执行方法 | 公开 profile、作业状态及完成证据 |
 
+做字母、字块或单词游戏（四区库存、开局整理、取子复核、ready 恢复）时，先读[四区观察](guides/tile-game-observation.md)和[字块游戏取放](guides/tile-game-motion.md)。本页的“左侧 A”和“棋盘 A 到左棋盒”案例只覆盖单对象流程，不能替代四区库存与两帧复核规则。
+
 ## 先区分实物棋盘与机械臂配置
 
 arm.getStatus().board.mode 是机械臂当前坐标配置，不是相机对实物棋盘的分类结果。visionControl.initialize 的 gameType/profile 是请求规格，也不能当成检测结果。配置与实物不一致时，应先核对公开视觉流程。
