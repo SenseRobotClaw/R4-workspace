@@ -10,7 +10,7 @@
 | PC MuJoCo | 浏览器 SDK 调用回环仿真服务。服务读取三轴与棋子状态。 | 已公告的仿真方法、取放轨迹、落格和场景复位 |
 | Device Local | Launcher 加载子 App，R4 Runtime 经 SDK Service 调用设备插件。 | 设备权限、实体键、实际视觉和取放，按现场验收记录 |
 
-二维启动方式见[原生 JS 快速上手](../getting-started/README.md)。物理场景和仿真方法见 [MuJoCo 指南](../../simulation/mujoco/README.md)。设备流程见[设备交付手册](../pilot/r4-sdk-customer-device-delivery.md)。
+二维启动方式见[原生 JS 快速上手](../getting-started/README.md)。物理场景和仿真方法见 [MuJoCo 指南](../../simulation/mujoco/README.md)。设备流程见[设备交付手册](../../../materials/pilot/r4-sdk-customer-device-delivery.md)。
 
 ## 版本、清单与能力
 
@@ -18,7 +18,7 @@
 | --- | --- | --- |
 | 公共契约、SDK 和实现版本 | [平台锁](../../platform.lock.json)及[快照说明](../../sdk/README.md) | 固定开发和验证所用版本。实际设备版本从获准的现场入口核对。 |
 | App 权限与入口 | 项目的 `app.json` | 声明业务需要的最小权限、入口和版本。 |
-| 运行文件与最低依赖 | 项目的 `app-package.json` | 只把交付所需资源和依赖写入包构建声明。 |
+| 运行文件与最低依赖 | 项目的 `r4.config.json` | 只把交付所需资源和依赖写入包构建声明。 |
 | SDK 公共方法与权限 | [能力目录](../../sdk/capabilities.json)和[类型声明](../../sdk/sdk-generated.d.ts) | 核对方法名、参数与返回。字段类型为通用 JSON 对象时，继续查对应契约和已发布示例。 |
 | 本次连接可用的能力 | `device.getCapabilities()` | 检查 `available`、`actions` 和 `options`。清单授权、设备能力和实际请求结果分别核对。 |
 
@@ -39,4 +39,4 @@ flowchart LR
 
 示例的 `A2`、`D3` 是二维棋盘标签。MuJoCo 的 `board/grid` 使用中国象棋模式下的零基格点。实体能力返回的视觉坐标及机械臂坐标具有各自的坐标系、单位和前置条件。使用所选方法公告的坐标格式。格点名称、图像像素和以毫米计的机械臂坐标须分别校验。
 
-取放回执说明动作请求的结果。新观测用于确认棋子最终位置。超时或断线后，先按已授权的恢复流程核对原请求和实际棋面，再决定下一步。可运行的二维流程见[棋盘任务逻辑](../../framework/board-task.js)。
+取放回执说明动作请求的结果。新观测用于确认棋子最终位置。超时或断线后，先按已授权的恢复流程核对原请求和实际棋面，再决定下一步。可运行的二维流程见[棋盘任务逻辑](../../examples/move-and-verify/board-task.js)。

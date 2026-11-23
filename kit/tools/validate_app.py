@@ -3,13 +3,11 @@
 
 from __future__ import annotations
 
-import argparse
 from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path, PurePosixPath
 import re
-import sys
 from urllib.parse import unquote, urlsplit
 
 
@@ -59,7 +57,9 @@ def read_manifest(root: Path) -> dict:
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
         raise ValidationError(f"app.json 无法读取或不是有效 UTF-8 JSON: {error}") from error
     require(isinstance(value, dict), "app.json 顶层必须是对象")
-    require(set(value) == TOP_LEVEL_KEYS, "app.json 必须且只能包含九个规定字段")
+    missing = sorted(TOP_LEVEL_KEYS - value.keys())
+    unexpected = sorted(value.keys() - TOP_LEVEL_KEYS)
+    require(not (missing or unexpected), f"app.json 缺少字段 {missing}，额外字段 {unexpected}")
     return value
 
 
@@ -141,11 +141,15 @@ class ResourceParser(HTMLParser):
         super().__init__()
         self.references: list[str] = []
         self.module_scripts: list[str] = []
+        self.lifecycle = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         normalized = {name.lower(): value for name, value in attrs}
         if tag.lower() == "script" and (normalized.get("type") or "").lower() == "module":
             self.module_scripts.append(normalized.get("src") or "<inline>")
+        if tag.lower() == "script" and normalized.get("src") in ("app-lifecycle.js", "./app-lifecycle.js"):
+            require(normalized.get("data-lifecycle") != "legacy", "入口不能启用旧版自动生命周期")
+            self.lifecycle = True
         for name, value in attrs:
             if value and name.lower() in {"src", "href", "poster"}:
                 self.references.append(value.strip())
@@ -190,25 +194,3 @@ def validate_references(root: Path, entry: str) -> None:
             raise ValidationError(f"CSS 必须是可读 UTF-8: {css_path.relative_to(root)}: {error}") from error
         for match in CSS_URL.finditer(css):
             validate_reference(root, css_path, match.group(2).strip())
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("app_dir", type=Path, help="待校验的 App 根目录")
-    args = parser.parse_args()
-    root = args.app_dir.absolute()
-    try:
-        require(root.exists(), f"目录不存在: {root}")
-        app = read_manifest(root)
-        validate_manifest(root, app)
-        validate_tree(root, app["entry"])
-        validate_references(root, app["entry"])
-    except ValidationError as error:
-        print(f"invalid: {error}", file=sys.stderr)
-        return 1
-    print(f"valid: {app['id']} {app['version']} ({root})")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

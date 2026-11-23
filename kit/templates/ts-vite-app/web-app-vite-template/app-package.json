@@ -1,9 +1,0 @@
-{
-  "schemaVersion": 1,
-  "manifest": "app.json",
-  "build": {"command": ["npm", "run", "build"], "output": "dist"},
-  "include": ["app.json", "index.html", "app.js", "style.css", "sdk.js", "app-lifecycle.js"],
-  "runtimeMinimum": "0.3.0-r127",
-  "plugins": {"mcu-control": "0.3.0-r41"},
-  "lifecycle": "explicit"
-}

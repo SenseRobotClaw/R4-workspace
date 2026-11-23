@@ -1,5 +1,6 @@
-# 参考应用
+# R4 示例
 
-[移棋并复核](move-and-verify/)提供二维棋盘、目标格配置和两种可复现的场景。使用[快速上手](../docs/getting-started/README.md)把它创建到独立项目目录。完整应用可以从各自仓库发布，再由此页列出兼容版本及启动方式。
-
-按 API、权限和运行模式查找示例，见 [SDK API 与 Demo 对照表](../docs/sdk/api-reference.md)。
+| 示例 | 从工作区创建 | 验证内容 |
+| --- | --- | --- |
+| [移棋并复核](move-and-verify/) | `./r4 create apps/my-board-app --example move-and-verify` | 浏览器棋盘、占用拒绝和落格复核。 |
+| [Hello Robot](hello-robot/README.md) | `./r4 create apps/hello-robot --example hello-robot` | SDK 能力发现、动作回执和 MuJoCo 回零。 |

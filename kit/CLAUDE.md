@@ -1,3 +1,3 @@
-# Claude Code Instructions
+# R4 Workspace
 
-Read `AGENTS.md` in this directory for full instructions on developing Reachy Mini applications.
+Read [AGENTS.md](AGENTS.md) before working on R4 apps and the development kit.

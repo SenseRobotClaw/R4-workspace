@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "hello-robot",
+  "name": "Hello Robot",
+  "version": "0.1.0",
+  "minRuntimeVersion": "0.3.0",
+  "entry": "index.html",
+  "display": {"orientation": "landscape", "fullscreen": true},
+  "permissions": ["device.read", "arm.motion", "input.keys"],
+  "network": {"mode": "deny"}
+}

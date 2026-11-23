@@ -2,7 +2,7 @@
 
 ## 第一次打开
 
-获取 R4 团队指定的工作区 Git 发布版本，或下载该版本的工作区 ZIP，校验摘要后解压。打开根目录的 `START-HERE.html`，请 Agent 按 [Setup Env](../kit/skills/setup-env/SKILL.md) 准备 uv 和 Python 3.12。准备好 `apps/` 和 `output/` 后，直接使用 `kit/`。Node 和 MuJoCo 按开发路径选用。
+获取 R4 团队指定的工作区 Git 发布版本，或下载该版本的工作区 ZIP，校验摘要后解压。打开根目录的 `START-HERE.html`，请 Agent 按 [Setup Env](../.agents/skills/setup/SKILL.md) 准备 uv 和 Python 3.12。从工作区根目录直接运行 `./r4`。Windows PowerShell 可以用 `uv run --project kit --locked python kit/tools/r4-app.py <参数>` 调用同一 CLI。Node 和 MuJoCo 按开发路径选用。
 
 ## 更新工作区
 

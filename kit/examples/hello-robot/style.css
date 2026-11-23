@@ -1,0 +1,21 @@
+body {
+  margin: 0;
+  padding: 2rem;
+  color: #1b3429;
+  background: #eff5ef;
+  font: 1.1rem/1.5 system-ui, sans-serif;
+}
+
+button {
+  padding: 0.6rem 1rem;
+  color: inherit;
+  background: white;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: inherit;
+}
+
+button:focus {
+  outline: 3px solid #99551e;
+  outline-offset: 3px;
+}

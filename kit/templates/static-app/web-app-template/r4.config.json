@@ -8,13 +8,5 @@
     "app.js",
     "sdk.js",
     "app-lifecycle.js"
-  ],
-  "runtimeMinimum": "0.3.0-r127",
-  "plugins": {
-    "mcu-control": "0.3.0-r41"
-  },
-  "sdk": {
-    "orderlyHome": false
-  },
-  "lifecycle": "explicit"
+  ]
 }

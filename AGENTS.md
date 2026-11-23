@@ -1,9 +1,14 @@
 # R4 工作区 Agent 指南
 
-先读 [README](README.md)。从当前工作区的 [kit/AGENTS.md](kit/AGENTS.md) 查任务指引，直接运行 `kit/` 下的工具并使用其中的 SDK、模板和 Skills。首次准备环境时读 [Setup Env](kit/skills/setup-env/SKILL.md)。
+先读 [README](README.md)。套件在 [kit/](kit/README.md)。从工作区根目录运行 `./r4`。
 
-- 操作现有 App 前，确定用户指定的 App，检查其 Git 根目录，再读取 App 自己的 `AGENTS.md`、清单和依赖锁（如有）。
-- 新 App 放到 `apps/<app-id>/`，单独初始化 Git，交付产物放到 `output/`。
-- 工作区更新使用 [Update Workspace](kit/skills/update-workspace/SKILL.md)。它验证工作区的发布 Tag 后快进。遇到未提交的工作区改动或分支冲突时报告现状。
-- App 迁移由用户单独发起。保留 App 现有源码、素材和 Git 工作树，检查改动后再按用户要求提交或推送。
-- 连接真机、安装、启动、动作和同步设备平台按设备交付手册执行，分别核对授权和目标。
+| 任务 | Skill |
+| --- | --- |
+| 准备工具、更新工作区 | [setup](.agents/skills/setup/SKILL.md) |
+| 创建、接入 SDK、验证 | [develop](.agents/skills/develop/SKILL.md) |
+| 打包、Git、设备交付 | [deliver](.agents/skills/deliver/SKILL.md) |
+| 复现失败 | [debug](.agents/skills/debug/SKILL.md) |
+
+- 操作现有 App 前确认目标、App 自己的 Git 根目录和项目说明。新 App 默认建在 `apps/<app-id>/`。
+- App 迁移单独执行，保留用户源码、资源及 Git 工作树。按用户要求提交或推送。
+- 真机连接、安装、启动、动作及平台同步按交付流程分别核对授权和目标。

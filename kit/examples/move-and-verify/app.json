@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "move-and-verify",
   "name": "移棋并复核",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {"orientation": "landscape", "fullscreen": true},

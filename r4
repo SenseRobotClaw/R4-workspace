@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+root="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+if ! command -v uv >/dev/null 2>&1; then
+    printf '%s\n' '缺少 uv，请先按 .agents/skills/setup/SKILL.md 准备主机环境。' >&2
+    exit 1
+fi
+if [ "${1:-}" = simulate ]; then
+    exec uv run --project "$root/kit" --locked --extra simulation python "$root/kit/tools/r4-app.py" "$@"
+fi
+exec uv run --project "$root/kit" --locked python "$root/kit/tools/r4-app.py" "$@"

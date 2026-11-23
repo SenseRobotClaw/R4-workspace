@@ -1,15 +1,19 @@
 # R4 Workspace
 
-在电脑上创建、模拟和打包 R4 机器人应用。从 [START-HERE.html](START-HERE.html) 开始，或在 Agent 中打开工作区并使用下面的提示词。
+用 SDK 开发 R4 机器人 App。开发套件位于 `kit/`，新 App 放在 `apps/` 并各自管理 Git。
 
-> 先读工作区的 AGENTS.md，帮我准备 R4 开发环境。创建一个「移棋并复核」App，用浏览器验证正常移棋和目标格占用。
+## 5 分钟快速开始
 
-| 路径 | 用途 |
-| --- | --- |
-| [kit/](kit/README.md) | 直接使用的 SDK、工具、模板、Skills 和仿真 |
-| `apps/` | 用户自己的 App，每个 App 各自管理 Git |
-| `references/` | 按固定版本获取的参考 App |
-| `output/` | IPK、摘要和验收记录 |
-| `.r4/` | 设备发行缓存和本地检查记录 |
+打开 [START-HERE.html](START-HERE.html)，复制提示词给 Agent。需要手动执行时，从工作区根目录运行：
 
-四个本地目录随任务创建，由工作区 Git 忽略。使用 Git 获取工作区后，可以对 Agent 说「更新 R4 工作区到指定发布版本」。设备部署由 [Deploy App](kit/skills/deploy-app/SKILL.md) 按需检查平台。[初始化、更新与发布](bootstrap/README.md)
+```sh
+uv sync --project kit --locked
+./r4 create apps/my-board-app --example move-and-verify --name "移棋并复核"
+./r4 preview apps/my-board-app
+```
+
+浏览器打开命令打印的地址，在「重置为空目标」和「重置为占用目标」场景分别执行一次。然后用 `./r4 check apps/my-board-app` 检查，或用 `./r4 package apps/my-board-app output` 生成安装包。
+
+- 安装工具与 Agent 入口见 [AGENTS.md](AGENTS.md)。
+- 开发路径、SDK 与示例见[开发套件](kit/README.md)。
+- 工作区更新与离线分发见[发布说明](bootstrap/README.md)。

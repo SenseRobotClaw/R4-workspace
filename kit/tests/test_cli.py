@@ -36,9 +36,16 @@ class StandaloneProjectTest(unittest.TestCase):
                     self.assertEqual(manifest["id"], "lesson")
                     self.assertEqual(manifest["permissions"], ["input.keys"])
                     targets = {entry.name.removeprefix(prefix) for entry in data if entry.isfile()}
-                    declared = json.loads((root / "lesson/app-package.json").read_text())["include"]
+                    declared = json.loads((root / "lesson/r4.config.json").read_text())["include"]
                     self.assertEqual(targets, set(declared))
-            self.assertNotEqual(self.run_cli(root, "package", "lesson", "build").returncode, 0)
+            conflict = self.run_cli(root, "package", "lesson", "build")
+            self.assertNotEqual(conflict.returncode, 0)
+            self.assertIn("--force", conflict.stderr)
+            self.assertEqual(self.run_cli(root, "package", "lesson", "build", "--force").returncode, 0)
+            for name in ("sdk.js", "app-lifecycle.js", "board-task.js", "README.md", "AGENTS.md"):
+                self.assertTrue((root / "lesson" / name).is_file(), name)
+            self.assertTrue((root / "lesson/.git").is_dir())
+
 
     def test_missing_relative_resource_blocks_packaging(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -51,3 +58,18 @@ class StandaloneProjectTest(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("missing.css", result.stderr)
             self.assertFalse((root / "build").exists())
+
+
+    def test_legacy_source_uses_locked_assets_without_rewriting_project(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            result = self.run_cli(root, "create", "lesson", "--example", "move-and-verify", "--no-git")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            app = root / "lesson"
+            (app / "r4.config.json").rename(app / "app-package.json")
+            for name in ("sdk.js", "app-lifecycle.js", "board-task.js"):
+                (app / name).unlink()
+            result = self.run_cli(root, "check", "lesson")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse((app / "sdk.js").exists())
+            self.assertFalse((app / ".git").exists())
