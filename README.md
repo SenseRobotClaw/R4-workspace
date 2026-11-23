@@ -1,6 +1,12 @@
 # R4 Workspace
 
-用 SDK 开发 R4 机器人 App。开发套件位于 `kit/`，新 App 放在 `apps/` 并各自管理 Git。
+**R4 Workspace 是面向第三方开发者的 R4 机器人应用开发工作区。** 获取本仓库后，即可使用 `kit/` 中的 SDK、示例、开发工具和 Agent 指引。新应用放在 `apps/`，每个应用独立管理 Git。
+
+本地开发、浏览器预览、MuJoCo 仿真和 IPK 打包无需访问内部 GitLab，也无需另行获取 `web-apps`、`web-packages` 或其他内部源码仓库。案例若提及参考应用的源码路径，仅用于标识经验来源；开发时以本工作区附带的示例、SDK 参考和验收步骤为准。
+
+## 真机交付
+
+本工作区可以生成 App 安装包。第三方真机部署还需要 R4 团队提供适配器、正式设备兼容清单及签名发行配置。当前套件未配置正式设备发行组合。安装后需要在 Launcher 显示卡片或在重启后保留时，还需获准的应用登记入口。具体条件见[部署与平台兼容检查](kit/docs/platform-deployment.md)和 [Launcher 持久交付](kit/docs/launcher-delivery.md)。
 
 ## 5 分钟快速开始
 
