@@ -28,3 +28,5 @@ description: 创建 R4 App、接入 SDK，并用浏览器或 MuJoCo 验证功能
 涉及更换棋盘或棋盘类型不一致时，先区分视觉分类与机械臂配置。按[棋盘准备](../../../kit/docs/sdk/vision-and-motion.md#先区分实物棋盘与机械臂配置)执行分类、定位、释放、配置同步和回读；不得把 initialize 请求或 board.mode 当作实物检测结果。
 
 开发真实视觉取放应用时，可读[开发案例](../../../kit/docs/case-studies/board-a-to-left-tray.md)，复用需求到实物验收的证据链。对象、目标、准备姿态、坐标与参数、授权和默认手检策略以当前 App 为准，不复制样机常量。
+
+设计“再做一次”之前，先列[资源生命周期矩阵](../../../kit/docs/reference/lifecycle.md)：资源、生命周期、同页重复及失败后状态。字母观察之后不要重新初始化另一相机配置。App 的 AGENTS.md 首屏记录实际限制，行为设计不复制当前版本；CHANGELOG 记录行为差异。

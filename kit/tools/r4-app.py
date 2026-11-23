@@ -122,9 +122,9 @@ def project_docs(project, destination):
         kit_link = quote(Path(os.path.relpath(KIT, destination)).as_posix())
     except ValueError:
         kit_link = quote(KIT.as_uri(), safe="/:%")
-    for name in ("README.md", "AGENTS.md"):
+    for name in ("README.md", "AGENTS.md", "CHANGELOG.md"):
         template = (KIT / "templates/project-docs" / name).read_text(encoding="utf-8")
-        (project / name).write_text(template.replace("{kit}", kit_link), encoding="utf-8")
+        (project / name).write_text(template.replace("{kit}", kit_link).replace("{version}", read_json(project / "app.json")["version"]), encoding="utf-8")
     ignore = project / ".gitignore"
     if not ignore.exists():
         ignore.write_text("dist/\n.venv/\n", encoding="utf-8")
@@ -373,11 +373,22 @@ def main():
     simulation.add_argument("app", nargs="?", type=Path, help="独立 App 目录，缺省使用取放演示")
     simulation.add_argument("--port", type=int, default=8765)
     simulation.add_argument("--viewer", action="store_true", help="同时打开 MuJoCo 3D 窗口")
+    docs = commands.add_parser("verify-docs", help="核对文档、入口、Node回归与验收包的一致性")
+    docs.add_argument("app", type=Path)
     logs.add_arguments(commands.add_parser("logs", help="查看最近运行或导出设备会话日志"))
     args = parser.parse_args()
     try:
         if args.command == "logs":
             logs.run(args, KIT.parent)
+            return
+        if args.command == "verify-docs":
+            import verify_docs
+            with tempfile.TemporaryDirectory(prefix="r4-docs-") as directory:
+                source = args.app.absolute()
+                stage = Path(directory) / source.name
+                verify_snapshot()
+                prepare(source, stage)
+                print(json.dumps(verify_docs.verify(source, KIT, KIT.parent, stage), ensure_ascii=False))
             return
         context = nullcontext()
         if args.command in ("preview", "simulate"):

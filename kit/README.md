@@ -10,6 +10,7 @@
 | 调用 SDK 并在仿真中执行回零 | [Hello Robot](examples/hello-robot/README.md) |
 | 调试 MuJoCo 棋盘和运动 | [本机仿真](simulation/mujoco/README.md) |
 | 准备授权的设备交付 | [部署和兼容检查](docs/platform-deployment.md) |
+| 不熟悉机器人时用自然语言开发 | [Vibe Coding 协作规程](docs/vibe-coding.md) |
 
 SDK、类型和能力目录版本由 [平台锁](platform.lock.json) 固定。应用清单与资源声明见[开发和校验](docs/getting-started/README.md)，接口用法见 [SDK API](docs/sdk/api-reference.md)，失败处理见[故障排查](docs/troubleshooting.md)。
 
@@ -22,3 +23,9 @@ SDK、类型和能力目录版本由 [平台锁](platform.lock.json) 固定。�
 ## Agent 自助排查
 
 按用户现象进入[六类问题知识库](docs/knowledge/README.md)：视觉、机械臂、SDK 与设备、App 运行、部署、验证与性能。Agent 自行查证并解决技术问题，用户仅在必要时配合实物操作或描述现场。
+
+## 文档与重复运行检查
+
+App 修改后从工作区运行 `./r4 verify-docs apps/<app-id>`。该命令运行 App Node 测试并核对版本声明、打包脚本、当前验证摘要及本地 IPK；不证明新真机效果。见[文档事实源与升级清单](docs/reference/documentation.md)、[错误原文](docs/reference/errors.md)、[按键](docs/reference/keys.md)、[资源生命周期](docs/reference/lifecycle.md)。
+
+运动 App 只有 ADB 开发机时，按[受控运行与终态采集](docs/run-motion-app.md)操作。

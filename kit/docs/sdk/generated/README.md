@@ -1,5 +1,8 @@
 # 锁定版本 API 参考
 
+调用前先查[资源生命周期与同页重复](../../reference/lifecycle.md)、[错误原文](../../reference/errors.md)、[按键](../../reference/keys.md)。字母观察后不要循环初始化另一相机配置。
+
+
 本目录逐字节复制自同一契约版本生成的 Web API 参考。来源、契约摘要和各文件 SHA-256 在 [reference-snapshot.json](../reference-snapshot.json) 中记录。
 
 - [字母观察](vision-observe.md)

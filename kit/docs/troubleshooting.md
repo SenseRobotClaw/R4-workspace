@@ -20,3 +20,9 @@
 识别、坐标或取放能力出现真实缺项时，由 Agent 按[SDK-002](knowledge/sdk-device.md#sdk-002)整理已有调用链、最小复现及平台交付要求，面向平台维护者处理，不把技术材料搜集转给普通用户。
 
 涉及“已识别却不动”“只到上方未吸”“动作完成但复核失败”时，参照[真实案例的分阶段排查](case-studies/board-a-to-left-tray.md#4-按失败阶段缩小问题不反复重跑整条链路)，先定位第一处实际失败并取同帧证据。
+
+## 同页重跑、错误搜索与按键
+
+遇到 `Camera configuration is retained by active consumers`，先查[VIS-004](knowledge/vision.md#vis-004)，不要加权限或循环 initialize。调用能否重复看[生命周期](reference/lifecycle.md)；完整英文原文与错误码看[错误附录](reference/errors.md)；物理 OK 对应逻辑 Enter，注入 E，完整表见[键参考](reference/keys.md)。
+
+运动 App 的 ADB 开发机路径见[受控运行指南](run-motion-app.md)，正式兼容清单为空时不能凭文档假定已有一键部署。升级后运行 `./r4 verify-docs <app>`，范围与限制见[文档校验](reference/documentation.md)。

@@ -42,7 +42,7 @@ class StandaloneProjectTest(unittest.TestCase):
             self.assertNotEqual(conflict.returncode, 0)
             self.assertIn("--force", conflict.stderr)
             self.assertEqual(self.run_cli(root, "package", "lesson", "build", "--force").returncode, 0)
-            for name in ("sdk.js", "app-lifecycle.js", "board-task.js", "README.md", "AGENTS.md"):
+            for name in ("sdk.js", "app-lifecycle.js", "board-task.js", "README.md", "AGENTS.md", "CHANGELOG.md"):
                 self.assertTrue((root / "lesson" / name).is_file(), name)
             self.assertTrue((root / "lesson/.git").is_dir())
 

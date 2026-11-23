@@ -49,3 +49,19 @@
 **用户配合：** 目标含糊时问“放进哪个盒子？”；需要实物标记时请用户标记。不要要求用户提供坐标系、原点、格距或标定参数。
 
 **依据与限制：** [坐标说明](../sdk/vision-and-motion.md#选择执行坐标)、[API 索引](../sdk/api-reference.md)。固定 go_x13 公式不推广到任意设备。
+
+## VIS-004
+
+**现象与原文：** `BUSY` · `Camera configuration is retained by active consumers`，常发生在“再做一次”。
+
+**适用：** 字母观察之后再次初始化另一相机配置。不是权限问题。
+
+**Agent 自查：** 查本页 initialize、release、observeLetters 顺序及 sessionId。字母观察会保留页级相机消费者；release 只结束显式视觉会话，releaseModel 不释放相机。
+
+**修复与继续：** 棋盘准备每页一次；重跑复用准备，重新 Home 和观察，禁止复用旧来源。需要切配置时正常关闭页面并确认收尾后重开。showLauncher 返回 false 不代表退出。不要加 camera.control、循环 initialize 或重启来伪造释放。
+
+**完成验证：** 本地覆盖重复运行不再 initialize；授权真机用同配置第二次观察，核对准备复用及新 observationId，不以第一次通过代替重复执行验收。
+
+**用户配合：** 仅需重新放对象等实物操作；生命周期与会话由 Agent 判断。
+
+**依据与限制：** [生命周期矩阵](../reference/lifecycle.md)、[错误原文附录](../reference/errors.md)。初始化前的其他 BUSY 原因不能混为相同配置冲突。

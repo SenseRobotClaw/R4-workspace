@@ -18,3 +18,5 @@ description: 用最小 App 复现 R4 开发环境、预览、SDK、构建或交�
 遇到 App 自定义的“缺接口”或“坐标不可用”码时，先定位生成它的 return/throw，核对是否只是尚未实现的分支。固定 go_x13 目标交点可按[公开换算](../../../kit/docs/sdk/vision-and-motion.md#左侧-a--55-的现有实现路径)组合已有取放接口。中央 no-detections 与首帧 sceneMotion=1 分别按任务范围和立即补采处理，不把它们误判成没有左侧来源或持续运动。新增模块后检查实际 HTML 入口加载顺序。
 
 涉及真实视觉取放时，按[案例](../../../kit/docs/case-studies/board-a-to-left-tray.md)定位第一处实际失败，分别核对同帧候选、坐标、动作参数、现场效果和新观察。已有动作完成证明而仅复核失败时，不整段重放。用户已明确授权设备验证时，本地检查通过不能替代后续真机工作；当前状态仍按恢复与互斥规则核对。
+
+先读目标 App 的 AGENTS.md 已知限制。优先用[错误原文](../../../kit/docs/reference/errors.md)检索，按[按键参考](../../../kit/docs/reference/keys.md)注入，不猜逻辑键。遇到 Camera configuration is retained by active consumers，按[VIS-004](../../../kit/docs/knowledge/vision.md#vis-004)查页级相机消费者，不加权限或重复 initialize。

@@ -1,6 +1,6 @@
 # 常见问题
 
-普通用户可以直接描述希望机器人做什么，不需要先学习 SDK、坐标、权限或部署命令。Coding Agent 应自行查资料、排查并验证；确有必要时，只请用户配合实物操作或描述现场现象。
+普通用户可以直接描述希望机器人做什么，不需要先学习 SDK、坐标、权限或部署命令。Coding Agent 应自行查资料、排查并验证；确有必要时，只请用户配合实物操作或描述现场现象。协作分工、提问和完成标准见[Vibe Coding 协作规程](vibe-coding.md)。
 
 ## 我该怎样开始？
 
@@ -38,3 +38,9 @@
 ## 其他 App 怎样借鉴？
 
 Agent 先按[六类问题知识库](knowledge/README.md)匹配当前现象，再查公开 API 与实现。完整经验来源见[棋盘 A 放入左棋盒复盘](case-studies/board-a-to-left-tray.md)。案例中的设备布局、原生行程、Home 约定和默认手检策略不是所有 App 的统一设置。
+
+## 同页重跑、错误搜索与按键
+
+遇到 `Camera configuration is retained by active consumers`，先查[VIS-004](knowledge/vision.md#vis-004)，不要加权限或循环 initialize。调用能否重复看[生命周期](reference/lifecycle.md)；完整英文原文与错误码看[错误附录](reference/errors.md)；物理 OK 对应逻辑 Enter，注入 E，完整表见[键参考](reference/keys.md)。
+
+运动 App 的 ADB 开发机路径见[受控运行指南](run-motion-app.md)，正式兼容清单为空时不能凭文档假定已有一键部署。升级后运行 `./r4 verify-docs <app>`，范围与限制见[文档校验](reference/documentation.md)。

@@ -2,6 +2,8 @@
 
 本库供 Coding Agent 自行查阅和执行。用户描述想做的事和实际现象；Agent 负责查文档、代码、示例、设备能力、日志，修复并验证。不要让普通用户选择接口、坐标系、模式编号、原生行程、权限或软件版本。
 
+首次协作或需要确认用户与 Agent 的分工时，先读[Vibe Coding 协作规程](../vibe-coding.md)；本文各卡用于按现象深入。
+
 ## 按用户现象进入
 
 | 用户描述 | 领域与处理卡 |
@@ -63,3 +65,14 @@ flowchart TD
 ## 维护处理卡
 
 每张卡保留稳定编号，包含：用户现象、适用范围、Agent 自查顺序、修复与继续条件、完成验证、可选非技术配合、依据与迁移限制。新卡写可执行判断，不追加聊天流水账。共性方法放卡中，单次设备历史放案例和本地诊断；不把旧现场状态写成“当前设备状态”。
+
+## 按报错原文进入
+
+| 原文检索 | 入口 |
+| --- | --- |
+| Camera configuration is retained by active consumers | [VIS-004](vision.md#vis-004) |
+| Camera session cleanup is pending / Previous camera session cleanup is pending | [BUSY](../reference/errors.md#busy) |
+| Invalid handRegion | [INVALID_ARGUMENT](../reference/errors.md#invalid_argument) |
+| MCU_PICK_EMPTY: pick completed with no piece; Home and re-observe before retry | [MCU_PICK_EMPTY](../reference/errors.md#mcu_pick_empty) |
+
+按键不确定先查[键参考](../reference/keys.md)，资源能否重复先查[生命周期](../reference/lifecycle.md)。
