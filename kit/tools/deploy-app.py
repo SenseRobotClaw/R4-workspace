@@ -12,6 +12,7 @@ import time
 from zipfile import BadZipFile
 
 from platform_release import fetch_release, json_object, require, safe_directory, sha256, token, verify_release
+from run_log import RunLog, label
 
 
 KIT = Path(__file__).resolve().parents[1]
@@ -20,11 +21,15 @@ PLATFORM_COMPONENT = re.compile(r"(?:web-runtime|sdk-service|sdk-plugin-[a-z0-9-
 
 
 def backend(args, operation, *extra):
+    args.run_log.step(operation)
     result = subprocess.run(
         [str(args.adapter), operation, "--target", args.target, *map(str, extra)],
         capture_output=True, text=True, timeout=600,
     )
+    if result.returncode:
+        args.run_log.record("adapter.failed", stage=operation, exitCode=result.returncode)
     require(result.returncode == 0, f"{operation} 失败，停止后续操作。{result.stderr.strip()}")
+    args.run_log.record("adapter.completed", stage=operation)
     return json_object(result.stdout) if operation in ("preflight", "inspect") else None
 
 
@@ -116,13 +121,16 @@ def run(args):
     require(args.app.suffix == ".ipk" and sha256(args.app) == args.sha256, "App IPK 摘要不匹配")
     device = backend(args, "preflight")
     safe_device(device)
+    args.run_log.step("resolve-platform")
     profile = read_profile(args.compat, device)
     state_dir = args.workspace / ".r4"
     require(not state_dir.is_symlink(), "工作区 .r4 不能是符号链接")
     state_dir.mkdir(exist_ok=True)
     cache = safe_directory(state_dir, "device-checks")
     packages = device_packages(args, device, cache)
+    args.run_log.step("decide-platform")
     status, release = decision(profile, packages)
+    args.run_log.record("deployment.plan", status=status, release=label(release["id"]))
     plan = {"status": status, "target": args.target, "identity": device_identity(device),
             "appSha256": args.sha256, "current": packages, "release": release["id"],
             "plannedPackages": release["packages"]}
@@ -138,6 +146,7 @@ def run(args):
     require(sha256(args.app) == args.sha256, "App IPK 在部署前已变化")
     backend(args, "deploy-app", "--app-ipk", args.app, "--sha256", args.sha256,
             "--expected", expected_state(device, release["packages"]))
+    args.run_log.record("deployment.completed", platformUpdated=status == "update-required")
     print_result({**plan, "status": "deployed", "platformUpdated": status == "update-required"})
 
 
@@ -146,6 +155,7 @@ def expected_state(device, packages):
 
 
 def sync_platform(args, profile, release, device, packages, state_dir):
+    args.run_log.step("verify-platform-release")
     platform_cache = safe_directory(state_dir, "platform")
     with TemporaryDirectory(prefix=".verify-", dir=platform_cache) as temporary:
         temporary = Path(temporary)
@@ -183,7 +193,10 @@ def main():
     parser.add_argument("--approve-update", help="用户确认的平台更新计划标识")
     args = parser.parse_args()
     try:
-        run(args)
+        with RunLog(args.workspace, "deploy", args.app.stem) as run_log:
+            args.run_log = run_log
+            run_log.step("verify-app")
+            run(args)
     except (OSError, KeyError, TypeError, ValueError, BadZipFile, subprocess.SubprocessError) as error:
         print(str(error), file=sys.stderr)
         return 1

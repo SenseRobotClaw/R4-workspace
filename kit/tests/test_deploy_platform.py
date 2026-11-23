@@ -153,6 +153,13 @@ class DeployPlatformTest(unittest.TestCase):
         self.assertTrue(result["platformUpdated"])
         self.assertEqual(self.operations()[-4:], ["inspect", "sync", "inspect", "deploy-app"])
         self.assertEqual((self.root / "installed-app.ipk").read_bytes(), self.ipk.read_bytes())
+        newest = max((self.workspace / ".r4/logs").glob("*.jsonl"))
+        entries = [json.loads(line) for line in newest.read_text().splitlines()]
+        self.assertIn({"stage": "sync", "event": "adapter.completed"},
+                      [{k: entry[k] for k in ("stage", "event") if k in entry} for entry in entries])
+        self.assertTrue(next(entry["platformUpdated"] for entry in entries
+                             if entry["event"] == "deployment.completed"))
+        self.assertNotIn(str(self.root), newest.read_text())
         self.assertEqual(json.loads(self.device.read_text())["packages"], NEW)
         cached = self.workspace / ".r4/platform/2030.1.2/platform.zip"
         self.assertEqual(sha(cached), sha(self.bundle))

@@ -16,4 +16,9 @@ uv sync --project kit --locked
 
 - 安装工具与 Agent 入口见 [AGENTS.md](AGENTS.md)。
 - 开发路径、SDK 与示例见[开发套件](kit/README.md)。
+- 最近一次运行、部署与真机诊断见[日志说明](kit/docs/logs.md)。
 - 工作区更新与离线分发见[发布说明](bootstrap/README.md)。
+
+- 真实 App 的开发、调试、验证及耗时复盘见[棋盘 A 放入左棋盒案例](kit/docs/case-studies/board-a-to-left-tray.md)。
+
+- 使用 Agent 开发时的分工及按现象排查入口见[问题知识库](kit/docs/knowledge/README.md)，无需用户自行判断接口、参数或版本。

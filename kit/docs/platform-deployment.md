@@ -1,10 +1,10 @@
 # 部署和平台兼容检查
 
-从 `R4-Workspace` 根目录运行 `kit/tools/deploy-app.py`。提供指定设备、平台团队批准的设备适配器、App IPK 和已确认的 SHA-256。可以先不带 `--apply` 看计划。正常部署已有授权时，兼容设备可直接用 `--apply`。返回 `update-required` 时，确认计划后加 `--approve-update <approval>`；已变化的计划需要重新确认。现场签名包可以通过 `--bundle <本地 ZIP>` 提供。
+从 `R4-Workspace` 根目录运行 `./r4 deploy`。提供指定设备、平台团队批准的设备适配器、App IPK 和已确认的 SHA-256。可以先不带 `--apply` 看计划。正常部署已有授权时，兼容设备可直接用 `--apply`。返回 `update-required` 时，确认计划后加 `--approve-update <approval>`；已变化的计划需要重新确认。现场签名包可以通过 `--bundle <本地 ZIP>` 提供。
 
 ```sh
-uv run --project kit --locked python kit/tools/deploy-app.py \
-  --workspace . --adapter <平台团队提供的适配器> --target <设备标识> \
+./r4 deploy \
+  --adapter <平台团队提供的适配器> --target <设备标识> \
   --app <App IPK> --sha256 <App SHA-256> --apply
 ```
 
@@ -30,3 +30,20 @@ uv run --project kit --locked python kit/tools/deploy-app.py \
 写入操作成功返回退出码 0，失败返回非零。更新失败或更新后版本复核失败时，工作区暂停后续 App 安装。
 
 本地验证从套件源码目录运行 `python -m unittest discover -s tests -p 'test_deploy_platform.py' -v`，需要 Python、Git 和 `ssh-keygen`。测试用临时签名密钥、设备状态文件和测试发行 ZIP。
+
+失败后可用 [部署日志](logs.md) 复查阶段并按会话导出设备诊断。
+
+## 一次性验证只读 App
+
+指定 USB 设备和已校验的 IPK。从工作区运行：
+
+```sh
+./r4 deploy --verify --serial <ADB序列号> \
+  --app <App-IPK> --sha256 <IPK-SHA-256>
+```
+
+入口适合先观察、检查目标格和报告结果的专项试点。它只接收声明只读权限的 IPK，使用独立 Device Local 会话。Launcher 正在运行时，先确认它位于桌面且无在途业务，再正常停止。设备报告可安装后上传并预检依赖。同版本仅在已安装文件摘要一致时复用，摘要不一致时停止。
+
+App 在任务结束时通过控制台发送一条 `R4_TASK_RESULT {"state":"blocked","code":"GRID_TRANSFER_UNAVAILABLE","timingsMs":{"total":7000}}`。工具只读取本次 App 版本和新 Runtime 会话的结果，收到后立即报告。运行状态空闲后停止验收会话，恢复原先的 Launcher 或停止状态。未知结果、超时或控制端改变时保留现场。默认等待结果最多 25 秒，按需使用 `--timeout` 调整。
+
+每阶段耗时写到 `.r4/logs/`。分别输出到任务结果和到恢复完成的时间。诊断导出到 `output/diagnostics/`。此流程使用现有设备组件。需要更新平台、Launcher 登记或验证实际机械臂取放时，按对应交付流程执行。

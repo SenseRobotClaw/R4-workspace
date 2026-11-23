@@ -27,7 +27,7 @@ def run_with_viewer(server, display):
         server_thread.join()
 
 
-def run(kit, port, viewer=False, app=None, files=None):
+def run(kit, port, viewer=False, app=None, files=None, run_log=None):
     """托管内置演示或已经通过静态校验的独立 App。"""
     assets = kit / "simulation/mujoco/assets"
     display = None
@@ -40,7 +40,9 @@ def run(kit, port, viewer=False, app=None, files=None):
         app, files = load_demo(kit)
     simulation = Simulation(assets, viewer=display)
     try:
-        with serve_app(simulation, files, app["entry"], app["permissions"], port) as server:
+        with serve_app(simulation, files, app["entry"], app["permissions"], port, run_log) as server:
+            if run_log:
+                run_log.record("simulation.listening", port=server.server_port)
             print(f"MuJoCo 仿真地址 {server.origin}/\n场景 SHA-256: {simulation.digest}", flush=True)
             if viewer:
                 run_with_viewer(server, display)

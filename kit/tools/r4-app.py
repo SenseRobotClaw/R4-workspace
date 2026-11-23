@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """从任意目录创建、预览、校验和打包离线 R4 静态 App。"""
 import argparse
+from contextlib import nullcontext
 from functools import partial
 import hashlib
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -14,6 +15,8 @@ import tempfile
 from urllib.parse import quote
 
 from ipk_archive import write_package
+import logs
+from run_log import RunLog
 import validate_app
 
 KIT = Path(__file__).resolve().parents[1]
@@ -255,6 +258,14 @@ def newest_source(source, *, build_only=False):
                default=0)
 
 
+class PreviewHandler(SimpleHTTPRequestHandler):
+
+    def log_request(self, code="-", size="-"):
+        super().log_request(code, size)
+        if self.server.run_log and isinstance(code, int) and code >= 400:
+            self.server.run_log.record("http.failed", status=code)
+
+
 class PreviewServer(ThreadingHTTPServer):
     """通知用户重新校验快照，HTTP 仍只提供已校验的文件。"""
 
@@ -266,14 +277,19 @@ class PreviewServer(ThreadingHTTPServer):
         if self.modified_at != current:
             print("App 文件已变化。请重启预览；TypeScript App 请先重新构建。", flush=True)
             self.modified_at = current
+            if self.run_log:
+                self.run_log.record("preview.source-changed")
 
 
-def preview(source, stage, port, entry):
+def preview(source, stage, port, entry, run_log=None):
     """只提供完成校验的资源，同时避免预览器暴露源码目录。"""
-    handler = partial(SimpleHTTPRequestHandler, directory=str(stage))
+    handler = partial(PreviewHandler, directory=str(stage))
     with PreviewServer(("127.0.0.1", port), handler) as server:
         server.source = source
         server.modified_at = newest_source(source)
+        server.run_log = run_log
+        if run_log:
+            run_log.record("preview.listening", port=server.server_port)
         print(f"预览地址 http://127.0.0.1:{server.server_port}/{entry}", flush=True)
         try:
             server.serve_forever()
@@ -281,7 +297,7 @@ def preview(source, stage, port, entry):
             pass
 
 
-def simulate(args):
+def simulate(args, run_log=None):
     """可选安装 MuJoCo 后启动回环仿真。"""
     try:
         from r4_sim.launch import run
@@ -290,7 +306,7 @@ def simulate(args):
             raise
         raise ValueError("请用 uv run --locked --extra simulation 启动 MuJoCo") from error
     if args.app is None:
-        run(KIT, args.port, args.viewer)
+        run(KIT, args.port, args.viewer, run_log=run_log)
         return
     with tempfile.TemporaryDirectory(prefix="r4-simulation-") as directory:
         source = args.app.absolute()
@@ -298,7 +314,40 @@ def simulate(args):
         app, _ = prepare(source, stage)
         files = {path.relative_to(stage).as_posix(): path.read_bytes()
                  for path in stage.rglob("*") if path.is_file()}
-        run(KIT, args.port, args.viewer, app, files)
+        run(KIT, args.port, args.viewer, app, files, run_log=run_log)
+
+
+def execute(args, run_log=None):
+    if run_log:
+        run_log.step("verify-sdk")
+    verify_snapshot()
+    if args.command == "simulate":
+        run_log.step("simulate")
+        simulate(args, run_log)
+        return
+    if args.command == "create":
+        create(args)
+        return
+    if args.command == "sync-sdk":
+        sync_sdk(args.app.absolute())
+        print("已核对 App SDK。TypeScript 项目请重新执行 npm run build")
+        return
+    with tempfile.TemporaryDirectory(prefix="r4-static-") as directory:
+        source = args.app.absolute()
+        stage = Path(directory) / source.name
+        if run_log:
+            run_log.step("prepare-app")
+        app, depends = prepare(source, stage)
+        if args.command == "preview":
+            run_log.step("preview")
+            preview(source, stage, args.port, app["entry"], run_log)
+        elif args.command == "check":
+            print(f"检查通过: {app['id']} {app['version']}")
+        else:
+            files = {path.relative_to(stage).as_posix(): path.read_bytes()
+                     for path in stage.rglob("*") if path.is_file()}
+            output, digest = write_package(args.output, app, files, ARCHITECTURE, depends, force=args.force)
+            print(f"{output.resolve()}\nSHA256: {digest}\n权限: {', '.join(app['permissions'])}")
 
 
 def main():
@@ -324,33 +373,19 @@ def main():
     simulation.add_argument("app", nargs="?", type=Path, help="独立 App 目录，缺省使用取放演示")
     simulation.add_argument("--port", type=int, default=8765)
     simulation.add_argument("--viewer", action="store_true", help="同时打开 MuJoCo 3D 窗口")
+    logs.add_arguments(commands.add_parser("logs", help="查看最近运行或导出设备会话日志"))
     args = parser.parse_args()
     try:
-        verify_snapshot()
-        if args.command == "simulate":
-            simulate(args)
+        if args.command == "logs":
+            logs.run(args, KIT.parent)
             return
-        if args.command == "create":
-            create(args)
-            return
-        if args.command == "sync-sdk":
-            sync_sdk(args.app.absolute())
-            print("已核对 App SDK。TypeScript 项目请重新执行 npm run build")
-            return
-        with tempfile.TemporaryDirectory(prefix="r4-static-") as directory:
-            source = args.app.absolute()
-            stage = Path(directory) / source.name
-            app, depends = prepare(source, stage)
-            if args.command == "preview":
-                preview(source, stage, args.port, app["entry"])
-            elif args.command == "check":
-                print(f"检查通过: {app['id']} {app['version']}")
-            else:
-                files = {path.relative_to(stage).as_posix(): path.read_bytes()
-                         for path in stage.rglob("*") if path.is_file()}
-                output, digest = write_package(args.output, app, files, ARCHITECTURE, depends, force=args.force)
-                print(f"{output.resolve()}\nSHA256: {digest}\n权限: {', '.join(app['permissions'])}")
-    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.CalledProcessError, validate_app.ValidationError) as error:
+        context = nullcontext()
+        if args.command in ("preview", "simulate"):
+            app_name = args.app.absolute().name if args.app is not None else "mujoco-demo"
+            context = RunLog(KIT.parent, args.command, app_name)
+        with context as run_log:
+            execute(args, run_log)
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError, validate_app.ValidationError) as error:
         parser.exit(1, f"失败: {error}\n")
 
 

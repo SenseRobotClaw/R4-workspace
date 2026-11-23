@@ -2,6 +2,23 @@
 
 按你要实现的能力找方法和参考代码。本表列出示例使用的主要接口及其权限。应用还须按实际功能声明其他权限，并在连接后用 `device.getCapabilities()` 确认设备公告的能力和选项。
 
+## 视觉定位和搬运入口
+
+涉及识别、取放、目标格或坐标时，先读[视觉与搬运指南](vision-and-motion.md)，再查[同版本 API 参考](generated/README.md)。
+
+| 任务 | 方法 | 权限 | 说明 |
+| --- | --- | --- | --- |
+| 找到左侧字母 | `vision.observeLetters` | `vision.observe` | 全图观察、分区、手检及观察身份 |
+| 读取同一帧候选 | `vision.getObservationPage` | `vision.observe` | 按摘要页数读取，校验同一 observationId |
+| 查看同帧图像 | `vision.getObservationPreview` | `vision.observe` | 同源图片 URI 和图片元数据 |
+| 查询棋盘和适配器 | `arm.getStatus` | `device.read` | 格位范围、board.mode、worldTransfer |
+| 独立升降、吸取与 XY 移动 | `mcu.servo`、`mcu.cap`、`mcu.moveTcp` | `mcu.control` | 当前样机组合取放，见[逐步动作](vision-and-motion.md#棋盘-a-放入左棋盒的逐步动作)；原生行程不是毫米 |
+| 单步取子或放子 | `arm.moveTo` | `arm.motion` | 当前模式的 board/grid；支持动作和帧见公告 |
+| 按世界坐标复合取放 | `arm.transferPiece` | `arm.pieceTransfer` | 当前适配器的 arm-world/mm 来源与目标 |
+| 定位棋盘并观察棋子 | `visionControl.initialize/classify/locate/observe` | `vision.observe` | 会话化棋类视觉 |
+| 解析本步精确取放点 | `visionControl.resolveCoordinates` | `vision.observe` | 当前棋类观察的 board/grid 坐标 |
+| 编排整盘摆棋 | `piecePlacement.*` | `piece.placement` | 由平台作业编排，查摆棋参考 |
+
 ## 随 Starter Kit 交付
 
 | 能力 | 接口与权限 | Demo | 能检查什么 |
@@ -30,3 +47,9 @@
 1. 在[能力目录](../../sdk/capabilities.json)中按全名查方法。插件条目给出权限、能力名、契约版本及已定义选项。设备和屏幕等 Runtime 接口的权限同时查对应模板清单及平台说明。
 2. 用[类型声明](../../sdk/sdk-generated.d.ts)和上表的调用点核对参数与结果。通用 JSON 类型的字段语义继续查该版平台提供的接口契约。用[平台锁](../../platform.lock.json)核对 Runtime 与插件实现版本。
 3. 分开记录模拟和现场结果。播放提交、取放回执、相机画面和最终棋面各自使用对应的完成判据。[SDK 核心概念](core-concepts.md) · [现场验收表](../../../materials/pilot/r4-sdk-customer-site-acceptance.md)
+
+## 完整开发过程参考
+
+[棋盘 A 放入左棋盒案例](../case-studies/board-a-to-left-tray.md)展示从查公开能力、核对坐标、分解动作到真实验收的过程。案例不是新的 SDK 契约，也不把原生样机参数推广到其他设备。
+
+按“看得到却不动”“只到上方未吸”等现象排查时，从[分类处理卡](../knowledge/README.md)开始；先查本次证据，再按本表进入接口。

@@ -8,7 +8,7 @@ import sys
 from urllib.parse import urlsplit
 
 from .motion import MotionError
-from .sdk_rpc import invoke
+from .sdk_rpc import METHODS, invoke
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self, status, body, content_type="application/json"):
@@ -59,6 +59,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.json(404, {"error": {"code": "NOT_SUPPORTED", "message": "路径不存在"}})
 
     def do_POST(self):
+        method = None
         try:
             if not self.trusted_host() or not self.authorized():
                 self.json(403, {"error": {"code": "PERMISSION_DENIED", "message": "无效会话"}})
@@ -78,20 +79,29 @@ class Handler(BaseHTTPRequestHandler):
                     raise MotionError("PERMISSION_DENIED", "App 未声明 arm.motion")
                 if request != {}:
                     raise ValueError("重置只接受空对象")
+                method = "sim.reset"
                 result = self.server.simulation.command("reset")
             else:
                 if (not isinstance(request, dict) or set(request) != {"method", "params"}
                         or not isinstance(request["method"], str) or not isinstance(request["params"], dict)):
                     raise ValueError("无效 RPC 参数")
+                method = request["method"] if request["method"] in METHODS else "unknown"
                 result = self.server.rpc(request["method"], request["params"])
+            self.record_rpc(method, "ok")
             self.json(200, {"result": result})
         except MotionError as error:
+            self.record_rpc(method, error.code)
             self.json(200, {"error": {"code": error.code, "message": str(error)}})
         except (ValueError, UnicodeError) as error:
+            self.record_rpc(method, "INVALID_ARGUMENT")
             self.json(400, {"error": {"code": "INVALID_ARGUMENT", "message": str(error)}})
 
+    def record_rpc(self, method, code):
+        if self.server.run_log:
+            self.server.run_log.record("simulation.rpc", method=method, code=code)
 
-def serve_app(simulation, assets, entry, permissions, port):
+
+def serve_app(simulation, assets, entry, permissions, port, run_log=None):
     """为已校验 App 的文件和权限创建独立会话。调用方负责启动和关闭服务。"""
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     server.host = f"127.0.0.1:{server.server_port}"
@@ -102,4 +112,5 @@ def serve_app(simulation, assets, entry, permissions, port):
     server.entry = entry
     server.assets = assets
     server.token = secrets.token_hex(32)
+    server.run_log = run_log
     return server

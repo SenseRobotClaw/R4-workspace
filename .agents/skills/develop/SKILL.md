@@ -19,3 +19,12 @@ description: 创建 R4 App、接入 SDK，并用浏览器或 MuJoCo 验证功能
 先查 [SDK 方法与权限](../../../kit/docs/sdk/api-reference.md) 再接入新能力。连接后读取 `device.getCapabilities()`，按公告的 `available`、`actions`、`options` 和 App 权限决定行为。超时或断线时保留结果未知。
 
 练习 SDK 调用时可用 `./r4 create apps/hello-robot --example hello-robot`，再用 `./r4 simulate apps/hello-robot` 在本机 MuJoCo 验证。
+
+
+涉及视觉、机械臂、取放或目标格时，先读[视觉与搬运指南](../../../kit/docs/sdk/vision-and-motion.md)的任务表，再核对对应[锁定 API](../../../kit/docs/sdk/generated/README.md)。判断无法实现时，写出具体缺失的来源坐标、目标解析或设备适配，记录已查方法及设备拒绝；泛化 JSON 类型和缺少同名一体方法均不足以证明基础能力不可组合。
+
+涉及接口或坐标阻塞时，Agent 按[分类知识库](../../../kit/docs/knowledge/README.md)自行查公开资料、示例和设备证据。真正平台缺项按 SDK-002 形成维护记录，不向普通用户询问技术参数。只澄清业务目标和工具无法获得的现场事实。
+
+涉及更换棋盘或棋盘类型不一致时，先区分视觉分类与机械臂配置。按[棋盘准备](../../../kit/docs/sdk/vision-and-motion.md#先区分实物棋盘与机械臂配置)执行分类、定位、释放、配置同步和回读；不得把 initialize 请求或 board.mode 当作实物检测结果。
+
+开发真实视觉取放应用时，可读[开发案例](../../../kit/docs/case-studies/board-a-to-left-tray.md)，复用需求到实物验收的证据链。对象、目标、准备姿态、坐标与参数、授权和默认手检策略以当前 App 为准，不复制样机常量。
