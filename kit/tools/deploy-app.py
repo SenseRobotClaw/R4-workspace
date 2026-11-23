@@ -30,7 +30,7 @@ def backend(args, operation, *extra):
         args.run_log.record("adapter.failed", stage=operation, exitCode=result.returncode)
     require(result.returncode == 0, f"{operation} 失败，停止后续操作。{result.stderr.strip()}")
     args.run_log.record("adapter.completed", stage=operation)
-    return json_object(result.stdout) if operation in ("preflight", "inspect") else None
+    return json_object(result.stdout) if operation in ("preflight", "inspect", "launcher-support", "launcher-status") else None
 
 
 def safe_device(device):
@@ -118,7 +118,8 @@ def run(args):
     apps = (args.workspace / "apps").resolve()
     require(not args.adapter.is_relative_to(apps) and not args.compat.resolve().is_relative_to(apps),
             "设备适配器和兼容清单须由工作区或平台维护方提供")
-    require(args.app.suffix == ".ipk" and sha256(args.app) == args.sha256, "App IPK 摘要不匹配")
+    if not args.platform_only:
+        require(args.app.suffix == ".ipk" and sha256(args.app) == args.sha256, "App IPK 摘要不匹配")
     device = backend(args, "preflight")
     safe_device(device)
     args.run_log.step("resolve-platform")
@@ -132,7 +133,9 @@ def run(args):
     status, release = decision(profile, packages)
     args.run_log.record("deployment.plan", status=status, release=label(release["id"]))
     plan = {"status": status, "target": args.target, "identity": device_identity(device),
-            "appSha256": args.sha256, "current": packages, "release": release["id"],
+            "operation": "platform" if args.platform_only else "deploy",
+            "appSha256": args.sha256, "keepInLauncher": args.keep_in_launcher,
+            "current": packages, "release": release["id"],
             "plannedPackages": release["packages"]}
     if status == "update-required":
         plan["releaseSha256"] = release["sha256"]
@@ -140,14 +143,35 @@ def run(args):
     if not args.apply or status == "update-required" and not args.approve_update:
         print_result(plan)
         return
+    if args.keep_in_launcher:
+        support = backend(args, "launcher-support")
+        require(support.get("deviceId") == device["deviceId"] and support.get("persistentRegistration") is True,
+                "目标设备没有可用的持久登记入口，尚未安装 App")
     if status == "update-required":
-        require(args.approve_update == plan["approval"], "设备、App 或目标发行已变化，须重新确认")
+        require(args.approve_update == plan["approval"], "设备、操作范围、App 或目标发行已变化，须重新确认")
         device = sync_platform(args, profile, release, device, packages, state_dir)
+    if args.platform_only:
+        print_result({**plan, "status": "platform-synced" if status == "update-required" else "ready",
+                      "platformUpdated": status == "update-required"})
+        return
     require(sha256(args.app) == args.sha256, "App IPK 在部署前已变化")
+    launcher_options = ("--keep-in-launcher",) if args.keep_in_launcher else ()
     backend(args, "deploy-app", "--app-ipk", args.app, "--sha256", args.sha256,
-            "--expected", expected_state(device, release["packages"]))
+            "--expected", expected_state(device, release["packages"]), *launcher_options)
+    if args.keep_in_launcher:
+        verify_launcher(args)
     args.run_log.record("deployment.completed", platformUpdated=status == "update-required")
-    print_result({**plan, "status": "deployed", "platformUpdated": status == "update-required"})
+    print_result({**plan, "status": "deployed", "platformUpdated": status == "update-required",
+                  "launcherRegistrationVerified": args.keep_in_launcher})
+
+
+def verify_launcher(args):
+    """Read back a persistent, visible registration from the approved adapter."""
+    receipt = backend(args, "launcher-status", "--sha256", args.sha256)
+    require(receipt.get("appSha256") == args.sha256 and receipt.get("registered") is True
+            and receipt.get("visible") is True and receipt.get("persistent") is True,
+            "App 已安装，但未核实 Launcher 持久登记。请保留回执并交平台维护者处理")
+    args.run_log.record("launcher.registration.verified")
 
 
 def expected_state(device, packages):
@@ -184,16 +208,24 @@ def main():
     parser.add_argument("--workspace", required=True, type=lambda p: Path(p).resolve())
     parser.add_argument("--target", required=True)
     parser.add_argument("--adapter", required=True, type=lambda p: Path(p).resolve())
-    parser.add_argument("--app", required=True, type=lambda p: Path(p).resolve())
-    parser.add_argument("--sha256", required=True)
+    parser.add_argument("--app", type=lambda p: Path(p).resolve())
+    parser.add_argument("--sha256")
+    parser.add_argument("--platform-only", action="store_true", help="只检查或更新机器人平台")
+    parser.add_argument("--keep-in-launcher", action="store_true", help="安装后验证 Launcher 持久登记")
     parser.add_argument("--compat", type=Path, default=KIT / "platform-compat.json")
     parser.add_argument("--bundle", type=Path, help="从本地读取已批准的签名 ZIP")
     parser.add_argument("--refresh", action="store_true", help="跳过当日平台检查缓存")
     parser.add_argument("--apply", action="store_true", help="执行已授权的 App 部署")
     parser.add_argument("--approve-update", help="用户确认的平台更新计划标识")
     args = parser.parse_args()
+    if args.platform_only:
+        if args.app is not None or args.sha256 is not None or args.keep_in_launcher:
+            parser.error("平台操作不接受 App 或 Launcher 参数")
+    elif args.app is None or not args.sha256:
+        parser.error("App 部署需要 --app 和 --sha256")
     try:
-        with RunLog(args.workspace, "deploy", args.app.stem) as run_log:
+        operation = "platform" if args.platform_only else "deploy"
+        with RunLog(args.workspace, operation, args.app.stem if args.app else "device") as run_log:
             args.run_log = run_log
             run_log.step("verify-app")
             run(args)

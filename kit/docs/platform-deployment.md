@@ -62,3 +62,15 @@ App 在任务结束时通过控制台发送一条 `R4_TASK_RESULT {"state":"bloc
 每阶段耗时写到 `.r4/logs/`。分别输出到任务结果和到恢复完成的时间。诊断导出到 `output/diagnostics/`。此流程使用现有设备组件。需要更新平台、Launcher 登记或验证实际机械臂取放时，按对应交付流程执行。
 
 桌面持久交付的包边界、源码范围、版本规则和完成标准见 [Launcher 持久交付](launcher-delivery.md)。`--verify` 不承担这项交付。
+
+## 仅检查或更新机器人平台
+
+从工作区运行 `./r4 platform --target <设备> --adapter <获准适配器>`，查看当前组件和兼容计划。只申请更新平台时，使用同一入口加 `--apply --approve-update <计划标识>`。工作区验证签名、摘要和组件组合后才同步；此入口不安装 App，计划标识不能用于 App 部署。已兼容的设备无需下载包。
+
+正式使用需要平台方交付兼容清单、发行获取方式、签名信任配置和设备适配器。当前默认清单没有获准发行。仅有本工作区时可用本地测试夹具验证流程。
+
+## 登记并保留到 Launcher
+
+使用获准登记适配器时，给 `./r4 deploy` 增加 `--keep-in-launcher`。部署前调用 `launcher-support --target <设备>`，要求适配器返回匹配目标的 `deviceId` 和 `persistentRegistration: true`。缺少该能力时停止安装。
+
+适配器在 `deploy-app` 收到 `--keep-in-launcher` 时执行获准的持久登记。随后工作区通过只读 `launcher-status --target <设备> --sha256 <App 摘要>` 回查。只有回执的 `appSha256` 一致，且 `registered`、`visible`、`persistent` 都为真，才报告登记通过。之后按 [Launcher 持久交付](launcher-delivery.md) 实际打开、返回及重启复验。

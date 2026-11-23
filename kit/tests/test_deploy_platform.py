@@ -177,3 +177,36 @@ class DeployPlatformTest(unittest.TestCase):
         self.assertNotIn("deploy-app", self.operations())
         self.assertFalse(list((self.workspace / ".r4/platform").rglob("*.zip")))
         self.assertEqual(self.snapshot(), self.before)
+
+    def test_platform_only_verifies_and_syncs_without_installing_app(self):
+        self.set_device(OLD)
+        self.signed_release()
+        self.configure()
+        command = [
+            sys.executable, str(KIT / "tools/deploy-app.py"), "--workspace", str(self.workspace),
+            "--target", "fixture", "--adapter", str(self.adapter), "--platform-only",
+            "--compat", str(self.config), "--bundle", str(self.bundle),
+        ]
+        plan = json.loads(self.run_cmd(*command))
+        self.assertEqual(plan["status"], "update-required")
+        self.assertNotIn("sync", self.operations())
+        updated = json.loads(self.run_cmd(*command, "--apply", "--approve-update", plan["approval"]))
+        self.assertEqual(updated["status"], "platform-synced")
+        self.assertNotIn("deploy-app", self.operations())
+        self.assertEqual(self.snapshot(), self.before)
+
+    def test_launcher_delivery_requires_support_and_readback(self):
+        self.set_device(NEW)
+        self.configure()
+        device = json.loads(self.device.read_text())
+        device["launcherSupport"] = False
+        self.device.write_text(json.dumps(device))
+        self.assertIn("尚未安装", self.deploy("--apply", "--keep-in-launcher", ok=False))
+        self.assertNotIn("deploy-app", self.operations())
+        device.update(launcherSupport=True, writeRegistration=False)
+        self.device.write_text(json.dumps(device))
+        self.assertIn("未核实", self.deploy("--apply", "--keep-in-launcher", ok=False))
+        device["writeRegistration"] = True
+        self.device.write_text(json.dumps(device))
+        self.assertTrue(self.deploy("--apply", "--keep-in-launcher")["launcherRegistrationVerified"])
+        self.assertEqual(self.snapshot(), self.before)

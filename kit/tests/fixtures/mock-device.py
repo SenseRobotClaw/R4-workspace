@@ -16,6 +16,7 @@ def main():
     parser.add_argument("--packages-dir", type=Path)
     parser.add_argument("--app-ipk", type=Path)
     parser.add_argument("--sha256")
+    parser.add_argument("--keep-in-launcher", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).parent
     state_path = root / "device.json"
@@ -29,6 +30,15 @@ def main():
         return
     if args.operation == "preflight":
         print(json.dumps({key: value for key, value in device.items() if key != "packages"}))
+        return
+
+    if args.operation == "launcher-support":
+        print(json.dumps({"deviceId": device["deviceId"],
+                          "persistentRegistration": device.get("launcherSupport", True)}))
+        return
+    if args.operation == "launcher-status":
+        record = root / "registration.json"
+        print(record.read_text() if record.exists() else "{}")
         return
 
     expected = json.loads(args.expected)
@@ -47,6 +57,10 @@ def main():
     elif args.operation == "deploy-app":
         assert hashlib.sha256(args.app_ipk.read_bytes()).hexdigest() == args.sha256
         (root / "installed-app.ipk").write_bytes(args.app_ipk.read_bytes())
+        if args.keep_in_launcher and device.get("writeRegistration", True):
+            (root / "registration.json").write_text(json.dumps({
+                "appSha256": args.sha256, "registered": True, "visible": True, "persistent": True,
+            }))
     else:
         parser.error("unsupported operation")
 
