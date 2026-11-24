@@ -26,11 +26,12 @@
     try {
       sdk = await R4AppShell.connect();
       info = await sdk.device.getCapabilities();
-    } catch (_) {
+    } catch {
       R4AppShell.setStatus(status, '未连接 Runtime，浏览器可查看示例入口。', 'unavailable');
       return;
     }
     if (page.isDisposed()) return;
+    var prefix = info.runtimeMode === 'mock' ? 'Mock · ' : '';
     var busy = false;
     var buttons = Object.keys(root.ProbeActions).map(function (method) {
       var action = root.ProbeActions[method];
@@ -50,10 +51,13 @@
           var reply = await sdk.invoke(method, action[1]);
           if (!page.isCurrent(opened)) return;
           unknown = method === 'tts.speak' && (!reply || reply.completed !== true);
-          R4AppShell.setStatus(status, replyStatus(method, reply), unknown ? 'unknown' : 'ready');
+          R4AppShell.setStatus(status, prefix + replyStatus(method, reply), unknown ? 'unknown' : 'ready');
           result.textContent = JSON.stringify(reply, null, 2);
         } catch (error) {
-          if (page.isCurrent(opened)) R4AppShell.showError(status, error, unknown);
+          if (page.isCurrent(opened)) {
+            R4AppShell.showError(status, error, unknown);
+            status.textContent = prefix + status.textContent;
+          }
         } finally {
           busy = false;
           button.disabled = unknown;
@@ -62,7 +66,7 @@
       return button;
     });
     var first = buttons.find(function (button) { return !button.disabled; });
-    R4AppShell.setStatus(status, first ? '请选择操作' : '当前设备未公告本示例所需的能力');
+    R4AppShell.setStatus(status, prefix + (first ? '请选择操作' : '当前设备未公告本示例所需的能力'));
     if (first) first.focus();
   }
 

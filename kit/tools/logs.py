@@ -40,7 +40,7 @@ def show_recent(workspace):
     candidates = [path for path in folder.glob("*.jsonl")
                   if LOG_FILE.fullmatch(path.name) and path.is_file() and not path.is_symlink()]
     if not candidates:
-        print("暂无运行或部署日志。先运行 ./r4 preview、simulate 或 deploy。")
+        print("暂无运行或部署日志。先运行 ./r4 dev、mock、simulate 或 deploy。")
         return
     path = max(candidates)
     print(path.read_text(encoding="utf-8"), end="")

@@ -1,15 +1,80 @@
 import hashlib
+from http.client import HTTPConnection
 import json
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
+from threading import Thread
 import unittest
 from zipfile import ZipFile
 
 KIT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KIT / "tools"))
+from mock_device import METHODS, MockDevice
+from sdk_http import RpcError, serve_app
+
+
+class MockTest(unittest.TestCase):
+    def setUp(self):
+        self.catalog = json.loads((KIT / "sdk/capabilities.json").read_text())["methods"]
+
+    def test_fixture_permissions_revision_and_fault(self):
+        device = MockDevice(self.catalog, {"device.read", "storage.read", "storage.write"})
+        self.assertEqual(device.invoke("device.getCapabilities", {})["runtimeMode"], "mock")
+        self.assertEqual(device.invoke("storage.getRecord", {"key": "a"}), {"found": False, "revision": 0})
+        self.assertEqual(device.invoke("storage.putRecord", {"key": "a", "expectedRevision": 0, "value": 7}),
+                         {"revision": 1})
+        with self.assertRaisesRegex(RpcError, "版本冲突"):
+            device.invoke("storage.putRecord", {"key": "a", "expectedRevision": 0, "value": 9})
+        self.assertEqual(device.invoke("storage.getRecord", {"key": "a"})["value"], 7)
+        with self.assertRaisesRegex(RpcError, "未声明"):
+            device.invoke("camera.getStatus", {})
+        failed = MockDevice(self.catalog, {"tts.speak"}, "tts.speak:TIMEOUT")
+        with self.assertRaises(RpcError) as result:
+            failed.invoke("tts.speak", {"text": "sample"})
+        self.assertEqual(result.exception.code, "TIMEOUT")
+        with self.assertRaisesRegex(RpcError, "未实现"):
+            device.invoke("arm.home", {})
+
+    def test_rpc_uses_same_origin_token_and_never_reaches_a_device(self):
+        allowed = {"device.read", "camera.read", "tts.speak", "storage.read", "system.read", "game.play"}
+        device = MockDevice(self.catalog, allowed)
+        try:
+            server = serve_app({"index.html": b"fixture"}, "index.html", allowed, 0, device.invoke, METHODS)
+        except PermissionError:
+            self.skipTest("loopback sockets unavailable")
+        with server:
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            connection = HTTPConnection("127.0.0.1", server.server_port, timeout=5)
+            try:
+                connection.request("GET", "/session")
+                response = connection.getresponse()
+                self.assertEqual(response.status, 200)
+                session = json.load(response)
+                self.assertEqual(session["runtimeMode"], "mock")
+                headers = {"Content-Type": "application/json", "X-SDK-Token": session["token"]}
+                request = json.dumps({"method": "camera.getStatus", "params": {}})
+                connection.request("POST", "/rpc", body=request, headers=headers)
+                response = connection.getresponse()
+                self.assertEqual(response.status, 403)
+                response.read()
+                headers["Origin"] = server.origin
+                for method, params in {
+                    "camera.getStatus": {}, "tts.speak": {"text": "示例"},
+                    "storage.getRecord": {"key": "a"}, "system.getVersions": {}, "game.list": {},
+                }.items():
+                    connection.request("POST", "/rpc", json.dumps({"method": method, "params": params}), headers)
+                    response = connection.getresponse()
+                    self.assertEqual(response.status, 200)
+                    self.assertIn("result", json.load(response))
+            finally:
+                connection.close()
+                server.shutdown()
+                thread.join()
+
 
 @unittest.skipUnless(shutil.which("ssh-keygen"), "requires OpenSSH signing")
 class CatalogTest(unittest.TestCase):

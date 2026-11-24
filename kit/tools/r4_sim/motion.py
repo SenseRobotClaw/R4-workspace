@@ -5,18 +5,14 @@ import sys
 import mujoco
 import numpy as np
 
+from sdk_http import RpcError as MotionError
+
 SOURCE = (1, 2)
 TARGET = (2, 4)
 PIECE = "black_cannon_1"
 # 2 mm 落格容差小于半格距。50 ms 的稳定窗口用于桌面原型验收。
 CELL_TOLERANCE_M = 0.002
 STABLE_SECONDS = 0.05
-
-
-class MotionError(Exception):
-    def __init__(self, code, message):
-        super().__init__(message)
-        self.code = code
 
 
 class Motion:

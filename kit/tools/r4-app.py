@@ -376,6 +376,13 @@ def execute(args, run_log=None):
         if args.command in ("dev", "preview"):
             run_log.step("preview")
             preview(source, stage, args.port, app["entry"], run_log)
+        elif args.command == "mock":
+            import mock_device
+
+            files = {path.relative_to(stage).as_posix(): path.read_bytes()
+                     for path in stage.rglob("*") if path.is_file()}
+            mock_device.run(app, files, read_json(KIT / "sdk/capabilities.json")["methods"],
+                            args.port, args.fail, run_log)
         elif args.command == "test":
             from verify_docs import check_scripts, run_tests
             check_scripts(stage, app, project_config(source))
@@ -427,6 +434,10 @@ def main():
         if name == "package":
             command.add_argument("output", type=Path)
             command.add_argument("--force", action="store_true", help="替换同名本地 IPK")
+    mock = commands.add_parser("mock", help="在回环地址运行 SDK Mock")
+    mock.add_argument("app", type=Path)
+    mock.add_argument("--port", type=int, default=8000)
+    mock.add_argument("--fail", metavar="METHOD:CODE", help="固定返回一个 Mock 故障")
     publish = commands.add_parser("publish", help="向本地私有目录发布签名 App")
     publish.add_argument("app", type=Path)
     publish.add_argument("--catalog", required=True, type=Path)
@@ -479,7 +490,7 @@ def main():
                 print(json.dumps(verify_docs.verify(source, KIT, KIT.parent, stage), ensure_ascii=False))
             return
         context = nullcontext()
-        if args.command in ("dev", "preview", "simulate"):
+        if args.command in ("dev", "preview", "simulate", "mock"):
             app_name = args.app.absolute().name if args.app is not None else "mujoco-demo"
             context = RunLog(KIT.parent, args.command, app_name)
         with context as run_log:
