@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "manifest": "app.json",
+  "build": {
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "output": "dist"
+  },
+  "include": [
+    "app.json",
+    "index.html",
+    "app.js",
+    "style.css",
+    "sdk.js",
+    "app-lifecycle.js"
+  ]
+}

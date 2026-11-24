@@ -1,0 +1,28 @@
+# 初始化、更新与发布
+
+## 第一次打开
+
+获取 R4 团队指定的工作区 Git 发布版本，或下载该版本的工作区 ZIP，校验摘要后解压。打开根目录的 `START-HERE.html`，请 Agent 按 [Setup Env](../.agents/skills/setup/SKILL.md) 准备 uv 和 Python 3.12。从工作区根目录直接运行 `./r4`。Windows PowerShell 可以用 `uv run --project kit --locked python kit/tools/r4-app.py <参数>` 调用同一 CLI。Node 和 MuJoCo 按开发路径选用。
+
+## 更新工作区
+
+从工作区根目录操作。将示例 Tag 替换为 R4 团队提供的发布 Tag。Git 需使用平台团队提供的签名信任配置。Agent 先报告当前版本，核对后执行更新。
+
+```sh
+uv run --no-project --python 3.12 python bootstrap/workspace.py status
+uv run --no-project --python 3.12 python bootstrap/workspace.py update v0.1.0
+```
+
+更新器从 `origin` 获取指定签名 Tag，验证签名和源、目标树后快进。若工作区有已跟踪文件的本地改动、分支不能快进、同名 Tag 不一致，或任一版本跟踪了 `apps/`、`references/`、`output/`、`.r4/` 下的路径，则停止。成功后继续使用同一 `kit/`。工作区更新和设备平台同步分别授权。
+
+工作区 ZIP 适用于离线交付。要升级 ZIP 分发的工作区，在新目录解压新版，将用户 App 通过各自 Git 仓库检出或移动到新工作区。
+
+## 发布工作区
+
+维护者从工作区的签名发布 Tag 生成离线 ZIP 与校验文件。GitHub 工作流使用同一命令上载到发布草稿。
+
+```sh
+uv run --no-project --python 3.12 python bootstrap/workspace.py archive v0.1.0 --output output/releases
+```
+
+本地更新回归使用临时签名密钥和本地 Git 发行仓库。执行 `python -m unittest discover -s bootstrap -v`，检查签名更新、离线 ZIP、冲突和独立 App 工作树。

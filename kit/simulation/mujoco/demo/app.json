@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "r4-sim",
+  "name": "R4 桌面仿真",
+  "version": "0.2.0",
+  "minRuntimeVersion": "0.3.0",
+  "entry": "index.html",
+  "display": {
+    "orientation": "landscape",
+    "fullscreen": true
+  },
+  "permissions": [
+    "device.read",
+    "arm.motion"
+  ],
+  "network": {
+    "mode": "deny"
+  }
+}

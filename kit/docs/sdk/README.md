@@ -1,0 +1,26 @@
+# SDK 与应用框架
+
+调用前先查[资源生命周期与同页重复](../reference/lifecycle.md)、[错误原文](../reference/errors.md)、[按键](../reference/keys.md)。字母观察后不要循环初始化另一相机配置。
+
+
+首次接入请先读[核心概念与调用流程](core-concepts.md)。按能力选方法和示例时，查 [SDK API 与 Demo 对照表](api-reference.md)。按用户目标选应用案例时，查[应用开发案例索引](../case-studies/README.md)。
+
+做字母/字块游戏、离线音频、学习记录或语音指令时，先读 [Word Games 案例](../case-studies/word-games.md)和对应指南：四区观察、字块取放、音频与存储、语音助手。
+
+[平台版本锁](../../platform.lock.json)记录契约及实现映射。[SDK 类型](../../sdk/sdk-generated.d.ts)和[能力目录](../../sdk/capabilities.json)与生成的浏览器 SDK 一并交付。构建工具在临时运行目录引入 [页面生命周期](../../framework/app-lifecycle.js)。
+
+应用在设备上先连接 SDK，再检查能力、能力选项与清单权限。模板保留可见焦点，并让鼠标和实体按键使用同一业务入口。应用只引用随包发布的相对资源。浏览器模拟不调用设备视觉或机械臂。
+
+[棋盘任务](../../examples/move-and-verify/board-task.js)使用参考项目内部的观察与取放适配器。该接口是二维教学示例的应用层接口。真实机械臂和视觉调用使用平台已发布的接口、坐标系和能力声明。
+
+涉及相机定位和机械臂动作时，先读[视觉与搬运指南](vision-and-motion.md)。[离线 API 参考](generated/README.md)随本版 SDK 交付，来源摘要见[快照记录](reference-snapshot.json)。
+
+## 运行与恢复边界
+
+设备交付使用批准的 IPK、指定设备和 Launcher 子页。安装前确认 Runtime 已正常停止、资源空闲、结果已知且无其他控制端。包摘要、依赖和实际安装版本均须核对。
+
+已发送动作在超时或断线后可能已经执行。暂停相关后续动作，保留诊断并按当前平台恢复规则核对。应用关闭、返回 Launcher 或通信中断均不能证明动作已经取消。区分模拟检查、IPK 检查与设备本地验收。
+
+真实开发中的接口误判、坐标核对、原生动作诊断和结果复核，见[棋盘 A 放入左棋盒案例](../case-studies/board-a-to-left-tray.md)。
+
+遇到具体故障先按[Agent 问题知识库](../knowledge/README.md)查相关处理卡。API、权限、版本、坐标和参数由 Agent 自查，不转成普通用户的技术选择题。

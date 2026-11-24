@@ -1,0 +1,6 @@
+:root { color: #162b2a; background: #f4f6ef; font: 20px/1.5 sans-serif; }
+main { max-width: 42rem; margin: 6vh auto; padding: 2rem; }
+h1 { margin: 0 0 1rem; }
+button { font: inherit; color: #fff; background: #1e554b; border: 0; border-radius: .25rem; padding: .5rem 1rem; }
+button:disabled { opacity: .65; }
+button:focus { outline: 3px solid #a15d03; outline-offset: 2px; }

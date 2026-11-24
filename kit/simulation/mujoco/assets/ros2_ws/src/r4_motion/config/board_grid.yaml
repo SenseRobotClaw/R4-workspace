@@ -1,0 +1,30 @@
+schema_version: 1
+model_version: r4_v2
+simulation_only: true
+parent_frame: board
+origin:
+  grid_index: [1, 1]
+  xyz_m: [-0.1103000000004, 0.05253383741246, -0.012]
+axes:
+  file:
+    valid_indices: [1, 9]
+    board_axis_xyz: [1.0, 0.0, 0.0]
+    pitch_m: 0.027575
+  rank:
+    valid_indices: [1, 10]
+    board_axis_xyz: [0.0, 1.0, 0.0]
+    pitch_m: 0.02758
+source:
+  method: >-
+    CAD initial-piece lattice: black_rook_1 defines grid (1,1); the two black
+    rooks over eight file intervals define file pitch; black_cannon_1 at rank
+    three over two rank intervals defines rank pitch. Z is the user-authorized
+    simulation-only top surface of the 2 mm board on the desktop.
+  evidence:
+    - chess_initial_poses.yaml: black_rook_1 = (-0.1103000000004, 0.05253383741246, 0) m
+    - chess_initial_poses.yaml: black_rook_2 = (0.1102999999996, 0.05253383741246, 0) m
+    - chess_initial_poses.yaml: black_cannon_1 = (-0.0827250000004, 0.10769383741246, 0) m
+  confidence: cad_derived_nominal_lattice
+scope:
+  valid_for: board-relative R4 nominal Chinese-chess intersections and deterministic dry-run requests
+  not_valid_for: physical board metrology, camera calibration, vision localization, collision clearance, or real robot motion

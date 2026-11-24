@@ -1,0 +1,4696 @@
+{
+  "catalogSha256": "4e64db79d5d1e17c98a04e93c4f332078b6ac4284ced90ea48708a9350fb91e1",
+  "methods": {
+    "arm.confirmTransferRecovery": {
+      "name": "arm.confirmTransferRecovery",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "arm.transferRecovery",
+      "contractVersion": "1.1",
+      "permission": "arm.motion",
+      "resource": "arm",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "confirmation": "source-intact",
+        "requiresHome": true
+      },
+      "provider": "arm-control"
+    },
+    "arm.getStatus": {
+      "name": "arm.getStatus",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "arm.status",
+      "contractVersion": "1.2",
+      "permission": "device.read",
+      "resource": "arm",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "internalCallable": true,
+        "assistantTool": {
+          "description": "读取机械臂状态、棋盘模式和位置",
+          "input": {
+            "type": "object",
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object"
+          }
+        }
+      },
+      "errorMappings": [
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 32,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_STATUS_UNREADABLE",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        }
+      ],
+      "provider": "arm-control"
+    },
+    "arm.home": {
+      "name": "arm.home",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "arm.home",
+      "contractVersion": "1.4",
+      "permission": "arm.motion",
+      "resource": "arm",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "internalCallable": true,
+        "assistantTool": {
+          "description": "在设备安全检查通过后执行一次机械臂回位；结果不明时不重发",
+          "input": {
+            "type": "object",
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object"
+          }
+        },
+        "optionalOperationId": true,
+        "completionEvidence": "arm.getStatus.lastHome",
+        "obstructionRecovery": {
+          "nativeCodes": [
+            8199,
+            8204
+          ],
+          "maxAttempts": 3
+        }
+      },
+      "errorMappings": [
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_WAIT:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_WAIT",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_WAIT:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_WAIT",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_STATUS_FAILED:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_STATUS_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_STATUS_FAILED:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_STATUS_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_RESET_FAILED:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_RESET_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_RESET_FAILED:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_RESET_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 12,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 8204,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 8199,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        }
+      ],
+      "provider": "arm-control"
+    },
+    "arm.moveTo": {
+      "name": "arm.moveTo",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "errorMappings": [
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 26,
+          "code": "DEVICE_ERROR",
+          "reason": "EMPTY_PICK",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_WAIT:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_WAIT",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_WAIT:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_WAIT",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_STATUS_FAILED:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_STATUS_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_STATUS_FAILED:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_STATUS_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_RESET_FAILED:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_RESET_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_RESET_FAILED:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_RESET_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 12,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 8204,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 8199,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        }
+      ],
+      "capability": "arm.move",
+      "contractVersion": "1.9",
+      "permission": "arm.motion",
+      "resource": "arm",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "frames": [
+          "board",
+          "capture-tray",
+          "piece-box"
+        ],
+        "actions": [
+          "move",
+          "pick",
+          "place"
+        ],
+        "speeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "defaultSpeed": 0,
+        "retryPolicy": {
+          "maxAttempts": 3,
+          "owner": "mcu-control",
+          "actions": [
+            "move",
+            "pick",
+            "place"
+          ],
+          "unknownOutcome": "stop"
+        },
+        "emptyPick": {
+          "nativeCode": 26,
+          "armControlRetry": "none",
+          "recovery": "home-reobserve-replan"
+        },
+        "unit": "grid",
+        "coordinatePolicy": "finite-raw",
+        "captureTray": {
+          "boardMode": 0,
+          "actions": [
+            "pick",
+            "place"
+          ],
+          "placeHeight": 255
+        }
+      },
+      "provider": "arm-control"
+    },
+    "arm.recoverEmptyPick": {
+      "name": "arm.recoverEmptyPick",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "arm.emptyPickRecovery",
+      "contractVersion": "1.2",
+      "permission": "arm.motion",
+      "resource": "arm",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "nativeCode": 26,
+        "verification": "native-empty-pick-code",
+        "homes": false,
+        "resetsJoint": true
+      },
+      "errorMappings": [
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_WAIT:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_WAIT",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_WAIT:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_WAIT",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_STATUS_FAILED:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_STATUS_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_STATUS_FAILED:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_STATUS_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_RESET_FAILED:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_RESET_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_RESET_FAILED:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_RESET_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 12,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 8204,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 8199,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        }
+      ],
+      "provider": "arm-control"
+    },
+    "arm.resetJoint": {
+      "name": "arm.resetJoint",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "arm.jointReset",
+      "contractVersion": "1.2",
+      "permission": "arm.motion",
+      "resource": "arm",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "purpose": "ready",
+        "normalSequence": [
+          "resetJoint"
+        ],
+        "failureRecoverySequence": [
+          "reset",
+          "getStatus",
+          "resetJoint"
+        ],
+        "unit": "degree",
+        "target": {
+          "j1": 0.0,
+          "j2": 0.0
+        },
+        "speed": 0,
+        "retryPolicy": {
+          "maxAttempts": 1,
+          "owner": "mcu-control",
+          "unknownOutcome": "stop"
+        }
+      },
+      "errorMappings": [
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_WAIT:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_WAIT",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_WAIT:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_WAIT",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_STATUS_FAILED:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_STATUS_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_STATUS_FAILED:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_STATUS_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_RESET_FAILED:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_RESET_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_RESET_FAILED:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_RESET_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 12,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 8204,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 8199,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        }
+      ],
+      "provider": "arm-control"
+    },
+    "arm.setBoardMode": {
+      "name": "arm.setBoardMode",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "arm.boardMode",
+      "contractVersion": "1.1",
+      "permission": "arm.motion",
+      "resource": "arm",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "modes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "movesArm": false,
+        "confirmationRequired": true
+      },
+      "provider": "arm-control"
+    },
+    "arm.sudokuSupplyTransfer": {
+      "name": "arm.sudokuSupplyTransfer",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "arm.sudokuSupplyTransfer",
+      "contractVersion": "1.8",
+      "permission": "arm.pieceTransfer",
+      "resource": "arm",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "boardModes": [
+          1,
+          7
+        ],
+        "sourceRegions": [
+          "tray-controls",
+          "tray-opposite-controls"
+        ],
+        "profileRequired": true,
+        "sourceAreaPolicy": "fixed-roi-inset10mm-v1",
+        "minimumMeasuredClearanceMm": 3,
+        "trialActions": [
+          "hover",
+          "pick",
+          "return",
+          "place",
+          "accept",
+          "confirmRejectedHover",
+          "recoverDropped"
+        ],
+        "productionAction": "transfer",
+        "strokeUnit": "mcu-extent-not-mm",
+        "automaticHome": false,
+        "automaticRetry": false,
+        "preflightFailureCode": "BUSY",
+        "preflightFailureNoMotion": true,
+        "maximumSourcePositionErrorMm": 1.5,
+        "maximumOutwardOffsetMm": 0,
+        "requiresCurrentSourceArea": true,
+        "skipHighestPositionRoundTrip": true,
+        "rejectedHoverNativeCode": 8,
+        "rejectedHoverRecovery": true,
+        "sourceCenterPolicy": "current-frame-no-fixed-offset",
+        "strokeProfile": "native-move-tcp-v1",
+        "highestStroke": 0,
+        "pickStroke": 190,
+        "trialStroke": 190,
+        "boardStroke": 180,
+        "returnStroke": 190,
+        "sharedSupplyStroke": true,
+        "droppedTargetRecovery": true,
+        "droppedRecoveryRequiresFreshObservation": true,
+        "preparationHome": false,
+        "preparationReady": true,
+        "nativeResultOnly": true,
+        "rejectedHoverVerification": "operator-confirmed-rejected-hover",
+        "droppedTargetVerification": "visual-confirmed-ready",
+        "droppedRecoveryRequiresVisualVerified": true,
+        "droppedRecoveryRequiresOperatorConfirmed": true
+      },
+      "provider": "arm-control"
+    },
+    "arm.transferPiece": {
+      "name": "arm.transferPiece",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "errorMappings": [
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 26,
+          "code": "DEVICE_ERROR",
+          "reason": "EMPTY_PICK",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_WAIT:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_WAIT",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_WAIT:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_WAIT",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_STATUS_FAILED:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_STATUS_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_STATUS_FAILED:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_STATUS_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchPrefix": "ARM_RECOVERY_RESET_FAILED:",
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_RECOVERY_RESET_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "BUSY",
+          "matchPrefix": "ARM_RECOVERY_RESET_FAILED:",
+          "code": "BUSY",
+          "reason": "ARM_RECOVERY_RESET_FAILED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 12,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 8204,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        },
+        {
+          "matchCode": "DEVICE_ERROR",
+          "matchNativeCode": 8199,
+          "code": "DEVICE_ERROR",
+          "reason": "ARM_OBSTRUCTED",
+          "operationOutcome": "unknown",
+          "recoverable": true
+        }
+      ],
+      "capability": "arm.pieceTransfer",
+      "contractVersion": "1.3",
+      "permission": "arm.pieceTransfer",
+      "resource": "arm",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "frames": [
+          "arm-world"
+        ],
+        "regions": [
+          "board-interior",
+          "discard-left"
+        ],
+        "unit": "mm",
+        "verification": "required",
+        "sourceRegions": [
+          "board-interior",
+          "discard-left"
+        ],
+        "retryPolicy": {
+          "maxAttemptsPerMotion": 3,
+          "owner": "mcu-control"
+        },
+        "emptyPick": {
+          "nativeCode": 26,
+          "armControlRetry": "none",
+          "recovery": "home-reobserve-replan"
+        }
+      },
+      "provider": "arm-control"
+    },
+    "asr.cancel": {
+      "name": "asr.cancel",
+      "operation": "control",
+      "executionDomain": "speech",
+      "capability": "asr.cancel",
+      "contractVersion": "1.0",
+      "permission": "asr.record",
+      "resource": "speech",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "internalCallable": true,
+        "completion": "accepted-only; wait original call cancelled=true"
+      },
+      "provider": "asr-control"
+    },
+    "asr.recognize": {
+      "name": "asr.recognize",
+      "operation": "execute",
+      "executionDomain": "speech",
+      "capability": "asr.recognize",
+      "contractVersion": "2.1",
+      "permission": "asr.record",
+      "resource": "speech",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "languages": [
+          "zh-CN"
+        ],
+        "provider": "azure-chinanorth3-speech",
+        "recordingInput": "required-service-wav",
+        "recordingInputMaxMs": 15000,
+        "timeoutMs": {
+          "min": 1000,
+          "max": 60000
+        },
+        "networkRequired": true,
+        "internalCallable": true,
+        "assistantTool": {
+          "description": "把 Service 管理的已完成 WAV 送到 Azure 中文 ASR，返回真实识别文本",
+          "input": {
+            "type": "object",
+            "required": [
+              "language",
+              "recordingUri"
+            ],
+            "properties": {
+              "language": {
+                "type": "string",
+                "enum": [
+                  "zh-CN"
+                ]
+              },
+              "recordingUri": {
+                "type": "string"
+              },
+              "timeoutMs": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 60000
+              }
+            }
+          },
+          "result": {
+            "type": "object",
+            "description": "status 为 recognized 或 empty_result；text 可为空"
+          }
+        },
+        "cancellable": true
+      },
+      "provider": "asr-control"
+    },
+    "asr.stream.cancel": {
+      "name": "asr.stream.cancel",
+      "operation": "control",
+      "executionDomain": "speech",
+      "capability": "asr.stream.cancel",
+      "contractVersion": "1.0",
+      "permission": "asr.record",
+      "resource": "speech",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "internalCallable": true,
+        "sampleRate": 16000,
+        "channels": 1,
+        "bitsPerSample": 16,
+        "frameMs": 20,
+        "maxFrameBytes": 1280,
+        "maxDurationMs": 15000,
+        "networkRequired": false,
+        "provider": "azure-chinanorth3-speech-sdk"
+      },
+      "provider": "asr-control"
+    },
+    "asr.stream.finish": {
+      "name": "asr.stream.finish",
+      "operation": "read",
+      "executionDomain": "speech",
+      "capability": "asr.stream.finish",
+      "contractVersion": "1.0",
+      "permission": "asr.record",
+      "resource": "speech",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "internalCallable": true,
+        "sampleRate": 16000,
+        "channels": 1,
+        "bitsPerSample": 16,
+        "frameMs": 20,
+        "maxFrameBytes": 1280,
+        "maxDurationMs": 15000,
+        "networkRequired": false,
+        "provider": "azure-chinanorth3-speech-sdk"
+      },
+      "provider": "asr-control"
+    },
+    "asr.stream.read": {
+      "name": "asr.stream.read",
+      "operation": "read",
+      "executionDomain": "speech",
+      "capability": "asr.stream.read",
+      "contractVersion": "1.0",
+      "permission": "asr.record",
+      "resource": "speech",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "internalCallable": true,
+        "sampleRate": 16000,
+        "channels": 1,
+        "bitsPerSample": 16,
+        "frameMs": 20,
+        "maxFrameBytes": 1280,
+        "maxDurationMs": 15000,
+        "networkRequired": false,
+        "provider": "azure-chinanorth3-speech-sdk"
+      },
+      "provider": "asr-control"
+    },
+    "asr.stream.start": {
+      "name": "asr.stream.start",
+      "operation": "execute",
+      "executionDomain": "speech",
+      "capability": "asr.stream.start",
+      "contractVersion": "1.0",
+      "permission": "asr.record",
+      "resource": "speech",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "internalCallable": true,
+        "sampleRate": 16000,
+        "channels": 1,
+        "bitsPerSample": 16,
+        "frameMs": 20,
+        "maxFrameBytes": 1280,
+        "maxDurationMs": 15000,
+        "networkRequired": true,
+        "provider": "azure-chinanorth3-speech-sdk"
+      },
+      "provider": "asr-control"
+    },
+    "asr.stream.write": {
+      "name": "asr.stream.write",
+      "operation": "execute",
+      "executionDomain": "speech",
+      "capability": "asr.stream.write",
+      "contractVersion": "1.0",
+      "permission": "asr.record",
+      "resource": "speech",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "internalCallable": true,
+        "sampleRate": 16000,
+        "channels": 1,
+        "bitsPerSample": 16,
+        "frameMs": 20,
+        "maxFrameBytes": 1280,
+        "maxDurationMs": 15000,
+        "networkRequired": false,
+        "provider": "azure-chinanorth3-speech-sdk"
+      },
+      "provider": "asr-control"
+    },
+    "audio.cancelRecording": {
+      "name": "audio.cancelRecording",
+      "executionDomain": "audio",
+      "operation": "release",
+      "capability": "audio.recordCancel",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "internalCallable": true,
+        "assistantTool": {
+          "description": "取消指定录音并丢弃数据",
+          "input": {
+            "type": "object",
+            "required": [
+              "recordingId"
+            ],
+            "properties": {
+              "recordingId": {
+                "type": "string"
+              }
+            }
+          },
+          "result": {
+            "type": "object",
+            "description": "返回取消结果"
+          }
+        }
+      },
+      "lease": {
+        "release": "recordingId"
+      },
+      "provider": "audio-control"
+    },
+    "audio.createRecordingSegment": {
+      "name": "audio.createRecordingSegment",
+      "operation": "read",
+      "executionDomain": "audio",
+      "capability": "audio.recordSegment",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "audio",
+      "policy": "output.audio.v1",
+      "resourceRules": {
+        "mediaTypes": [
+          "audio/wav"
+        ],
+        "maxBytes": 1048576,
+        "maxDurationMs": 30000,
+        "sampleRates": [
+          16000
+        ],
+        "channels": [
+          1
+        ],
+        "bitsPerSample": [
+          16
+        ],
+        "retain": 4
+      },
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "boundaryStepMs": 20,
+        "minimumDurationMs": 100,
+        "source": "most-recent-completed-live-recording",
+        "retentionMs": 30000,
+        "internalCallable": true,
+        "assistantTool": {
+          "description": "从本次已结束的 3A 录音截取 20 ms 边界的受控 WAV",
+          "input": {
+            "type": "object",
+            "required": [
+              "recordingId",
+              "startMs",
+              "endMs"
+            ],
+            "properties": {
+              "recordingId": {
+                "type": "string"
+              },
+              "startMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "endMs": {
+                "type": "integer",
+                "minimum": 100
+              }
+            }
+          },
+          "result": {
+            "type": "object",
+            "description": "返回新片段的 resource.uri"
+          }
+        }
+      },
+      "provider": "audio-control"
+    },
+    "audio.getStatus": {
+      "name": "audio.getStatus",
+      "operation": "read",
+      "executionDomain": "audio",
+      "capability": "audio.status",
+      "contractVersion": "1.0",
+      "permission": "audio.read",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "operationModel": "single-active"
+      },
+      "provider": "audio-control"
+    },
+    "audio.getVolume": {
+      "name": "audio.getVolume",
+      "operation": "read",
+      "executionDomain": "volume",
+      "capability": "audio.volumeRead",
+      "contractVersion": "1.0",
+      "permission": "audio.volume.read",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "min": 0,
+        "max": 100
+      },
+      "provider": "audio-control"
+    },
+    "audio.play": {
+      "name": "audio.play",
+      "executionDomain": "audio",
+      "capability": "audio.play",
+      "contractVersion": "2.2",
+      "permission": "audio.play",
+      "resource": "audio",
+      "policy": "input.v1",
+      "resourceRules": {
+        "appPathPrefix": "audio/",
+        "pluginPathPrefix": "audio/",
+        "maxBytes": 1048576,
+        "suffixes": [
+          ".wav",
+          ".mp3"
+        ]
+      },
+      "visibility": "web",
+      "access": "hardware",
+      "operation": "execute",
+      "scopeLifecycle": "owned",
+      "options": {
+        "completion": "poll-status",
+        "formats": [
+          "wav-pcm16-mono-16000",
+          "mp3-to-pcm16-mono-16000"
+        ],
+        "recordingReplay": "single-use-token-10min",
+        "internalCallable": true,
+        "assistantTool": {
+          "description": "提交受控 WAV 播放任务；返回 playbackId，需另查状态确认实际结束",
+          "input": {
+            "type": "object",
+            "required": [
+              "uri"
+            ],
+            "properties": {
+              "uri": {
+                "type": "string"
+              },
+              "volume": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "result": {
+            "type": "object",
+            "description": "播放任务已提交，非实际播放完成"
+          }
+        },
+        "volumeMode": "per-call-gain",
+        "defaultVolume": 0.5,
+        "maxDurationMs": 30000
+      },
+      "lease": {
+        "acquire": "playbackId"
+      },
+      "provider": "audio-control"
+    },
+    "audio.readRecordingFrames": {
+      "name": "audio.readRecordingFrames",
+      "operation": "read",
+      "executionDomain": "audio",
+      "capability": "audio.recordFrames",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "sampleRate": 16000,
+        "channels": 1,
+        "bitsPerSample": 16,
+        "maxChunkBytes": 1280,
+        "requiresLiveFrames": true,
+        "completedRetentionMs": 30000,
+        "frameBytes": 640,
+        "tailPadding": "zero-to-20ms"
+      },
+      "provider": "audio-control"
+    },
+    "audio.setVolume": {
+      "name": "audio.setVolume",
+      "operation": "execute",
+      "executionDomain": "volume",
+      "capability": "audio.volumeWrite",
+      "contractVersion": "1.1",
+      "permission": "audio.volume.write",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "feedback": {
+          "value": "tick",
+          "scope": "system-volume-key",
+          "minIntervalMs": 250
+        }
+      },
+      "resourceClaim": "audio-volume",
+      "provider": "audio-control"
+    },
+    "audio.startRecording": {
+      "name": "audio.startRecording",
+      "executionDomain": "audio",
+      "capability": "audio.recordStart",
+      "contractVersion": "1.3",
+      "permission": "audio.record",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "operation": "execute",
+      "scopeLifecycle": "owned",
+      "options": {
+        "maxDurationMs": 30000,
+        "liveFrames": "optional-processed-pcm16",
+        "internalCallable": true,
+        "assistantTool": {
+          "description": "开始有界麦克风录音；liveFrames=true 读取 3A PCM",
+          "input": {
+            "type": "object",
+            "properties": {
+              "maxDurationMs": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 30000
+              },
+              "liveFrames": {
+                "type": "boolean"
+              },
+              "readyCue": {
+                "type": "boolean"
+              }
+            }
+          },
+          "result": {
+            "type": "object",
+            "description": "返回 recordingId"
+          }
+        },
+        "readyCue": {
+          "requiresLiveFrames": true,
+          "completion": "first-pcm-and-vendor-cue-completed",
+          "durationMs": 140,
+          "maxGain": 0.1832,
+          "capturedCue": "excluded"
+        }
+      },
+      "lease": {
+        "acquire": "recordingId"
+      },
+      "provider": "audio-control"
+    },
+    "audio.stopPlayback": {
+      "name": "audio.stopPlayback",
+      "executionDomain": "audio",
+      "operation": "release",
+      "capability": "audio.playbackStop",
+      "contractVersion": "1.0",
+      "permission": "audio.play",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "lease": {
+        "release": "playbackId"
+      },
+      "provider": "audio-control"
+    },
+    "audio.stopRecording": {
+      "name": "audio.stopRecording",
+      "executionDomain": "audio",
+      "operation": "release",
+      "capability": "audio.recordStop",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "audio",
+      "policy": "output.audio.v1",
+      "resourceRules": {
+        "mediaTypes": [
+          "audio/wav"
+        ],
+        "maxBytes": 8388608,
+        "maxDurationMs": 30000,
+        "sampleRates": [
+          16000,
+          48000
+        ],
+        "channels": [
+          1,
+          2
+        ],
+        "bitsPerSample": [
+          16
+        ],
+        "retain": 4
+      },
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "internalCallable": true,
+        "assistantTool": {
+          "description": "停止指定录音并导出受控 WAV 资源",
+          "input": {
+            "type": "object",
+            "required": [
+              "recordingId"
+            ],
+            "properties": {
+              "recordingId": {
+                "type": "string"
+              }
+            }
+          },
+          "result": {
+            "type": "object",
+            "description": "返回 resource.uri 和 mimeType"
+          }
+        }
+      },
+      "lease": {
+        "release": "recordingId"
+      },
+      "provider": "audio-control"
+    },
+    "audio.yieldPlayback": {
+      "name": "audio.yieldPlayback",
+      "executionDomain": "audio",
+      "operation": "release",
+      "capability": "audio.assistantPlaybackYield",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "lease": {
+        "release": "playbackId"
+      },
+      "provider": "audio-control"
+    },
+    "camera.capturePair": {
+      "name": "camera.capturePair",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "camera.stereoFrame",
+      "contractVersion": "1.0",
+      "permission": "camera.read",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "formats": [
+          "nv12",
+          "nv21"
+        ],
+        "frameLeaseMs": 10000
+      },
+      "provider": "camera-control"
+    },
+    "camera.captureSession": {
+      "name": "camera.captureSession",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "camera.sessionFrame",
+      "contractVersion": "1.3",
+      "permission": "camera.read",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "formats": [
+          "nv12",
+          "nv21"
+        ],
+        "frameLeaseMs": 10000,
+        "renewsSession": false,
+        "persistent": true
+      },
+      "provider": "camera-control"
+    },
+    "camera.close": {
+      "name": "camera.close",
+      "operation": "release",
+      "executionDomain": "camera",
+      "capability": "camera.close",
+      "contractVersion": "1.0",
+      "permission": "camera.control",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "lease": {
+        "release": "sessionId"
+      },
+      "provider": "camera-control"
+    },
+    "camera.closePair": {
+      "name": "camera.closePair",
+      "operation": "release",
+      "executionDomain": "camera",
+      "capability": "camera.stereoClose",
+      "contractVersion": "1.0",
+      "permission": "camera.control",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "lease": {
+        "release": "sessionId"
+      },
+      "provider": "camera-control"
+    },
+    "camera.closeSession": {
+      "name": "camera.closeSession",
+      "operation": "release",
+      "executionDomain": "camera",
+      "capability": "camera.sessionClose",
+      "contractVersion": "1.3",
+      "permission": "camera.control",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "idempotent": true
+      },
+      "lease": {
+        "release": "sessionId"
+      },
+      "provider": "camera-control"
+    },
+    "camera.getPreviewFrame": {
+      "name": "camera.getPreviewFrame",
+      "operation": "read",
+      "executionDomain": "camera",
+      "capability": "camera.previewFrame",
+      "contractVersion": "1.0",
+      "permission": "camera.read",
+      "resource": "camera",
+      "policy": "output.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "transport": "jpeg-poll",
+        "recommendedFps": 5,
+        "maxWaitMs": 1000
+      },
+      "resourceRules": {
+        "mediaTypes": [
+          "image/jpeg"
+        ],
+        "maxBytes": 2097152,
+        "maxWidth": 1280,
+        "maxHeight": 720,
+        "retain": 2
+      },
+      "provider": "camera-control"
+    },
+    "camera.getStatus": {
+      "name": "camera.getStatus",
+      "operation": "read",
+      "executionDomain": "camera",
+      "capability": "camera.status",
+      "contractVersion": "1.0",
+      "permission": "camera.read",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "cameras": [
+          "board-right",
+          "board-left"
+        ],
+        "sessionModel": "single-active",
+        "internalCallable": true,
+        "assistantTool": {
+          "description": "读取左右棋盘相机状态，不打开相机或拍照",
+          "input": {
+            "type": "object",
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object"
+          }
+        }
+      },
+      "provider": "camera-control"
+    },
+    "camera.open": {
+      "name": "camera.open",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "camera.open",
+      "contractVersion": "1.3",
+      "permission": "camera.control",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "cameras": [
+          "board-right",
+          "board-left"
+        ],
+        "leaseMs": 30000,
+        "replacesPreviousOwner": false,
+        "requiresOwnerCleanup": true
+      },
+      "lease": {
+        "acquire": "sessionId"
+      },
+      "provider": "camera-control"
+    },
+    "camera.openPair": {
+      "name": "camera.openPair",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "camera.stereoOpen",
+      "contractVersion": "1.0",
+      "permission": "camera.control",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "profile": "board-stereo",
+        "prewarmFrames": 30
+      },
+      "lease": {
+        "acquire": "sessionId"
+      },
+      "provider": "camera-control"
+    },
+    "camera.openSession": {
+      "name": "camera.openSession",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "camera.sessionOpen",
+      "contractVersion": "1.5",
+      "permission": "camera.control",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "profiles": [
+          "board-left-observe",
+          "board-stereo"
+        ],
+        "idleTimeoutMs": {
+          "min": 1000,
+          "max": 600000,
+          "default": 30000,
+          "compatibilityOnly": true
+        },
+        "sessionModel": "single-owner-per-consumer-leases-persistent",
+        "maxSessions": 1,
+        "persistent": true,
+        "sameScopeSharesProfile": true,
+        "consumerLeaseIds": true,
+        "closeIsLeaseScoped": true,
+        "replacesPreviousOwner": false,
+        "prewarmFrames": 30,
+        "requiresOwnerCleanup": true
+      },
+      "lease": {
+        "acquire": "sessionId"
+      },
+      "provider": "camera-control"
+    },
+    "camera.releaseFrame": {
+      "name": "camera.releaseFrame",
+      "operation": "control",
+      "executionDomain": "camera",
+      "capability": "camera.frameRelease",
+      "contractVersion": "1.0",
+      "permission": "camera.read",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "camera-control"
+    },
+    "camera.renewSession": {
+      "name": "camera.renewSession",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "camera.sessionRenew",
+      "contractVersion": "1.3",
+      "permission": "camera.control",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "idleTimeoutMs": {
+          "min": 1000,
+          "max": 600000,
+          "compatibilityOnly": true
+        },
+        "validatesSession": true,
+        "persistent": true
+      },
+      "provider": "camera-control"
+    },
+    "camera.startPreview": {
+      "name": "camera.startPreview",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "camera.previewStart",
+      "contractVersion": "1.0",
+      "permission": "camera.control",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "transport": "jpeg-poll"
+      },
+      "provider": "camera-control"
+    },
+    "camera.stopPreview": {
+      "name": "camera.stopPreview",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "camera.previewStop",
+      "contractVersion": "1.0",
+      "permission": "camera.control",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "camera-control"
+    },
+    "camera.switchCamera": {
+      "name": "camera.switchCamera",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "camera.switch",
+      "contractVersion": "1.0",
+      "permission": "camera.control",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "cameras": [
+          "board-right",
+          "board-left"
+        ]
+      },
+      "provider": "camera-control"
+    },
+    "camera.takePhoto": {
+      "name": "camera.takePhoto",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "camera.photo",
+      "contractVersion": "2.0",
+      "permission": "camera.photo",
+      "resource": "camera",
+      "policy": "output.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "quality": {
+          "min": 1,
+          "max": 100,
+          "default": 90
+        },
+        "rotations": [
+          0,
+          90,
+          180,
+          270
+        ]
+      },
+      "resourceRules": {
+        "mediaTypes": [
+          "image/jpeg"
+        ],
+        "maxBytes": 8388608,
+        "maxWidth": 4096,
+        "maxHeight": 4096,
+        "retain": 3
+      },
+      "provider": "camera-control"
+    },
+    "device.getCapabilities": {
+      "name": "device.getCapabilities",
+      "provider": "runtime",
+      "operation": "read"
+    },
+    "display.getInfo": {
+      "name": "display.getInfo",
+      "provider": "runtime",
+      "operation": "read"
+    },
+    "display.setBrightness": {
+      "name": "display.setBrightness",
+      "capability": "display.brightnessWrite",
+      "contractVersion": "1.0",
+      "permission": "display.brightness.write",
+      "resource": "display",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "min": 0,
+        "max": 255,
+        "applied": "unverified"
+      },
+      "operation": "execute",
+      "executionDomain": "display",
+      "provider": "system-setting"
+    },
+    "game.analyze": {
+      "name": "game.analyze",
+      "operation": "execute",
+      "executionDomain": "game-engine",
+      "capability": "game.analyze",
+      "contractVersion": "1.0",
+      "permission": "game.play",
+      "resource": "game-engine",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "game-engine"
+    },
+    "game.checkHumanMove": {
+      "name": "game.checkHumanMove",
+      "operation": "execute",
+      "executionDomain": "game-engine",
+      "capability": "game.checkHumanMove",
+      "contractVersion": "1.1",
+      "permission": "game.play",
+      "resource": "game-engine",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "game-engine"
+    },
+    "game.close": {
+      "name": "game.close",
+      "operation": "release",
+      "executionDomain": "game-engine",
+      "capability": "game.close",
+      "contractVersion": "1.0",
+      "permission": "game.play",
+      "resource": "game-engine",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "lease": {
+        "release": "sessionId"
+      },
+      "provider": "game-engine"
+    },
+    "game.commitHumanMove": {
+      "name": "game.commitHumanMove",
+      "operation": "execute",
+      "executionDomain": "game-engine",
+      "capability": "game.commitHumanMove",
+      "contractVersion": "1.1",
+      "permission": "game.play",
+      "resource": "game-engine",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "game-engine"
+    },
+    "game.confirmRobotMove": {
+      "name": "game.confirmRobotMove",
+      "operation": "execute",
+      "executionDomain": "game-engine",
+      "capability": "game.confirmRobotMove",
+      "contractVersion": "1.1",
+      "permission": "game.play",
+      "resource": "game-engine",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "game-engine"
+    },
+    "game.list": {
+      "name": "game.list",
+      "operation": "read",
+      "executionDomain": "game-engine",
+      "capability": "game.list",
+      "contractVersion": "1.1",
+      "permission": "game.play",
+      "resource": "game-engine",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "game-engine"
+    },
+    "game.open": {
+      "name": "game.open",
+      "executionDomain": "game-engine",
+      "capability": "game.open",
+      "contractVersion": "1.2",
+      "permission": "game.play",
+      "resource": "game-engine",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "operation": "execute",
+      "scopeLifecycle": "owned",
+      "lease": {
+        "acquire": "sessionId",
+        "replace": true
+      },
+      "provider": "game-engine"
+    },
+    "game.planRobotMove": {
+      "name": "game.planRobotMove",
+      "operation": "execute",
+      "executionDomain": "game-engine",
+      "capability": "game.planRobotMove",
+      "contractVersion": "1.1",
+      "permission": "game.play",
+      "resource": "game-engine",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "game-engine"
+    },
+    "game.score": {
+      "name": "game.score",
+      "operation": "execute",
+      "executionDomain": "game-engine",
+      "capability": "game.score",
+      "contractVersion": "1.0",
+      "permission": "game.play",
+      "resource": "game-engine",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "game-engine"
+    },
+    "game.setLevel": {
+      "name": "game.setLevel",
+      "operation": "execute",
+      "executionDomain": "game-engine",
+      "capability": "game.setLevel",
+      "contractVersion": "1.1",
+      "permission": "game.play",
+      "resource": "game-engine",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "game-engine"
+    },
+    "game.undo": {
+      "name": "game.undo",
+      "operation": "execute",
+      "executionDomain": "game-engine",
+      "capability": "game.undo",
+      "contractVersion": "1.1",
+      "permission": "game.play",
+      "resource": "game-engine",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "game-engine"
+    },
+    "mcu.autoServo": {
+      "name": "mcu.autoServo",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.autoServo",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.cap": {
+      "name": "mcu.cap",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.cap",
+      "contractVersion": "1.0",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.cfgCali": {
+      "name": "mcu.cfgCali",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.cfgCali",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.cfgInit": {
+      "name": "mcu.cfgInit",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.cfgInit",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.cfgPosInit": {
+      "name": "mcu.cfgPosInit",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.cfgPosInit",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.cmdInsp": {
+      "name": "mcu.cmdInsp",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.cmdInsp",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.customCmd": {
+      "name": "mcu.customCmd",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.customCmd",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.encCali": {
+      "name": "mcu.encCali",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.encCali",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.getAdc": {
+      "name": "mcu.getAdc",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.getAdc",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "provider": "mcu-control"
+    },
+    "mcu.getCaliOffset": {
+      "name": "mcu.getCaliOffset",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.getCaliOffset",
+      "contractVersion": "1.0",
+      "permission": "mcu.read",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "mcu-control"
+    },
+    "mcu.getJoint": {
+      "name": "mcu.getJoint",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.getJoint",
+      "contractVersion": "1.0",
+      "permission": "mcu.read",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "mcu-control"
+    },
+    "mcu.getKeyStatus": {
+      "name": "mcu.getKeyStatus",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.getKeyStatus",
+      "contractVersion": "1.0",
+      "permission": "mcu.read",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "mcu-control"
+    },
+    "mcu.getLibVersion": {
+      "name": "mcu.getLibVersion",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.getLibVersion",
+      "contractVersion": "1.0",
+      "permission": "mcu.read",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "mcu-control"
+    },
+    "mcu.getPieceAdcRec": {
+      "name": "mcu.getPieceAdcRec",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.getPieceAdcRec",
+      "contractVersion": "1.0",
+      "permission": "mcu.read",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "mcu-control"
+    },
+    "mcu.getPieceStatus": {
+      "name": "mcu.getPieceStatus",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.getPieceStatus",
+      "contractVersion": "1.0",
+      "permission": "mcu.read",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "mcu-control"
+    },
+    "mcu.getStatus": {
+      "name": "mcu.getStatus",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.getStatus",
+      "contractVersion": "1.0",
+      "permission": "mcu.read",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "mcu-control"
+    },
+    "mcu.getTcp": {
+      "name": "mcu.getTcp",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.getTcp",
+      "contractVersion": "1.0",
+      "permission": "mcu.read",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "mcu-control"
+    },
+    "mcu.getTypeMode": {
+      "name": "mcu.getTypeMode",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.getTypeMode",
+      "contractVersion": "1.0",
+      "permission": "mcu.read",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "mcu-control"
+    },
+    "mcu.getVersion": {
+      "name": "mcu.getVersion",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.getVersion",
+      "contractVersion": "1.0",
+      "permission": "mcu.read",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "mcu-control"
+    },
+    "mcu.moveHome": {
+      "name": "mcu.moveHome",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.moveHome",
+      "contractVersion": "1.3",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "maxAttempts": 3,
+        "retryOwner": "mcu-control"
+      },
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.moveJoint": {
+      "name": "mcu.moveJoint",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.moveJoint",
+      "contractVersion": "1.3",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "maxAttempts": 3,
+        "recoveryPose": "joint-zero",
+        "automaticHome": false,
+        "retryOwner": "mcu-control",
+        "unknownOutcome": "stop"
+      },
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.moveJointSpd": {
+      "name": "mcu.moveJointSpd",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.moveJointSpd",
+      "contractVersion": "1.0",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.moveLine": {
+      "name": "mcu.moveLine",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.moveLine",
+      "contractVersion": "1.3",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "maxAttempts": 3,
+        "recoveryPose": "joint-zero",
+        "automaticHome": false,
+        "retryOwner": "mcu-control",
+        "unknownOutcome": "stop"
+      },
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.moveServoAngle": {
+      "name": "mcu.moveServoAngle",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.moveServoAngle",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.moveTcp": {
+      "name": "mcu.moveTcp",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.moveTcp",
+      "contractVersion": "1.4",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "maxAttempts": 3,
+        "recoveryPose": "joint-zero",
+        "automaticHome": false,
+        "emptyPickPolicy": "return",
+        "retryOwner": "mcu-control",
+        "unknownOutcome": "stop"
+      },
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.otaGetBootVersion": {
+      "name": "mcu.otaGetBootVersion",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.otaGetBootVersion",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "provider": "mcu-control"
+    },
+    "mcu.otaGetStatus": {
+      "name": "mcu.otaGetStatus",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.otaGetStatus",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "provider": "mcu-control"
+    },
+    "mcu.pieceDetectEnable": {
+      "name": "mcu.pieceDetectEnable",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.pieceDetectEnable",
+      "contractVersion": "1.0",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.powerOff": {
+      "name": "mcu.powerOff",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.powerOff",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.powerOn": {
+      "name": "mcu.powerOn",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.powerOn",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.pumpEnable": {
+      "name": "mcu.pumpEnable",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.pumpEnable",
+      "contractVersion": "1.0",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.readCfg": {
+      "name": "mcu.readCfg",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.readCfg",
+      "contractVersion": "1.0",
+      "permission": "mcu.read",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "mcu-control"
+    },
+    "mcu.readLed": {
+      "name": "mcu.readLed",
+      "operation": "read",
+      "executionDomain": "motion",
+      "capability": "mcu.readLed",
+      "contractVersion": "1.0",
+      "permission": "mcu.read",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "mcu-control"
+    },
+    "mcu.reset": {
+      "name": "mcu.reset",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.reset",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.servo": {
+      "name": "mcu.servo",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.servo",
+      "contractVersion": "1.0",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.setArmKeepEnable": {
+      "name": "mcu.setArmKeepEnable",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.setArmKeepEnable",
+      "contractVersion": "1.0",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.setArmParam": {
+      "name": "mcu.setArmParam",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.setArmParam",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.setCatcherOffset": {
+      "name": "mcu.setCatcherOffset",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.setCatcherOffset",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.setLed": {
+      "name": "mcu.setLed",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.setLed",
+      "contractVersion": "1.0",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "mcu-control"
+    },
+    "mcu.setMotCurCfg": {
+      "name": "mcu.setMotCurCfg",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.setMotCurCfg",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.setServoMoveParam": {
+      "name": "mcu.setServoMoveParam",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.setServoMoveParam",
+      "contractVersion": "1.0",
+      "permission": "mcu.maintenance",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "gate": "SDK_MCU_MAINTENANCE",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.setTypeMode": {
+      "name": "mcu.setTypeMode",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.setTypeMode",
+      "contractVersion": "1.0",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "mcu.valveEnable": {
+      "name": "mcu.valveEnable",
+      "operation": "execute",
+      "executionDomain": "motion",
+      "capability": "mcu.valveEnable",
+      "contractVersion": "1.0",
+      "permission": "mcu.control",
+      "resource": "mcu",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "resourceClaim": "arm",
+      "provider": "mcu-control"
+    },
+    "piecePlacement.advance": {
+      "name": "piecePlacement.advance",
+      "operation": "execute",
+      "executionDomain": "piece-placement",
+      "capability": "piecePlacement.advance",
+      "contractVersion": "1.14",
+      "permission": "piece.placement",
+      "resource": "piece-placement",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "executesMotion": true,
+        "maxActions": 10,
+        "parallelPlanning": true,
+        "continuousPipeline": true,
+        "runsUntilTerminal": true,
+        "readyPose": "joint-zero",
+        "stoneFeedback": "actual-grasp-results",
+        "adaptiveBatch": true,
+        "emptyPickInvalidatesBatch": true,
+        "maxNoProgressObservations": 3,
+        "inventoryMissingReason": "inventory-missing",
+        "maxReobserveAttempts": 3,
+        "reobserveReason": "vision-reobserve-required",
+        "preserveBoardCalibration": true
+      },
+      "provider": "piece-placement"
+    },
+    "piecePlacement.cancel": {
+      "name": "piecePlacement.cancel",
+      "operation": "control",
+      "executionDomain": "piece-placement",
+      "capability": "piecePlacement.cancel",
+      "contractVersion": "1.5",
+      "permission": "piece.placement",
+      "resource": "piece-placement",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "asyncControl": true,
+        "readyPose": "joint-zero"
+      },
+      "provider": "piece-placement"
+    },
+    "piecePlacement.getActiveJob": {
+      "name": "piecePlacement.getActiveJob",
+      "operation": "read",
+      "executionDomain": "piece-placement",
+      "capability": "piecePlacement.activeJob",
+      "contractVersion": "1.2",
+      "permission": "piece.placement",
+      "resource": "piece-placement",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "piece-placement"
+    },
+    "piecePlacement.getProfiles": {
+      "name": "piecePlacement.getProfiles",
+      "operation": "read",
+      "executionDomain": "piece-placement",
+      "capability": "piecePlacement.profiles",
+      "contractVersion": "1.5",
+      "permission": "piece.placement",
+      "resource": "piece-placement",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "piece-placement"
+    },
+    "piecePlacement.getStatus": {
+      "name": "piecePlacement.getStatus",
+      "operation": "read",
+      "executionDomain": "piece-placement",
+      "capability": "piecePlacement.status",
+      "contractVersion": "1.11",
+      "permission": "piece.placement",
+      "resource": "piece-placement",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "inventoryMissingReason": "inventory-missing",
+        "reobserveReason": "vision-reobserve-required"
+      },
+      "provider": "piece-placement"
+    },
+    "piecePlacement.plan": {
+      "name": "piecePlacement.plan",
+      "operation": "execute",
+      "executionDomain": "piece-placement",
+      "capability": "piecePlacement.plan",
+      "contractVersion": "1.5",
+      "permission": "piece.placement",
+      "resource": "piece-placement",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "executesMotion": false,
+        "maxSteps": 10
+      },
+      "provider": "piece-placement"
+    },
+    "piecePlacement.reconcile": {
+      "name": "piecePlacement.reconcile",
+      "operation": "execute",
+      "executionDomain": "piece-placement",
+      "capability": "piecePlacement.reconcile",
+      "contractVersion": "1.2",
+      "permission": "piece.placement",
+      "resource": "piece-placement",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "piece-placement"
+    },
+    "piecePlacement.resume": {
+      "name": "piecePlacement.resume",
+      "operation": "execute",
+      "executionDomain": "piece-placement",
+      "capability": "piecePlacement.resume",
+      "contractVersion": "1.2",
+      "permission": "piece.placement",
+      "resource": "piece-placement",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "asyncControl": true
+      },
+      "provider": "piece-placement"
+    },
+    "piecePlacement.start": {
+      "name": "piecePlacement.start",
+      "operation": "execute",
+      "executionDomain": "piece-placement",
+      "capability": "piecePlacement.start",
+      "contractVersion": "1.5",
+      "permission": "piece.placement",
+      "resource": "piece-placement",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "scenarios": [
+          "opening",
+          "ending",
+          "restore",
+          "custom"
+        ],
+        "collaborationModes": [
+          "robot-only",
+          "human-machine"
+        ],
+        "asyncControl": true,
+        "previousJobPolicy": "reject-active-until-cancelled",
+        "previousJobScope": "application-instance"
+      },
+      "provider": "piece-placement"
+    },
+    "piecePlacement.submit": {
+      "name": "piecePlacement.submit",
+      "executionDomain": "piece-placement",
+      "capability": "piecePlacement.submit",
+      "contractVersion": "1.5",
+      "permission": "piece.placement",
+      "resource": "piece-placement",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "operation": "execute",
+      "scopeLifecycle": "owned",
+      "options": {
+        "readyPose": "joint-zero",
+        "asyncControl": true,
+        "previousJobPolicy": "reject-active-until-cancelled",
+        "previousJobScope": "application-instance"
+      },
+      "lease": {
+        "acquire": "jobId",
+        "resource": "arm",
+        "exclusive": true
+      },
+      "provider": "piece-placement"
+    },
+    "storage.appendEvent": {
+      "name": "storage.appendEvent",
+      "capability": "storage.sessionAppend",
+      "contractVersion": "1.0",
+      "permission": "storage.write",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "maxEventBytes": 2048,
+        "idempotency": "eventId"
+      },
+      "operation": "execute",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.closeSession": {
+      "name": "storage.closeSession",
+      "capability": "storage.sessionClose",
+      "contractVersion": "1.0",
+      "permission": "storage.write",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "operation": "control",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.createSession": {
+      "name": "storage.createSession",
+      "capability": "storage.sessionCreate",
+      "contractVersion": "1.0",
+      "permission": "storage.write",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "maxSessionBytes": 8388608
+      },
+      "operation": "execute",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.deleteRecord": {
+      "name": "storage.deleteRecord",
+      "capability": "storage.recordDelete",
+      "contractVersion": "1.0",
+      "permission": "storage.write",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "operation": "execute",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.deleteSession": {
+      "name": "storage.deleteSession",
+      "capability": "storage.sessionDelete",
+      "contractVersion": "1.0",
+      "permission": "storage.write",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "operation": "execute",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.getBackupStatus": {
+      "name": "storage.getBackupStatus",
+      "capability": "storage.backupStatus",
+      "contractVersion": "1.0",
+      "permission": "storage.read",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "available": false,
+        "reason": "backend-unconfigured"
+      },
+      "operation": "read",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.getConfig": {
+      "name": "storage.getConfig",
+      "capability": "storage.configRead",
+      "contractVersion": "1.0",
+      "permission": "storage.read",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "maxBytes": 65536
+      },
+      "operation": "read",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.getRecord": {
+      "name": "storage.getRecord",
+      "capability": "storage.recordRead",
+      "contractVersion": "1.0",
+      "permission": "storage.read",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "operation": "read",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.listRecords": {
+      "name": "storage.listRecords",
+      "capability": "storage.recordList",
+      "contractVersion": "1.0",
+      "permission": "storage.read",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "maxLimit": 20
+      },
+      "operation": "read",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.listSessions": {
+      "name": "storage.listSessions",
+      "capability": "storage.sessionList",
+      "contractVersion": "1.0",
+      "permission": "storage.read",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "maxLimit": 20
+      },
+      "operation": "read",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.putRecord": {
+      "name": "storage.putRecord",
+      "capability": "storage.recordWrite",
+      "contractVersion": "1.0",
+      "permission": "storage.write",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "maxBytes": 65536,
+        "revision": "optimistic"
+      },
+      "operation": "execute",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.readAssistantMemory": {
+      "name": "storage.readAssistantMemory",
+      "capability": "storage.assistantMemoryRead",
+      "contractVersion": "1.0",
+      "permission": "storage.assistantRead",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "maxBytes": 3584,
+        "record": "assistant-memory",
+        "caller": "voice-assistant"
+      },
+      "operation": "read",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.readAssistantSummaries": {
+      "name": "storage.readAssistantSummaries",
+      "capability": "storage.assistantSummaryRead",
+      "contractVersion": "1.0",
+      "permission": "storage.assistantRead",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "maxBytes": 300,
+        "maxApps": 8,
+        "record": "assistant-memory",
+        "field": "summary",
+        "caller": "voice-assistant"
+      },
+      "operation": "read",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.readSession": {
+      "name": "storage.readSession",
+      "capability": "storage.sessionRead",
+      "contractVersion": "1.0",
+      "permission": "storage.read",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "maxLimit": 10
+      },
+      "operation": "read",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "storage.setConfig": {
+      "name": "storage.setConfig",
+      "capability": "storage.configWrite",
+      "contractVersion": "1.0",
+      "permission": "storage.write",
+      "resource": "app-storage",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "maxBytes": 65536,
+        "revision": "optimistic"
+      },
+      "operation": "execute",
+      "executionDomain": "app-storage",
+      "persistentData": true,
+      "provider": "app-storage"
+    },
+    "system.connectWifi": {
+      "name": "system.connectWifi",
+      "capability": "system.wifiConnect",
+      "contractVersion": "1.1",
+      "permission": "network.write",
+      "resource": "network",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "security": [
+          "open",
+          "wpa-psk",
+          "wpa2-psk"
+        ],
+        "maxSsidBytes": 127,
+        "passwordLength": {
+          "min": 8,
+          "max": 63
+        }
+      },
+      "operation": "execute",
+      "executionDomain": "network",
+      "provider": "system-setting"
+    },
+    "system.getDeviceInfo": {
+      "name": "system.getDeviceInfo",
+      "capability": "system.deviceInfo",
+      "contractVersion": "1.0",
+      "permission": "system.read",
+      "resource": "system",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "operation": "read",
+      "executionDomain": "system",
+      "provider": "system-setting"
+    },
+    "system.getNetworkInfo": {
+      "name": "system.getNetworkInfo",
+      "capability": "system.networkInfo",
+      "contractVersion": "1.1",
+      "permission": "network.read",
+      "resource": "network",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "operation": "read",
+      "executionDomain": "network",
+      "provider": "system-setting"
+    },
+    "system.getPlatformRelease": {
+      "name": "system.getPlatformRelease",
+      "capability": "system.platformRelease",
+      "contractVersion": "1.0",
+      "permission": "system.read",
+      "resource": "system",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "operation": "read",
+      "executionDomain": "system",
+      "provider": "system-setting"
+    },
+    "system.getStatus": {
+      "name": "system.getStatus",
+      "capability": "system.status",
+      "contractVersion": "1.0",
+      "permission": "system.read",
+      "resource": "system",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "operation": "read",
+      "executionDomain": "system",
+      "provider": "system-setting"
+    },
+    "system.getTime": {
+      "name": "system.getTime",
+      "capability": "system.time",
+      "contractVersion": "1.0",
+      "permission": "system.read",
+      "resource": "system",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "operation": "read",
+      "executionDomain": "system",
+      "provider": "system-setting"
+    },
+    "system.getVersions": {
+      "name": "system.getVersions",
+      "capability": "system.versions",
+      "contractVersion": "1.0",
+      "permission": "system.read",
+      "resource": "system",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "operation": "read",
+      "executionDomain": "system",
+      "provider": "system-setting"
+    },
+    "system.scanWifi": {
+      "name": "system.scanWifi",
+      "capability": "system.wifiScan",
+      "contractVersion": "1.1",
+      "permission": "network.read",
+      "resource": "network",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "operation": "read",
+      "executionDomain": "network",
+      "provider": "system-setting"
+    },
+    "system.switchUiMode": {
+      "name": "system.switchUiMode",
+      "capability": "system.uiModeSwitch",
+      "contractVersion": "1.0",
+      "permission": "system.uiMode.write",
+      "resource": "system",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "targets": [
+          "sensechess"
+        ],
+        "requiresConfirmation": true
+      },
+      "operation": "execute",
+      "executionDomain": "system",
+      "provider": "system-setting"
+    },
+    "tts.speak": {
+      "name": "tts.speak",
+      "operation": "execute",
+      "executionDomain": "audio",
+      "capability": "tts.speak",
+      "contractVersion": "1.3",
+      "permission": "tts.speak",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "languages": [
+          "zh-CN"
+        ],
+        "provider": "device-local+azure-china",
+        "completion": "all-vendor-chunks-completed",
+        "volume": 0.5,
+        "maxTextBytes": 600,
+        "internalCallable": true,
+        "assistantTool": {
+          "description": "合成中文文本并在设备播放，成功后返回 completed=true；设备音量仍由系统控制",
+          "input": {
+            "type": "object",
+            "required": [
+              "language",
+              "text"
+            ],
+            "properties": {
+              "language": {
+                "type": "string",
+                "enum": [
+                  "zh-CN"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxBytes": 600
+              },
+              "volume": {
+                "type": "number",
+                "enum": [
+                  0.5
+                ]
+              }
+            }
+          },
+          "result": {
+            "type": "object",
+            "description": "播放完成返回 completed=true"
+          }
+        },
+        "cancellable": true,
+        "maxPlaybackMs": 60000,
+        "maxOperationMs": 83000,
+        "onlineProvider": "azure-chinanorth3-speech-sdk",
+        "transport": "wss",
+        "streamingOutput": true,
+        "inputMode": "complete-text",
+        "maxBufferedPcmBytes": 1920000,
+        "activity": {
+          "direction": "playback",
+          "monitorable": true
+        }
+      },
+      "provider": "tts-control"
+    },
+    "tts.stop": {
+      "name": "tts.stop",
+      "operation": "control",
+      "executionDomain": "audio",
+      "capability": "tts.stop",
+      "contractVersion": "1.0",
+      "permission": "tts.speak",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "internalCallable": true,
+        "completion": "accepted-only; wait original call cancelled=true",
+        "activity": {
+          "direction": "playback",
+          "monitorable": true
+        }
+      },
+      "provider": "tts-control"
+    },
+    "tts.stream.cancel": {
+      "name": "tts.stream.cancel",
+      "operation": "control",
+      "executionDomain": "audio",
+      "capability": "tts.stream.cancel",
+      "contractVersion": "1.2",
+      "permission": "tts.speak",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "caller": "voice-assistant",
+        "languages": [
+          "zh-CN"
+        ],
+        "maxTextBytes": 600,
+        "maxWrites": 2400,
+        "maxSessionTextBytes": 2400,
+        "inputMode": "text-stream",
+        "firstWrite": "separate-request",
+        "provider": "azure-chinanorth3-speech-sdk",
+        "completion": "accepted-only; done=true and outcomeUnknown=false confirm worker exit",
+        "activity": {
+          "direction": "playback",
+          "monitorable": true
+        }
+      },
+      "provider": "tts-control"
+    },
+    "tts.stream.finish": {
+      "name": "tts.stream.finish",
+      "operation": "read",
+      "executionDomain": "audio",
+      "capability": "tts.stream.finish",
+      "contractVersion": "1.1",
+      "permission": "tts.speak",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "caller": "voice-assistant",
+        "languages": [
+          "zh-CN"
+        ],
+        "maxTextBytes": 600,
+        "maxWrites": 2400,
+        "maxSessionTextBytes": 2400,
+        "inputMode": "text-stream",
+        "firstWrite": "separate-request",
+        "provider": "azure-chinanorth3-speech-sdk",
+        "completion": "poll tts.stream.read until done",
+        "activity": {
+          "direction": "playback",
+          "monitorable": true
+        }
+      },
+      "provider": "tts-control"
+    },
+    "tts.stream.read": {
+      "name": "tts.stream.read",
+      "operation": "read",
+      "executionDomain": "audio",
+      "capability": "tts.stream.read",
+      "contractVersion": "1.1",
+      "permission": "tts.speak",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "caller": "voice-assistant",
+        "languages": [
+          "zh-CN"
+        ],
+        "maxTextBytes": 600,
+        "maxWrites": 2400,
+        "maxSessionTextBytes": 2400,
+        "inputMode": "text-stream",
+        "firstWrite": "separate-request",
+        "provider": "azure-chinanorth3-speech-sdk",
+        "completion": "poll tts.stream.read until done",
+        "activity": {
+          "direction": "playback",
+          "monitorable": true
+        }
+      },
+      "provider": "tts-control"
+    },
+    "tts.stream.start": {
+      "name": "tts.stream.start",
+      "operation": "execute",
+      "executionDomain": "audio",
+      "capability": "tts.stream.start",
+      "contractVersion": "1.1",
+      "permission": "tts.speak",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "caller": "voice-assistant",
+        "languages": [
+          "zh-CN"
+        ],
+        "maxTextBytes": 600,
+        "maxWrites": 2400,
+        "maxSessionTextBytes": 2400,
+        "inputMode": "text-stream",
+        "firstWrite": "separate-request",
+        "provider": "azure-chinanorth3-speech-sdk",
+        "completion": "poll tts.stream.read until done",
+        "activity": {
+          "direction": "playback",
+          "monitorable": true
+        }
+      },
+      "lease": {
+        "acquire": "streamId",
+        "resource": "audio"
+      },
+      "provider": "tts-control"
+    },
+    "tts.stream.write": {
+      "name": "tts.stream.write",
+      "operation": "execute",
+      "executionDomain": "audio",
+      "capability": "tts.stream.write",
+      "contractVersion": "1.1",
+      "permission": "tts.speak",
+      "resource": "audio",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "caller": "voice-assistant",
+        "languages": [
+          "zh-CN"
+        ],
+        "maxTextBytes": 600,
+        "maxWrites": 2400,
+        "maxSessionTextBytes": 2400,
+        "inputMode": "text-stream",
+        "firstWrite": "separate-request",
+        "provider": "azure-chinanorth3-speech-sdk",
+        "completion": "poll tts.stream.read until done",
+        "activity": {
+          "direction": "playback",
+          "monitorable": true
+        }
+      },
+      "provider": "tts-control"
+    },
+    "vad.feed": {
+      "name": "vad.feed",
+      "operation": "read",
+      "executionDomain": "vad",
+      "capability": "vad.feed",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "vad",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "frameMs": 20,
+        "maxFramesPerCall": 2
+      },
+      "provider": "vad-control"
+    },
+    "vad.finish": {
+      "name": "vad.finish",
+      "operation": "release",
+      "executionDomain": "vad",
+      "capability": "vad.finish",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "vad",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "lease": {
+        "release": "sessionId"
+      },
+      "provider": "vad-control"
+    },
+    "vad.poll": {
+      "name": "vad.poll",
+      "operation": "read",
+      "executionDomain": "vad",
+      "capability": "vad.poll",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "vad",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "maxChunksPerCall": 64,
+        "requiresAudioFrames": true
+      },
+      "provider": "vad-control"
+    },
+    "vad.start": {
+      "name": "vad.start",
+      "operation": "read",
+      "executionDomain": "vad",
+      "capability": "vad.start",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "vad",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "sampleRate": 16000,
+        "channels": 1,
+        "bitsPerSample": 16,
+        "frameMs": 20,
+        "maxDurationMs": 15000,
+        "mode": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "onsetMs": [
+          60,
+          200
+        ],
+        "endSilenceMs": [
+          400,
+          1500
+        ],
+        "minRms": [
+          0,
+          1000
+        ]
+      },
+      "lease": {
+        "acquire": "sessionId"
+      },
+      "provider": "vad-control"
+    },
+    "vision.checkSudokuHand": {
+      "name": "vision.checkSudokuHand",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "vision.sudokuHandCheck",
+      "contractVersion": "1.2",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "camera": "board-left",
+        "freshFrameRequired": true,
+        "updatesDigitObservation": false,
+        "motionEligible": false,
+        "supportsTargetZones": true,
+        "motionHandPolicy": "source-target-palm-overlap-v1",
+        "maximumZones": 2
+      },
+      "provider": "vision-observe"
+    },
+    "vision.detectObjects": {
+      "name": "vision.detectObjects",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "vision.detectObjects",
+      "contractVersion": "2.1",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "cameras": [
+          "board-left"
+        ],
+        "recognitionScope": "projected-full",
+        "coordinateFrame": "projected-pixel",
+        "classCount": 68,
+        "classIndexBase": 0,
+        "scoreThreshold": {
+          "minimum": 0.05,
+          "maximum": 1.0,
+          "default": 0.75
+        },
+        "modelScoreFloor": 0.05,
+        "nmsIou": 0.6,
+        "pageMethod": "vision.getObservationPage",
+        "pageSize": 4,
+        "previewMethod": "vision.getObservationPreview",
+        "previewModes": [
+          "annotated",
+          "input"
+        ],
+        "motionEligible": false,
+        "experimental": true,
+        "projectionProfile": "survival-remap",
+        "reviewThreshold": {
+          "minimum": 0.05,
+          "maximumExclusive": "scoreThreshold",
+          "lowerInclusive": false
+        },
+        "lowConfidenceReview": true
+      },
+      "provider": "vision-observe"
+    },
+    "vision.getObservationPage": {
+      "name": "vision.getObservationPage",
+      "operation": "read",
+      "executionDomain": "vision-observation",
+      "capability": "vision.observationPage",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision-observation",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "vision-observe"
+    },
+    "vision.getObservationPreview": {
+      "name": "vision.getObservationPreview",
+      "operation": "read",
+      "executionDomain": "vision-observation-preview",
+      "capability": "vision.observationPreview",
+      "contractVersion": "1.1",
+      "permission": "vision.observe",
+      "resource": "vision-observation-preview",
+      "policy": "output.v1",
+      "resourceRules": {
+        "mediaTypes": [
+          "image/jpeg",
+          "image/png"
+        ],
+        "maxBytes": 8388608,
+        "maxWidth": 4096,
+        "maxHeight": 4096,
+        "retain": 2
+      },
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "modes": [
+          "annotated",
+          "input"
+        ]
+      },
+      "provider": "vision-observe"
+    },
+    "vision.getSudokuBatchTrial": {
+      "name": "vision.getSudokuBatchTrial",
+      "operation": "read",
+      "executionDomain": "vision-observation",
+      "capability": "vision.sudokuBatchTrial",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision-observation",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "recipeId": "sudoku-five-cells-234-v1",
+        "steps": 3,
+        "stateIndices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "finalStateIndex": 3,
+        "digits": [
+          2,
+          3,
+          4
+        ],
+        "confidenceExclusiveMinimum": 0.7,
+        "requiresFivePointAcceptance": true,
+        "requiresSingleTrialAcceptance": true,
+        "requiresInitialLayoutConfirmation": true,
+        "requiresPreviousStepVerification": true,
+        "resumeAfterRestart": false,
+        "motionEligible": false,
+        "motionHandPolicy": "source-target-palm-overlap-v1"
+      },
+      "provider": "vision-observe"
+    },
+    "vision.getSudokuGamePage": {
+      "name": "vision.getSudokuGamePage",
+      "operation": "read",
+      "executionDomain": "vision-observation",
+      "capability": "vision.sudokuGamePage",
+      "contractVersion": "1.1",
+      "permission": "vision.observe",
+      "resource": "vision-observation",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "encoding": "sudoku-workspace-candidates-v1",
+        "pageSize": 12,
+        "containsAllCandidateClasses": true,
+        "includesPipelineTimings": true,
+        "includesOccupancy": false,
+        "capturesNewFrame": false,
+        "motionEligible": false,
+        "heightAwareCoordinates": true
+      },
+      "provider": "vision-observe"
+    },
+    "vision.getSudokuOpeningMove": {
+      "name": "vision.getSudokuOpeningMove",
+      "operation": "read",
+      "executionDomain": "vision-observation",
+      "capability": "vision.sudokuOpeningMove",
+      "contractVersion": "1.11",
+      "permission": "vision.observe",
+      "resource": "vision-observation",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "purpose": "sudoku-board-opening-v1",
+        "sourceRegions": [
+          "board",
+          "tray-opposite-controls",
+          "tray-controls"
+        ],
+        "destinationRegions": [
+          "board"
+        ],
+        "digits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "confidenceExclusiveMinimum": 0.7,
+        "requiresCurrentFrameNoHand": false,
+        "requiresFivePointAcceptance": true,
+        "requiresCurrentArmStatus": true,
+        "graspStrategy": "detection-box-center",
+        "gridFitProfile": "selection-regularized-grid-v1",
+        "boxGraspAvailable": false,
+        "motionEligible": false,
+        "sourceCellNotRequired": true,
+        "ownerPolicy": "target-game-cells-only",
+        "sourceOverlapPolicy": "word-games-min-box-area-v1",
+        "maximumSourceOverlapFraction": 0.5,
+        "allowsSourceTargetOverlap": true,
+        "boxPlanningAvailable": true,
+        "requiresSupplyMotionAcceptance": true,
+        "sourceCenterPolicy": "selected-top-face-two-size-v3",
+        "fixedSourceOffsetMm": 0,
+        "motionHandPolicy": "source-target-palm-overlap-v1",
+        "sourceCenterEvidence": true,
+        "heightAwareCoordinates": true,
+        "sourceRefinementOnDemand": true,
+        "sourceTopFaceSizesMm": [
+          [
+            18,
+            20
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "printedPaperCleanup": {
+          "evidencePolicy": "current-printed-frame-v1",
+          "requiresFivePointAcceptance": false,
+          "sourceRegion": "board",
+          "gridSizes": [
+            4,
+            6,
+            9
+          ],
+          "destinationRegions": [
+            "board",
+            "discard-left"
+          ],
+          "fixedDiscardPoints": 36,
+          "minimumPaperClearanceMm": 27
+        }
+      },
+      "provider": "vision-observe"
+    },
+    "vision.getSudokuPaper": {
+      "name": "vision.getSudokuPaper",
+      "operation": "read",
+      "executionDomain": "vision-observation-preview",
+      "capability": "vision.sudokuPaperPreview",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision-observation-preview",
+      "policy": "output.v1",
+      "resourceRules": {
+        "mediaTypes": [
+          "image/png"
+        ],
+        "maxBytes": 8388608,
+        "maxWidth": 4096,
+        "maxHeight": 4096,
+        "retain": 2
+      },
+      "visibility": "web",
+      "access": "read",
+      "provider": "vision-observe"
+    },
+    "vision.getSudokuPoint": {
+      "name": "vision.getSudokuPoint",
+      "operation": "read",
+      "executionDomain": "vision-observation",
+      "capability": "vision.sudokuCalibrationPoint",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision-observation",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "purpose": "sudoku-five-point-calibration",
+        "allowedMotion": "move-only",
+        "maxSpeed": 2,
+        "boardModes": [
+          1,
+          7
+        ],
+        "requiresCurrentArmStatus": true,
+        "requiresEmptyTool": true,
+        "graspAvailable": false
+      },
+      "provider": "vision-observe"
+    },
+    "vision.getSudokuSupplyTarget": {
+      "name": "vision.getSudokuSupplyTarget",
+      "operation": "read",
+      "executionDomain": "vision-observation",
+      "capability": "vision.sudokuSupplyTarget",
+      "contractVersion": "1.1",
+      "permission": "vision.observe",
+      "resource": "vision-observation",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "frame": "arm-world",
+        "unit": "mm",
+        "targetFootprintMm": 24,
+        "motionEligible": false,
+        "motionHandPolicy": "source-target-palm-overlap-v1"
+      },
+      "provider": "vision-observe"
+    },
+    "vision.getSudokuTransferTrial": {
+      "name": "vision.getSudokuTransferTrial",
+      "operation": "read",
+      "executionDomain": "vision-observation",
+      "capability": "vision.sudokuTransferTrial",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision-observation",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "purpose": "sudoku-single-transfer-trial",
+        "source": [
+          1,
+          1
+        ],
+        "target": [
+          5,
+          5
+        ],
+        "digit": 1,
+        "confidenceExclusiveMinimum": 0.7,
+        "requiresFivePointAcceptance": true,
+        "requiresOperatorCenteredSource": true,
+        "requiresOperatorEmptyTarget": true,
+        "motionEligible": false,
+        "motionHandPolicy": "source-target-palm-overlap-v1"
+      },
+      "provider": "vision-observe"
+    },
+    "vision.observeLetters": {
+      "name": "vision.observeLetters",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "vision.observeLetters",
+      "contractVersion": "2.3",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "cleanupDependsOn": [
+        "camera-control"
+      ],
+      "options": {
+        "cameras": [
+          "board-left"
+        ],
+        "recognitionScope": "game-zones",
+        "coordinateFrame": "projected-normalized",
+        "handDetectionAvailable": true,
+        "handScope": "game-zone",
+        "regions": [
+          "word-game",
+          "wait-game",
+          "discard-left",
+          "discard-right",
+          "boundary",
+          "outside"
+        ],
+        "pageMethod": "vision.getObservationPage",
+        "pageSize": 4,
+        "previewMethod": "vision.getObservationPreview",
+        "previewModes": [
+          "annotated",
+          "input"
+        ],
+        "experimental": true,
+        "handRegions": [
+          "board",
+          "game-zone",
+          "word-zone",
+          "wait-zone"
+        ],
+        "defaultHandRegion": "game-zone",
+        "letterRegions": [
+          "full-frame",
+          "game-zone"
+        ],
+        "defaultLetterRegion": "full-frame",
+        "defaultIncludePreview": false
+      },
+      "provider": "vision-observe"
+    },
+    "vision.observePrintedSudoku": {
+      "name": "vision.observePrintedSudoku",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "vision.printedSudoku",
+      "contractVersion": "1.8",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "camera": "board-left",
+        "layoutId": "sudoku-paper-origin4-v1",
+        "paperGridSize": 4,
+        "pitchMm": 27,
+        "sharedOriginWithGridSize": 9,
+        "gridFitProfile": "selection-regularized-grid-v1",
+        "recognizer": "ppocrv6-tiny-rec-rv1126b-fp16-logits-v1",
+        "printedDigitsImmutable": true,
+        "motionEligible": false,
+        "timingProfile": "paper-stages-v1",
+        "digitProjectionByMode": {
+          "free-plane-v1": {
+            "profile": "survival-remap",
+            "heightMm": -5,
+            "coordinatePolicy": "word-game-tile-plane-v1",
+            "postDetectionBoardHeightCorrection": false
+          },
+          "fixed-origin-v1": {
+            "coordinatePolicy": "paper-view-ray-height-v1"
+          }
+        },
+        "gridEvidencePolicy": "printed-line-evidence-v4",
+        "minimumMeasuredIntersections": 6,
+        "minimumLinesPerAxis": 2,
+        "minimumAxisSpanCells": 3,
+        "minimumEvidenceCoverageRatio": 0.35,
+        "calibrationProfile": "sudoku-original-r4-v1",
+        "calibrationSource": "localization-mode-specific-v1",
+        "requiresMatchingSeed": false,
+        "localizationModes": [
+          "fixed-origin-v1",
+          "free-plane-v1"
+        ],
+        "freePaperOrientation": "upright-small-angle-v1",
+        "freePaperWorkspaceBoundsMm": [
+          0,
+          0,
+          243,
+          243
+        ],
+        "freePaperPoseGuard": true,
+        "gridSizes": [
+          4,
+          6,
+          9
+        ],
+        "autoGridSize": true,
+        "boxShapes": {
+          "4": [
+            2,
+            2
+          ],
+          "6": [
+            2,
+            3
+          ],
+          "9": [
+            3,
+            3
+          ]
+        },
+        "candidatePageSize": 24,
+        "cleanupDestinationRegions": [
+          "board",
+          "discard-left"
+        ],
+        "ocrScoreThreshold": 0.7,
+        "paperNineFitModel": "weighted-plane-affine-v1",
+        "calibrationSourceByMode": {
+          "fixed-origin-v1": "plugin-bundled",
+          "free-plane-v1": "device-go13-v1"
+        },
+        "requiresMatchingSeedByMode": {
+          "fixed-origin-v1": true,
+          "free-plane-v1": false
+        }
+      },
+      "provider": "vision-observe"
+    },
+    "vision.observeSudoku": {
+      "name": "vision.observeSudoku",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "vision.observeSudoku",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "cameras": [
+          "board-left"
+        ],
+        "layout": "sudoku-27mm-243mm-v1",
+        "paperPlaneMm": 0,
+        "tileHeightMm": 5,
+        "handDetectionAvailable": true,
+        "motionEligible": false,
+        "calibrationOnly": true,
+        "pageMethod": "vision.getObservationPage",
+        "pointMethod": "vision.getSudokuPoint",
+        "paperPreviewMethod": "vision.getSudokuPaper",
+        "previewMethod": "vision.getObservationPreview",
+        "motionHandPolicy": "source-target-palm-overlap-v1",
+        "calibrationProfile": "sudoku-original-r4-v1",
+        "calibrationSource": "plugin-bundled",
+        "requiresMatchingSeed": true
+      },
+      "provider": "vision-observe"
+    },
+    "vision.observeSudokuSupply": {
+      "name": "vision.observeSudokuSupply",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "vision.observeSudokuSupply",
+      "contractVersion": "1.9",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "camera": "board-left",
+        "layoutId": "sudoku-workspace-continuous-v1",
+        "regionIds": [
+          "board",
+          "tray-opposite-controls",
+          "tray-controls"
+        ],
+        "coordinateFrame": "sudoku-workspace-pixel",
+        "diagnosticOnly": true,
+        "motionEligible": false,
+        "trustedEmpty": false,
+        "scoreThreshold": 0.7,
+        "modelScoreFloor": 0.05,
+        "pageSize": 4,
+        "previewMethod": "vision.getObservationPreview",
+        "previewModes": [
+          "annotated",
+          "input"
+        ],
+        "experimental": true,
+        "modelInputProfile": "workspace960-center114-v1",
+        "modelInputSize": [
+          960,
+          960
+        ],
+        "inputPreviewSize": [
+          960,
+          960
+        ],
+        "boxCenterReferenceDiagnostic": true,
+        "armReferenceFrame": "arm-reference-physical",
+        "gridFitProfile": "selection-regularized-grid-v1",
+        "minimumVisibleLinesPerAxis": 4,
+        "minimumSelectedPoints": 16,
+        "minimumSpanIntervals": 6,
+        "minimumEvidenceCoverageRatio": 0.35,
+        "regularizationLambda": 10,
+        "occupancyProfile": "sudoku-empty-reference-v1",
+        "occupancySeparatePage": true,
+        "referenceActions": [
+          "none",
+          "start-empty",
+          "finish-empty"
+        ],
+        "referenceMaxAgeMs": 1800000,
+        "handRegionPolicy": "raw-palm-digit-box-overlap-v1",
+        "handRegionMarginPx": 4,
+        "motionHandPolicy": "source-target-palm-overlap-v1",
+        "includesSourceAndTargetHandMasks": true,
+        "sourceCenterPolicy": "tile-body-region-or-detection-center-v2",
+        "sourceCenterOverlay": true,
+        "workspacePreviewSize": [
+          960,
+          720
+        ],
+        "displayPlaneHeightPhysicalUpMm": 0,
+        "workspaceBoundsMm": [
+          -103,
+          -72,
+          347,
+          265.5
+        ],
+        "inferencePasses": 1,
+        "coordinatePolicy": "paper-view-ray-height-v1",
+        "calibrationProfile": "sudoku-original-r4-v1",
+        "calibrationSource": "plugin-bundled",
+        "requiresMatchingSeed": true
+      },
+      "provider": "vision-observe"
+    },
+    "vision.recognizeGestures": {
+      "name": "vision.recognizeGestures",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "vision.recognizeGestures",
+      "contractVersion": "1.2",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "cameras": [
+          "board-left"
+        ],
+        "coordinateFrame": "projected-pixel",
+        "maxHands": 4,
+        "landmarkCount": 21,
+        "gestures": [
+          "Rock",
+          "Paper",
+          "Scissors",
+          "Other"
+        ],
+        "fingerOrder": [
+          "thumb",
+          "index",
+          "middle",
+          "ring",
+          "pinky"
+        ],
+        "experimental": true,
+        "visualizationAvailable": true,
+        "previewMethod": "vision.getObservationPreview"
+      },
+      "provider": "vision-observe"
+    },
+    "vision.releaseModel": {
+      "name": "vision.releaseModel",
+      "operation": "control",
+      "executionDomain": "vision-model",
+      "capability": "vision.releaseModel",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision-model",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "models": [
+          "letters",
+          "palm",
+          "gestures"
+        ]
+      },
+      "provider": "vision-observe"
+    },
+    "visionChess.boardClassify": {
+      "name": "visionChess.boardClassify",
+      "operation": "execute",
+      "executionDomain": "vision",
+      "capability": "visionChess.boardClassify",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "profiles": [
+          "chess-board-10",
+          "go-19",
+          "go-13",
+          "go-9",
+          "chinese-checkers",
+          "draughts-8",
+          "draughts-10",
+          "chinese-chess",
+          "chess",
+          "gomoku-19",
+          "gomoku-15"
+        ]
+      },
+      "provider": "vision-chess"
+    },
+    "visionChess.boardLocate": {
+      "name": "visionChess.boardLocate",
+      "operation": "execute",
+      "executionDomain": "vision",
+      "capability": "visionChess.boardLocate",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "vision-chess"
+    },
+    "visionChess.boardSegment": {
+      "name": "visionChess.boardSegment",
+      "operation": "execute",
+      "executionDomain": "vision",
+      "capability": "visionChess.boardSegment",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "lease": {
+        "acquire": "imageId"
+      },
+      "provider": "vision-chess"
+    },
+    "visionChess.boxSegment": {
+      "name": "visionChess.boxSegment",
+      "operation": "execute",
+      "executionDomain": "vision",
+      "capability": "visionChess.boxSegment",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "lease": {
+        "acquire": "imageId"
+      },
+      "provider": "vision-chess"
+    },
+    "visionChess.detResRelease": {
+      "name": "visionChess.detResRelease",
+      "operation": "release",
+      "executionDomain": "vision",
+      "capability": "visionChess.detResRelease",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "lease": {
+        "release": "pieceSetId"
+      },
+      "provider": "vision-chess"
+    },
+    "visionChess.detectPieceInBoard": {
+      "name": "visionChess.detectPieceInBoard",
+      "operation": "execute",
+      "executionDomain": "vision",
+      "capability": "visionChess.pieceDetect",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "lease": {
+        "acquire": "detectionId"
+      },
+      "provider": "vision-chess"
+    },
+    "visionChess.detectPieceInBox": {
+      "name": "visionChess.detectPieceInBox",
+      "operation": "execute",
+      "executionDomain": "vision",
+      "capability": "visionChess.boxPieces",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "lease": {
+        "acquire": "pieceSetId"
+      },
+      "provider": "vision-chess"
+    },
+    "visionChess.findAdditionPos": {
+      "name": "visionChess.findAdditionPos",
+      "operation": "read",
+      "executionDomain": "vision",
+      "capability": "visionChess.additionPos",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "vision-chess"
+    },
+    "visionChess.getFetchCoord": {
+      "name": "visionChess.getFetchCoord",
+      "operation": "read",
+      "executionDomain": "vision",
+      "capability": "visionChess.fetchCoord",
+      "contractVersion": "1.1",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "vision-chess"
+    },
+    "visionChess.getPlaceCoord": {
+      "name": "visionChess.getPlaceCoord",
+      "operation": "read",
+      "executionDomain": "vision",
+      "capability": "visionChess.placeCoord",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "vision-chess"
+    },
+    "visionChess.getVersion": {
+      "name": "visionChess.getVersion",
+      "operation": "read",
+      "executionDomain": "vision",
+      "capability": "visionChess.version",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "provider": "vision-chess"
+    },
+    "visionChess.handleRelease": {
+      "name": "visionChess.handleRelease",
+      "operation": "release",
+      "executionDomain": "vision",
+      "capability": "visionChess.handleRelease",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "lease": {
+        "release": "engineId"
+      },
+      "provider": "vision-chess"
+    },
+    "visionChess.init": {
+      "name": "visionChess.init",
+      "operation": "execute",
+      "executionDomain": "vision",
+      "capability": "visionChess.init",
+      "contractVersion": "1.2",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "gameTypes": [
+          "chinese-chess",
+          "go",
+          "chess",
+          "gomoku",
+          "international-draughts"
+        ],
+        "profiles": [
+          "chinese-chess",
+          "go-9",
+          "go-13",
+          "go-19",
+          "chess",
+          "gomoku-15",
+          "gomoku-19",
+          "draughts-8",
+          "draughts-10"
+        ]
+      },
+      "lease": {
+        "acquire": "engineId"
+      },
+      "provider": "vision-chess"
+    },
+    "visionChess.loadLicenseFromFile": {
+      "name": "visionChess.loadLicenseFromFile",
+      "operation": "execute",
+      "executionDomain": "vision",
+      "capability": "visionChess.license",
+      "contractVersion": "1.0",
+      "permission": "vision.maintain",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "vision-chess"
+    },
+    "visionChess.pieceDetectRelease": {
+      "name": "visionChess.pieceDetectRelease",
+      "operation": "release",
+      "executionDomain": "vision",
+      "capability": "visionChess.pieceDetectRelease",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "lease": {
+        "release": "detectionId"
+      },
+      "provider": "vision-chess"
+    },
+    "visionChess.planRearrangement": {
+      "name": "visionChess.planRearrangement",
+      "operation": "execute",
+      "executionDomain": "vision",
+      "capability": "visionChess.rearrangementPlanMulti",
+      "contractVersion": "1.9",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "maxSteps": 10,
+        "executesMotion": false,
+        "terminalState": "native-terminal",
+        "stoneOptionalBoxMask": true,
+        "emptyStoneTargetOptionalBoxPieces": true,
+        "inventoryMissingReason": "inventory-missing",
+        "nonStoneReadyRequest": "ready-required"
+      },
+      "provider": "vision-chess"
+    },
+    "visionChess.planRearrangementStep": {
+      "name": "visionChess.planRearrangementStep",
+      "operation": "execute",
+      "executionDomain": "vision",
+      "capability": "visionChess.rearrangementPlan",
+      "contractVersion": "1.8",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "maxSteps": 1,
+        "executesMotion": false,
+        "terminalState": "native-terminal",
+        "stoneOptionalBoxMask": true,
+        "emptyStoneTargetOptionalBoxPieces": true,
+        "inventoryMissingReason": "inventory-missing",
+        "nonStoneReadyRequest": "ready-required"
+      },
+      "provider": "vision-chess"
+    },
+    "visionChess.readPieces": {
+      "name": "visionChess.readPieces",
+      "operation": "read",
+      "executionDomain": "vision",
+      "capability": "visionChess.pieces",
+      "contractVersion": "1.1",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "maxPageSize": 16
+      },
+      "provider": "vision-chess"
+    },
+    "visionChess.segImageRelease": {
+      "name": "visionChess.segImageRelease",
+      "operation": "release",
+      "executionDomain": "vision",
+      "capability": "visionChess.segImageRelease",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "vision",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "lease": {
+        "release": "imageId"
+      },
+      "provider": "vision-chess"
+    },
+    "visionControl.classify": {
+      "name": "visionControl.classify",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "visionControl.classify",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "vision-control"
+    },
+    "visionControl.initialize": {
+      "name": "visionControl.initialize",
+      "executionDomain": "camera",
+      "capability": "visionControl.initialize",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "operation": "execute",
+      "scopeLifecycle": "owned",
+      "cleanupDependsOn": [
+        "vision-chess",
+        "camera-control"
+      ],
+      "options": {
+        "profiles": [
+          {
+            "gameType": "chinese-chess",
+            "profile": "chinese-chess",
+            "rows": 10,
+            "cols": 9
+          },
+          {
+            "gameType": "go",
+            "profile": "go-9",
+            "rows": 9,
+            "cols": 9
+          },
+          {
+            "gameType": "go",
+            "profile": "go-13",
+            "rows": 13,
+            "cols": 13
+          },
+          {
+            "gameType": "go",
+            "profile": "go-19",
+            "rows": 19,
+            "cols": 19
+          },
+          {
+            "gameType": "gomoku",
+            "profile": "gomoku-15",
+            "rows": 15,
+            "cols": 15
+          },
+          {
+            "gameType": "gomoku",
+            "profile": "gomoku-19",
+            "rows": 19,
+            "cols": 19
+          },
+          {
+            "gameType": "chess",
+            "profile": "chess",
+            "rows": 8,
+            "cols": 8
+          },
+          {
+            "gameType": "international-draughts",
+            "profile": "draughts-8",
+            "rows": 8,
+            "cols": 8
+          },
+          {
+            "gameType": "international-draughts",
+            "profile": "draughts-10",
+            "rows": 10,
+            "cols": 10
+          }
+        ],
+        "lifecycle": "explicit-session"
+      },
+      "lease": {
+        "acquire": "sessionId",
+        "replace": true
+      },
+      "provider": "vision-control"
+    },
+    "visionControl.locate": {
+      "name": "visionControl.locate",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "visionControl.locate",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "vision-control"
+    },
+    "visionControl.moveResources": {
+      "name": "visionControl.moveResources",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "visionControl.moveResources",
+      "contractVersion": "1.1",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "errorMappings": [
+        {
+          "matchCode": "UNAVAILABLE",
+          "matchMessage": "No usable supply piece or discard slot",
+          "code": "INVENTORY_MISSING",
+          "reason": "NO_SUPPLY_PIECE",
+          "operationOutcome": "not-started",
+          "recoverable": true
+        }
+      ],
+      "provider": "vision-control"
+    },
+    "visionControl.observe": {
+      "name": "visionControl.observe",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "visionControl.observe",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "vision-control"
+    },
+    "visionControl.release": {
+      "name": "visionControl.release",
+      "operation": "release",
+      "executionDomain": "camera",
+      "capability": "visionControl.release",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "lease": {
+        "release": "sessionId"
+      },
+      "provider": "vision-control"
+    },
+    "visionControl.resolveCoordinates": {
+      "name": "visionControl.resolveCoordinates",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "visionControl.resolveCoordinates",
+      "contractVersion": "1.1",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "profiles": "initialize.profiles",
+        "inputFrame": "board",
+        "outputFrame": "board",
+        "unit": "grid",
+        "maxQueries": 2,
+        "actions": [
+          "pick",
+          "place"
+        ],
+        "preciseCoordinates": true,
+        "integerFallback": false,
+        "boardValidation": "observation-snapshot"
+      },
+      "provider": "vision-control"
+    },
+    "wake.feed": {
+      "name": "wake.feed",
+      "operation": "read",
+      "executionDomain": "wake",
+      "capability": "wake.feed",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "wake",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "keywords": [
+          "萝卜萝卜"
+        ],
+        "sampleRate": 16000,
+        "channels": 1,
+        "bitsPerSample": 16,
+        "maxFramesPerCall": 2,
+        "backend": "sherpa-onnx-1.12.17",
+        "offline": true
+      },
+      "provider": "wake-control"
+    },
+    "wake.read": {
+      "name": "wake.read",
+      "operation": "read",
+      "executionDomain": "wake",
+      "capability": "wake.read",
+      "contractVersion": "1.1",
+      "permission": "audio.record",
+      "resource": "wake",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "keywords": [
+          "萝卜萝卜"
+        ],
+        "sampleRate": 16000,
+        "channels": 1,
+        "bitsPerSample": 16,
+        "maxFramesPerCall": 2,
+        "backend": "sherpa-onnx-1.12.17",
+        "offline": true
+      },
+      "provider": "wake-control"
+    },
+    "wake.reset": {
+      "name": "wake.reset",
+      "operation": "read",
+      "executionDomain": "wake",
+      "capability": "wake.reset",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "wake",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "keywords": [
+          "萝卜萝卜"
+        ],
+        "sampleRate": 16000,
+        "channels": 1,
+        "bitsPerSample": 16,
+        "maxFramesPerCall": 2,
+        "backend": "sherpa-onnx-1.12.17",
+        "offline": true
+      },
+      "provider": "wake-control"
+    },
+    "wake.start": {
+      "name": "wake.start",
+      "operation": "read",
+      "executionDomain": "wake",
+      "capability": "wake.start",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "wake",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "keywords": [
+          "萝卜萝卜"
+        ],
+        "sampleRate": 16000,
+        "channels": 1,
+        "bitsPerSample": 16,
+        "maxFramesPerCall": 2,
+        "backend": "sherpa-onnx-1.12.17",
+        "offline": true
+      },
+      "lease": {
+        "acquire": "sessionId"
+      },
+      "provider": "wake-control"
+    },
+    "wake.stop": {
+      "name": "wake.stop",
+      "operation": "release",
+      "executionDomain": "wake",
+      "capability": "wake.stop",
+      "contractVersion": "1.0",
+      "permission": "audio.record",
+      "resource": "wake",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "read",
+      "options": {
+        "keywords": [
+          "萝卜萝卜"
+        ],
+        "sampleRate": 16000,
+        "channels": 1,
+        "bitsPerSample": 16,
+        "maxFramesPerCall": 2,
+        "backend": "sherpa-onnx-1.12.17",
+        "offline": true
+      },
+      "lease": {
+        "release": "sessionId"
+      },
+      "provider": "wake-control"
+    }
+  },
+  "errorReasons": [
+    "ARM_OBSTRUCTED",
+    "ARM_RECOVERY_RESET_FAILED",
+    "ARM_RECOVERY_STATUS_FAILED",
+    "ARM_RECOVERY_WAIT",
+    "ARM_STATUS_UNREADABLE",
+    "EMPTY_PICK",
+    "NO_SUPPLY_PIECE"
+  ]
+}

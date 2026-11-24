@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+root="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+if ! command -v uv >/dev/null 2>&1; then
+    printf '%s\n' '缺少 uv，请先按 .agents/skills/setup/SKILL.md 准备主机环境。' >&2
+    exit 1
+fi
+if [ "${1:-}" = platform ]; then
+    shift
+    exec uv run --project "$root/kit" --locked python "$root/kit/tools/deploy-app.py" --workspace "$root" --platform-only "$@"
+fi
+if [ "${1:-}" = deploy ]; then
+    shift
+    if [ "${1:-}" = --verify ]; then
+        shift
+        exec uv run --project "$root/kit" --locked python "$root/kit/tools/verify_device.py" --workspace "$root" "$@"
+    fi
+    exec uv run --project "$root/kit" --locked python "$root/kit/tools/deploy-app.py" --workspace "$root" "$@"
+fi
+if [ "${1:-}" = simulate ]; then
+    exec uv run --project "$root/kit" --locked --extra simulation python "$root/kit/tools/r4-app.py" "$@"
+fi
+exec uv run --project "$root/kit" --locked python "$root/kit/tools/r4-app.py" "$@"

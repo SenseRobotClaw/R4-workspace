@@ -1,0 +1,622 @@
+schema_version: 1
+model_version: R4_R4.0_conservative_cad_prototype
+status: validated_cad_frame_transfer_pending_camera_calibration
+source:
+  coordinate_frames_sha256: 2f636e801e096e8e5d77fc45d9f603f1ae28847ac2ffe6f1cb008f0935c9e0a0
+  solidworks_transform_interpretation: axis rows in assembly coordinates converted
+    to column-vector parent-child transforms
+cad_snapshot_joint_positions:
+  joint1_rad: 0.0
+  joint2_rad: 0.0
+  linear_m: 0.0365
+frame_mapping:
+  base_link: base
+  arm_link_1: joint1
+  arm_link_2: joint2
+  tool_slide_at_q0: linear_zero
+kinematic_edges:
+  world_to_base:
+    parent_frame: world
+    child_frame: base
+    xyz_m:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  world_to_board:
+    parent_frame: world
+    child_frame: board
+    xyz_m:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  base_to_joint1:
+    parent_frame: base
+    child_frame: joint1
+    xyz_m:
+    - -4.0e-13
+    - -0.05761134111902
+    - 0.083259213228258
+    rotation_matrix:
+    - - 0.999999999999539
+      - 9.60652805e-07
+      - 2.723e-12
+    - - -9.60652805e-07
+      - 0.999999999999539
+      - 0.0
+    - - -2.723e-12
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 1.362e-12
+    - -4.80326403e-07
+    - 0.999999999999885
+    rpy_rad:
+    - 0.0
+    - 2.723e-12
+    - -9.60652805e-07
+  joint1_to_joint2:
+    parent_frame: joint1
+    child_frame: joint2
+    xyz_m:
+    - 0.23699998990343
+    - 0.01051022767471
+    - 7.86772387e-07
+    rotation_matrix:
+    - - -0.999999999999539
+      - 9.60652775e-07
+      - -2.723e-12
+    - - -9.60652775e-07
+      - -0.999999999999539
+      - 0.0
+    - - -2.723e-12
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - -1.362e-12
+    - 0.0
+    - 0.999999999999885
+    - -4.80326388e-07
+    rpy_rad:
+    - 0.0
+    - 2.723e-12
+    - -3.141591692937018
+  joint2_to_slide_parent:
+    parent_frame: joint2
+    child_frame: slide_parent
+    xyz_m:
+    - 0.171500000000004
+    - -0.037499999999995
+    - 0.01156
+    rotation_matrix:
+    - - -1.0
+      - -5.5e-14
+      - 0.0
+    - - -5.5e-14
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - -1.0
+    quaternion_xyzw:
+    - -2.7e-14
+    - 1.0
+    - 0.0
+    - 0.0
+    rpy_rad:
+    - 3.141592653589793
+    - 0.0
+    - -3.141592653589738
+  slide_parent_to_linear_zero:
+    parent_frame: slide_parent
+    child_frame: linear_zero
+    xyz_m:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - -2.5e-14
+      - 0.0
+    - - 2.5e-14
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 1.3e-14
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 2.5e-14
+snapshot_checks:
+  linear_zero_to_linear_body:
+    parent_frame: linear_zero
+    child_frame: linear_body
+    xyz_m:
+    - 0.0
+    - 0.0
+    - 0.0365
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+camera_frames_relative_to_board:
+  camera_1_optical_frame:
+    parent_frame: board
+    child_frame: camera_1_optical_frame
+    xyz_m:
+    - 0.0385014004731187
+    - 0.0173265839703615
+    - 0.279930723370168
+    rotation_matrix:
+    - - -0.999900483061227
+      - 0.0117652219591829
+      - -0.00778482666316681
+    - - 0.00799365173706046
+      - 0.927181140450049
+      - 0.374528015408265
+    - - 0.0116243496949715
+      - 0.374428514333508
+      - -0.927182917308214
+    quaternion_xyzw:
+    - 0.00503224097540694
+    - 0.981614045949258
+    - 0.190746182991275
+    - -0.00494317915433068
+    rpy_rad:
+    - 2.75778499023142
+    - -0.0116246115019134
+    - 3.13359837657482
+  camera_2_optical_frame:
+    parent_frame: board
+    child_frame: camera_2_optical_frame
+    xyz_m:
+    - -0.0370773013654887
+    - 0.0173265839703615
+    - 0.279930723370168
+    rotation_matrix:
+    - - -0.999994527140428
+      - 0.00275432405902189
+      - 0.00183286338012178
+    - - 0.00324982250834158
+      - 0.921577982444628
+      - 0.388179676086929
+    - - -0.000619953914879724
+      - 0.38818350811474
+      - -0.921581889842068
+    quaternion_xyzw:
+    - 0.00153136026229369
+    - 0.980198245181443
+    - 0.198011776703894
+    - 0.00062559214604273
+    rpy_rad:
+    - 2.74293285825282
+    - 0.000619953954592356
+    - 3.13834282473648
+piece_type_frames_relative_to_board:
+  red_soldier:
+    parent_frame: board
+    child_frame: red_soldier
+    xyz_m:
+    - 0.1102999999996
+    - 0.21801383741246
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  red_cannon:
+    parent_frame: board
+    child_frame: red_cannon
+    xyz_m:
+    - -0.0827250000004
+    - 0.24559383741246
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  red_rook:
+    parent_frame: board
+    child_frame: red_rook
+    xyz_m:
+    - 0.110297639792597
+    - 0.30075865888098
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  red_horse:
+    parent_frame: board
+    child_frame: red_horse
+    xyz_m:
+    - 0.082717639792597
+    - 0.30075865888098
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  red_elephant:
+    parent_frame: board
+    child_frame: red_elephant
+    xyz_m:
+    - 0.055137639792597
+    - 0.30075865888098
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  red_advisor:
+    parent_frame: board
+    child_frame: red_advisor
+    xyz_m:
+    - 0.027557639792597
+    - 0.30075865888098
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  red_general:
+    parent_frame: board
+    child_frame: red_general
+    xyz_m:
+    - -2.2360207403e-05
+    - 0.30075865888098
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  black_soldier:
+    parent_frame: board
+    child_frame: black_soldier
+    xyz_m:
+    - 0.1102999999996
+    - 0.13527383741246
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  black_cannon:
+    parent_frame: board
+    child_frame: black_cannon
+    xyz_m:
+    - 0.0827249999996
+    - 0.10769383741246
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  black_rook:
+    parent_frame: board
+    child_frame: black_rook
+    xyz_m:
+    - 0.1102999999996
+    - 0.05253383741246
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  black_horse:
+    parent_frame: board
+    child_frame: black_horse
+    xyz_m:
+    - -0.0827250000004
+    - 0.05253383741246
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  black_elephant:
+    parent_frame: board
+    child_frame: black_elephant
+    xyz_m:
+    - 0.0551499999996
+    - 0.05253383741246
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  black_advisor:
+    parent_frame: board
+    child_frame: black_advisor
+    xyz_m:
+    - 0.0275749999996
+    - 0.05253383741246
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+  black_general:
+    parent_frame: board
+    child_frame: black_general
+    xyz_m:
+    - -4.0e-13
+    - 0.05253383741246
+    - 0.0
+    rotation_matrix:
+    - - 1.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 1.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 1.0
+    quaternion_xyzw:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    rpy_rad:
+    - 0.0
+    - 0.0
+    - 0.0
+scope:
+  valid_for: R4 zero-pose kinematics and static CAD frame transfer
+  not_valid_for: real robot commands, camera calibration, collision safety, or dynamic
+    fidelity

@@ -1,0 +1,60 @@
+name: Validate workspace
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: kit/templates/ts-vite-app/web-app-vite-template/.nvmrc
+      - run: uv run --no-project --python 3.12 python -m unittest discover -s bootstrap
+      - run: uv run --project kit --locked --extra simulation python -m unittest discover -s kit/tests
+  app-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: kit/templates/ts-vite-app/web-app-vite-template/.nvmrc
+      - name: Generate and verify the browser preview
+        run: |
+          mkdir -p output
+          ./r4 create apps/board-smoke --example move-and-verify
+          ./r4 preview apps/board-smoke --port 8000 &
+          preview=$!
+          trap 'kill "$preview" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 20 --retry-connrefused http://127.0.0.1:8000/index.html > output/preview.html
+          curl --fail --silent http://127.0.0.1:8000/favicon.png >/dev/null
+          grep -q '移棋并复核' output/preview.html
+          ./r4 check apps/board-smoke
+          ./r4 package apps/board-smoke output/board-smoke
+          ./r4 verify-docs apps/board-smoke > output/board-smoke-docs.json
+          python3 -c 'import json; r=json.load(open("output/board-smoke-docs.json")); assert r["status"] == "passed" and r["validation"] == "not-recorded" and r["appId"] == "board-smoke"'
+      - name: Run documented MuJoCo headless preview
+        env:
+          MUJOCO_GL: egl
+        run: |
+          ./r4 create apps/hello-robot --example hello-robot
+          ./r4 simulate apps/hello-robot --port 8001 &
+          simulation=$!
+          trap 'kill "$simulation" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 10 --retry-delay 1 --retry-connrefused http://127.0.0.1:8001/index.html > output/simulation.html
+      - name: Audit, build and check TypeScript
+        run: |
+          ./r4 create apps/ts-smoke --template ts-vite
+          cd apps/ts-smoke
+          npm ci
+          npm audit --audit-level=high
+          npm run build
+          cd ../..
+          ./r4 check apps/ts-smoke
+          echo '// verify stale build rejection' >> apps/ts-smoke/src/main.ts
+          if ./r4 check apps/ts-smoke; then exit 1; fi

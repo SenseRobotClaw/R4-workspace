@@ -1,0 +1,10 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101820; color: #e8eef2; }
+body { margin: 0; }
+main { max-width: 35rem; margin: auto; padding: 1rem; }
+h1 { font-size: 1.7rem; margin-bottom: .35rem; }
+canvas { display: block; max-width: 100%; height: auto; border-radius: .5rem; background: #e5cbaa; }
+.actions { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: 1rem; }
+button { font: inherit; padding: .6rem .95rem; cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible { outline: 3px solid #e8b562; outline-offset: 3px; }
+#status { min-height: 2em; }
