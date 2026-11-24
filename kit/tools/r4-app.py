@@ -389,6 +389,12 @@ def execute(args, run_log=None):
         else:
             files = {path.relative_to(stage).as_posix(): path.read_bytes()
                      for path in stage.rglob("*") if path.is_file()}
+            if args.command == "publish":
+                import catalog
+
+                output, _ = write_package(Path(directory) / "packages", app, files, ARCHITECTURE, depends)
+                print(catalog.publish(args.catalog, output, app, depends, args.key).resolve())
+                return
             output, digest = write_package(args.output, app, files, ARCHITECTURE, depends, force=args.force)
             print(f"{output.resolve()}\nSHA256: {digest}\n权限: {', '.join(app['permissions'])}")
 
@@ -421,6 +427,17 @@ def main():
         if name == "package":
             command.add_argument("output", type=Path)
             command.add_argument("--force", action="store_true", help="替换同名本地 IPK")
+    publish = commands.add_parser("publish", help="向本地私有目录发布签名 App")
+    publish.add_argument("app", type=Path)
+    publish.add_argument("--catalog", required=True, type=Path)
+    publish.add_argument("--key", required=True, type=Path, help="已有 SSH 签名密钥")
+    install = commands.add_parser("install", help="验证签名并写入文件模拟目标")
+    install.add_argument("identifier", metavar="APP@VERSION")
+    install.add_argument("--dev", required=True, action="store_true", help="明确选择开发模拟")
+    install.add_argument("--catalog", required=True, type=Path)
+    install.add_argument("--target", required=True, type=Path, help="本地文件模拟目录")
+    install.add_argument("--allowed-signers", required=True, type=Path)
+    install.add_argument("--signer", required=True)
     simulation = commands.add_parser("simulate", help="运行本机 MuJoCo 仿真")
     simulation.add_argument("app", nargs="?", type=Path, help="独立 App 目录，缺省使用取放演示")
     simulation.add_argument("--port", type=int, default=8765)
@@ -434,6 +451,12 @@ def main():
         if not args.example:
             args.example = "pomodoro"
     try:
+        if args.command == "install":
+            import catalog
+
+            print(json.dumps(catalog.install(args.identifier, args.catalog, args.target,
+                                             args.allowed_signers, args.signer), ensure_ascii=False))
+            return
         if args.command == "typegen":
             import typegen
 
