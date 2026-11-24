@@ -7,6 +7,7 @@
     "style.css",
     "app.js",
     "sdk.js",
-    "app-lifecycle.js"
+    "app-lifecycle.js",
+    "app-shell.js"
   ]
 }

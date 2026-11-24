@@ -15,6 +15,7 @@
     "app.js",
     "style.css",
     "sdk.js",
-    "app-lifecycle.js"
+    "app-lifecycle.js",
+    "app-shell.js"
   ]
 }

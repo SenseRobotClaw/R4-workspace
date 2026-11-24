@@ -64,3 +64,7 @@ root.setProperty("--safe-left", `${display.safeArea.left}px`);
 | 语音助手 | 连接后注册；页面切换或 `pagehide` 时注销；在 `deadlineMs` 内回复 | 处理器超时或页面离开不代表平台已取消语音请求 |
 
 音频结果未知时，由成人现场确认音频空闲后再解除锁止。存储写入失败或超时先重读；语音处理器不直接调用 TTS，只返回 `say`。
+
+## App Shell
+
+模板中的 `app-shell.js` 复用 `AppLifecycle` 的连接与页面任务域。可用 `setSafeArea` 将已读取的显示安全区写入 CSS 变量，或用 `showError` 更新状态栏。是否标记结果未知由调用方根据请求是否已发出和相关契约决定。Shell 不获取设备权限，也不发送恢复动作。

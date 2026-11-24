@@ -67,6 +67,10 @@ def sync_sdk(source):
     if built:
         bindings.extend((path, source / "src/generated" / path.name) for path in (
             KIT / "sdk/sdk-generated.d.ts", KIT / "framework/app-lifecycle.d.ts"))
+    if "app-shell.js" in spec.get("include", []):
+        bindings.append((KIT / "framework/app-shell.js", asset_dir / "app-shell.js"))
+        if built:
+            bindings.append((KIT / "framework/app-shell.d.ts", source / "src/generated/app-shell.d.ts"))
     generated = None
     if built:
         import typegen
@@ -181,7 +185,8 @@ def stage_file(source, stage, name):
     relative = PurePosixPath(name)
     if relative.suffix.lower() not in STATIC_SUFFIXES or name in {CONFIG, LEGACY_CONFIG}:
         raise ValueError(f"不支持的静态运行文件: {name}")
-    fallback = ASSETS | {"board-task.js": "examples/move-and-verify/board-task.js"}
+    fallback = ASSETS | {"board-task.js": "examples/move-and-verify/board-task.js",
+                         "app-shell.js": "framework/app-shell.js"}
     actual = source / relative
     stop = source
     if name in fallback and not actual.exists() and not actual.is_symlink():

@@ -10,7 +10,7 @@ start(status, refresh);
 async function start(status: HTMLParagraphElement, refresh: HTMLButtonElement) {
   let read: () => Promise<string>;
   try {
-    const sdk = await AppLifecycle.connect({
+    const sdk = await R4AppShell.connect({
       onKey(key: string) {
         if (key === 'Enter' && document.activeElement === refresh) refresh.click();
         if (key === 'ArrowLeft' || key === 'ArrowRight' || key === 'ArrowUp' || key === 'ArrowDown') {
@@ -28,7 +28,7 @@ async function start(status: HTMLParagraphElement, refresh: HTMLButtonElement) {
       const count = Array.isArray(info.capabilities) ? info.capabilities.length : 0;
       return `模式 ${String(info.runtimeMode)} · 公告 ${count} 项能力`;
     };
-    status.textContent = '已连接 SDK';
+    R4AppShell.setStatus(status, '已连接 SDK');
   } catch {
     const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
     if (!local || 'qt' in window) {

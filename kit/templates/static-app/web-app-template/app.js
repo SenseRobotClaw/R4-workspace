@@ -106,6 +106,7 @@
     try {
       state.capabilities = parseCapabilities(await state.sdk.device.getCapabilities());
       state.display = parseDisplay(await state.sdk.display.getInfo());
+      R4AppShell.setSafeArea(state.display, document.documentElement.style);
       renderSummary();
       setResult(state.browserMock
         ? '浏览器 Mock 已刷新；真机结果必须在目标 Runtime 中验证。'
@@ -238,7 +239,7 @@
     onLifecycle(document.hidden ? 'background' : 'active');
   });
 
-  AppLifecycle.connect({onKey: handleKey, onState: onLifecycle}).then(function (sdk) {
+  R4AppShell.connect({onKey: handleKey, onState: onLifecycle}).then(function (sdk) {
     state.sdk = sdk;
     setConnection('ready', 'Runtime 已连接');
     refreshDeviceInfo();

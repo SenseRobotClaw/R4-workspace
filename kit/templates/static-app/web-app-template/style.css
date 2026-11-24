@@ -31,6 +31,7 @@ button { color: inherit; font: inherit; }
   width: 100%;
   height: 100%;
   grid-template-rows: 92px minmax(0, 1fr) 50px;
+  padding: var(--safe-top, 0px) var(--safe-right, 0px) var(--safe-bottom, 0px) var(--safe-left, 0px);
 }
 
 .top-bar {
