@@ -72,6 +72,8 @@ def sync_sdk(source):
         bindings.append((KIT / "framework/app-shell.js", asset_dir / "app-shell.js"))
         if built:
             bindings.append((KIT / "framework/app-shell.d.ts", source / "src/generated/app-shell.d.ts"))
+    if "motion.js" in spec.get("include", []):
+        bindings.append((KIT / "framework/motion.js", asset_dir / "motion.js"))
     generated = None
     if built:
         import typegen
