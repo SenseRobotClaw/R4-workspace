@@ -2,7 +2,7 @@ export default [{
   files: [
     'kit/framework/app-shell.js',
     'kit/framework/motion.js',
-    'kit/examples/shared/capability-probe.js',
+    'kit/examples/{camera-status,device-readouts,speech-sample}/capability-probe.js',
     'kit/examples/pomodoro/*.js',
   ],
   languageOptions: {

@@ -9,6 +9,6 @@
 | [语音播报](speech-sample/) | `./r4 create apps/speech-sample --example speech-sample` | Mock 返回播报回执；实际听感需现场确认。 |
 | [设备信息](device-readouts/) | `./r4 create apps/device-readouts --example device-readouts` | 私有记录、设备版本和棋种回执。 |
 
-创建后运行 `./r4 test apps/<示例>`，需要页面时运行 `./r4 dev apps/<示例>`。`shared/` 是能力示例共用的探针和测试；创建命令会复制到 App。
+创建后运行 `./r4 test apps/<示例>`，需要页面时运行 `./r4 dev apps/<示例>`。也可直接运行 `./r4 test kit/examples/<示例>`。创建命令复制该示例目录及套件 SDK。
 
 完整截图、运行模式和未验证边界见[App 示例画廊](../docs/gallery.md)。

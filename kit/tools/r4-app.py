@@ -130,10 +130,6 @@ def create(args):
         manifest.write_text(json.dumps(app, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         sync_sdk(project)
         project_docs(project, destination)
-        if args.example in CAPABILITY_EXAMPLES:
-            shared = KIT / "examples/shared"
-            shutil.copyfile(shared / "capability-probe.js", project / "capability-probe.js")
-            shutil.copytree(shared / "tests", project / "tests", dirs_exist_ok=True)
         if not args.example:
             shutil.copytree(KIT / "templates/project-docs/tests", project / "tests")
         if args.command == "app":

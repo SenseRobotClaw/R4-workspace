@@ -27,7 +27,7 @@ jobs:
           node-version-file: kit/templates/ts-vite-app/web-app-vite-template/.nvmrc
       - run: uvx ruff@0.14.10 check kit/tools/{catalog,mock_device,sdk_http,typegen}.py docs/site-source-links.py
       - run: uvx --python 3.12 mypy@1.19.1 --config-file kit/pyproject.toml kit/tools/typegen.py
-      - run: npx --yes eslint@10.15.0 kit/framework/{app-shell,motion}.js kit/examples/shared/capability-probe.js kit/examples/pomodoro/*.js
+      - run: npx --yes eslint@10.15.0 kit/framework/{app-shell,motion}.js kit/examples/{camera-status,device-readouts,speech-sample}/capability-probe.js kit/examples/pomodoro/*.js
       - run: uv run --no-project --with-requirements docs/requirements.txt mkdocs build --strict --site-dir /tmp/r4-docs-site
   app-smoke:
     runs-on: ubuntu-latest

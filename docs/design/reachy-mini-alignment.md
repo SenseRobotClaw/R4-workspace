@@ -1,6 +1,6 @@
 # Reachy Mini 对标：R4 开发者与 Coding Agent 体验改进设计
 
-> 状态：Batch A/B/C 已实现并在本地主机验证。正式设备发行和实物安全验收取决于平台交付。
+> 状态：Batch A/B/C 功能已实现并在本地主机验证。DX-01、DX-03、DX-05、DX-10、DX-14 的原设计验收部分满足。正式设备发行和实物安全验收取决于平台交付。
 >
 > 读者：R4 平台维护者、执行批量修改的 Coding Agent。
 >
@@ -134,16 +134,28 @@ r4 publish apps/pomodoro --catalog <私有目录>
 | DX-16 | P1 | 物理安全契约：关节/工作空间/速度/停止/急停 | `kit/docs/reference/`、`kit/framework/motion.js` | 与设备公告一致；负例测试 |
 | DX-17 | P2 | App 画廊/示例索引/社区入口 | `docs/`、`README.md` | 每个示例有截图、运行命令、验证边界 |
 
+### 当前验收边界
+
+上表保留原设计目标。以下五项按已验证的范围交付，批次清单暂不勾选原设计验收。
+
+| ID | 本版交付与验收 | 原设计待验收 |
+| --- | --- | --- |
+| DX-01 | 从锁定目录生成 193 个方法的调用签名、选项与权限，通过 `typegen --check` 与 TypeScript 构建。 | 请求与响应沿用 `PluginMethods`，通用字段仍以锁定契约、能力卡和回执核对。更细的类型需要上游公开 schema。 |
+| DX-03 | 轻量连接与状态壳，复用 `AppLifecycle`，提供安全区、状态和错误显示。 | 按键、焦点及业务状态仍由 App 管理。统一页面交互和日志在本版验收范围之外。 |
+| DX-05 | `r4 test` 负责组包资源、入口及 Node 回归。单独用 `r4 mock` 和 Chromium 验证 SDK 回执与超时。 | 原设计中的单命令 Mock 验收由独立命令和浏览器测试覆盖。 |
+| DX-10 | 串行动作协调器，支持受守卫的 `arm.home` 和 `arm.moveTo`。`safeReturn` 执行调用方提供的步骤。 | 取放组合、路径规划与限位夹紧需设备契约。物理停止与急停由设备提供。 |
+| DX-14 | CI 执行套件回归、示例 smoke、文档站、TS 构建和指定文件的 Ruff、mypy、ESLint 检查。 | 全仓 lint 和 Python 类型检查尚未覆盖。当前检查范围以 CI 和 pre-commit 配置为准。 |
+
 ## 5. 批次计划
 
 ### Batch A：5 分钟闭环（P0）
 
 包含：DX-01、DX-03、DX-04、DX-05、DX-06、DX-12。
 
-- [x] DX-01 类型生成
-- [x] DX-03 App Shell
+- [ ] DX-01 部分验收 · 类型生成
+- [ ] DX-03 部分验收 · App Shell
 - [x] DX-04 `r4 app init`
-- [x] DX-05 `r4 test`
+- [ ] DX-05 部分验收 · `r4 test`
 - [x] DX-06 自包含示例
 - [x] DX-12 `plan.md` / `agents.local.md`
 
@@ -174,7 +186,7 @@ r4 publish apps/pomodoro --catalog <私有目录>
 - [x] DX-07 私有目录与 dev-kit 安装
 - [x] DX-08 目录签名格式
 - [x] DX-09 Mock 设备
-- [x] DX-14 CI/lint/typecheck
+- [ ] DX-14 部分验收 · CI/lint/typecheck
 
 文件：
 
@@ -194,7 +206,7 @@ r4 publish apps/pomodoro --catalog <私有目录>
 
 包含：DX-10、DX-11、DX-13、DX-15、DX-16、DX-17。
 
-- [x] DX-10 高层动作与安全辅助
+- [ ] DX-10 部分验收 · 高层动作与安全辅助
 - [x] DX-11 任务型 Skill
 - [x] DX-13 文档站/英文 Quickstart
 - [x] DX-15 贡献与发布模板
@@ -263,11 +275,11 @@ cd apps/ts-template && npm ci && npm run build
 | 指标 | 目标 |
 | --- | --- |
 | 首次预览时间 | 干净工作区 ≤ 5 分钟 |
-| 类型覆盖 | 193 个方法 100% 有调用签名和选项类型；响应字段按 schema 覆盖 |
+| 类型覆盖 | 193 个方法有调用签名和选项类型。请求与响应粒度沿用锁定类型。 |
 | 示例 | 6 个自包含示例通过 `r4 test` |
 | App 安装 | 文件模拟安装一条命令，并验证签名、状态和回执。正式设备用时待平台验收。 |
 | Agent 闭环 | `plan.md` → Skill → `r4 test` → 报告 |
-| CI | 文档测试 + runbook + lint/typecheck + 示例 smoke 全绿 |
+| CI | 文档、runbook、示例 smoke、模板类型检查和指定文件 lint 通过。 |
 
 ## 8. 不复制清单
 
