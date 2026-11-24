@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "pomodoro",
+  "name": "番茄钟",
+  "version": "0.1.0",
+  "minRuntimeVersion": "0.3.0",
+  "entry": "index.html",
+  "display": {"orientation": "landscape", "fullscreen": true},
+  "permissions": [],
+  "network": {"mode": "deny"}
+}

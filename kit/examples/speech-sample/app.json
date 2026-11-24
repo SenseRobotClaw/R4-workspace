@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "speech-sample",
+  "name": "语音播报",
+  "version": "0.1.0",
+  "minRuntimeVersion": "0.3.0",
+  "entry": "index.html",
+  "display": {
+    "orientation": "landscape",
+    "fullscreen": true
+  },
+  "permissions": [
+    "device.read",
+    "tts.speak"
+  ],
+  "network": {
+    "mode": "deny"
+  }
+}

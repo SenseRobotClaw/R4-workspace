@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "manifest": "app.json",
+  "include": ["app.json", "index.html", "style.css", "favicon.svg", "timer.js", "app.js", "sdk.js", "app-lifecycle.js", "app-shell.js"]
+}

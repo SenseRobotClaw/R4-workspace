@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>番茄钟</title>
+  <link rel="icon" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <h1>番茄钟</h1>
+    <div class="controls" aria-label="计时模式">
+      <button id="focus" type="button" aria-pressed="true">专注 · 25 分钟</button>
+      <button id="break" type="button" aria-pressed="false">休息 · 5 分钟</button>
+    </div>
+    <time id="clock" aria-label="剩余时间">25:00</time>
+    <div class="controls">
+      <button id="toggle" type="button">开始</button>
+      <button id="reset" type="button">重置</button>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+  <script src="./sdk.js"></script>
+  <script src="./app-lifecycle.js"></script>
+  <script src="./app-shell.js"></script>
+  <script src="./timer.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "device-readouts",
+  "name": "设备信息查询",
+  "version": "0.1.0",
+  "minRuntimeVersion": "0.3.0",
+  "entry": "index.html",
+  "display": {
+    "orientation": "landscape",
+    "fullscreen": true
+  },
+  "permissions": [
+    "device.read",
+    "game.play",
+    "storage.read",
+    "system.read"
+  ],
+  "network": {
+    "mode": "deny"
+  }
+}

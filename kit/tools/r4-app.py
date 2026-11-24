@@ -22,6 +22,7 @@ import validate_app
 KIT = Path(__file__).resolve().parents[1]
 ARCHITECTURE = "arm_cortex-a53_neon-fp-armv8"
 ASSETS = {"sdk.js": "sdk/sdk.js", "app-lifecycle.js": "framework/app-lifecycle.js"}
+CAPABILITY_EXAMPLES = ("camera-status", "speech-sample", "device-readouts")
 CONFIG = "r4.config.json"
 LEGACY_CONFIG = "app-package.json"
 STATIC_SUFFIXES = {".html", ".css", ".js", ".json", ".png", ".jpg", ".jpeg", ".webp",
@@ -123,6 +124,10 @@ def create(args):
         manifest.write_text(json.dumps(app, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         sync_sdk(project)
         project_docs(project, destination)
+        if args.example in CAPABILITY_EXAMPLES:
+            shared = KIT / "examples/shared"
+            shutil.copyfile(shared / "capability-probe.js", project / "capability-probe.js")
+            shutil.copytree(shared / "tests", project / "tests")
         if not args.no_git:
             subprocess.run(["git", "init", "--quiet", "--initial-branch=main", str(project)], check=True)
         if destination.exists() or destination.is_symlink():
@@ -373,7 +378,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     init = commands.add_parser("create", help="创建独立 JS 或 TypeScript + Vite 项目")
     init.add_argument("app", type=Path)
-    init.add_argument("--example", choices=("move-and-verify", "hello-robot"))
+    init.add_argument("--example", choices=("move-and-verify", "hello-robot", "pomodoro", *CAPABILITY_EXAMPLES))
     init.add_argument("--template", choices=("js", "ts-vite"), default="js")
     init.add_argument("--name", help="App 在设备上显示的名称")
     init.add_argument("--no-git", action="store_true", help="跳过独立 Git 仓库初始化")
