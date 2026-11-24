@@ -24,6 +24,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: kit/templates/ts-vite-app/web-app-vite-template/.nvmrc
+      - name: Verify development types and App tests
+        run: |
+          ./r4 typegen --check
+          ./r4 app init apps/pomodoro-smoke --no-git
+          ./r4 test apps/pomodoro-smoke
+          ./r4 package apps/pomodoro-smoke output/pomodoro-smoke
+          ./r4 create apps/js-smoke --no-git
+          ./r4 test apps/js-smoke
+          for example in camera-status speech-sample device-readouts; do
+            ./r4 create "apps/$example" --example "$example" --no-git
+            ./r4 test "apps/$example"
+          done
       - name: Generate and verify the browser preview
         run: |
           mkdir -p output
@@ -34,6 +46,7 @@ jobs:
           curl --fail --silent --retry 20 --retry-connrefused http://127.0.0.1:8000/index.html > output/preview.html
           curl --fail --silent http://127.0.0.1:8000/favicon.png >/dev/null
           grep -q '移棋并复核' output/preview.html
+          ./r4 test apps/board-smoke
           ./r4 check apps/board-smoke
           ./r4 package apps/board-smoke output/board-smoke
           ./r4 verify-docs apps/board-smoke > output/board-smoke-docs.json
@@ -43,6 +56,7 @@ jobs:
           MUJOCO_GL: egl
         run: |
           ./r4 create apps/hello-robot --example hello-robot
+          ./r4 test apps/hello-robot
           ./r4 simulate apps/hello-robot --port 8001 &
           simulation=$!
           trap 'kill "$simulation" 2>/dev/null || true' EXIT
@@ -55,6 +69,7 @@ jobs:
           npm audit --audit-level=high
           npm run build
           cd ../..
+          ./r4 test apps/ts-smoke
           ./r4 check apps/ts-smoke
           echo '// verify stale build rejection' >> apps/ts-smoke/src/main.ts
           if ./r4 check apps/ts-smoke; then exit 1; fi

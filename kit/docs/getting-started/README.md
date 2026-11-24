@@ -4,13 +4,15 @@
 
 ## 创建纯页面 App
 
-从工作区根目录运行以下命令。打开预览输出的地址，验证页面及本地交互。可用这个模板制作番茄钟，无需设备权限。
+从工作区根目录运行以下命令。打开预览输出的地址，验证页面及本地交互。番茄钟示例包含专注、休息、暂停、继续和重置，无需设备权限。用另一个终端执行本地测试。
 
 ```sh
-./r4 create apps/pomodoro --name "番茄钟"
-./r4 preview apps/pomodoro
-./r4 check apps/pomodoro
+./r4 app init apps/pomodoro --template app --name "番茄钟"
+./r4 dev apps/pomodoro
+./r4 test apps/pomodoro
 ```
+
+`app init` 同时生成计划和本地协作上下文。`agents.local.md` 默认由 Git 忽略。`dev` 使用与 `preview` 相同的校验和静态服务。`test` 校验运行资源并执行 App 的 Node 测试，报告仅适用于主机。
 
 ## 运行二维棋盘示例
 
@@ -35,3 +37,13 @@
 需要 SDK 动作的例子见 [Hello Robot](../../examples/hello-robot/README.md)。
 
 下一步见[清单字段](../reference/manifest.md)、[UI 与按键](../guides/ui.md)、[离线资源](../guides/assets.md)和[测试与验收](../guides/testing.md)。
+
+## 试用单项 SDK 能力
+
+| 示例 | `--example` 值 | 验收边界 |
+| --- | --- | --- |
+| 相机状态 | `camera-status` | 读取状态。样例不创建相机会话。 |
+| 语音播报 | `speech-sample` | 用户点击后发出一次 TTS 请求。实际出声需要现场核对。 |
+| 设备信息查询 | `device-readouts` | 读 App 私有示例记录、设备版本及引擎棋种。 |
+
+运行 `./r4 create apps/camera-status --example camera-status` 创建相机状态示例。其他示例替换目录和参数。主机用 `./r4 test <app>` 验证能力公告的分支，再用 `./r4 dev <app>` 检查页面。真机按[交付入口](../delivery/README.md)单独验收。浏览器仅显示未连接时的界面，能力来自实际 Runtime。

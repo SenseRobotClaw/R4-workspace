@@ -2,6 +2,7 @@
 
 先读 [工作区 AGENTS.md](../AGENTS.md) 并使用其中的任务 Skills。核对 [SDK 契约](docs/sdk/api-reference.md)，以实际连接的能力公告、应用权限和返回值为准。
 
+- 新建 App 可用 `./r4 app init`。编码前填好 `plan.md` 的完成判据和未知项，有 `agents.local.md` 时先核对本地上下文。使用 `./r4 test` 记录主机回归结果。
 - 用原生 JS 开发简单 App，复杂 App 用 TypeScript + Vite。所有生产资源要用本地相对路径。
 - 设备权限在 `app.json` 声明，打包资源在 `r4.config.json` 声明。界面按[机器人 WebUI 设计指南](docs/guides/ui.md)实现，验收实体键能到达操作且焦点可见。
 - 同一资源串行操作。棋盘任务在取放前后读取棋面。超时或断线时保留结果未知并暂停依赖动作。

@@ -130,6 +130,11 @@ def create(args):
             shutil.copytree(shared / "tests", project / "tests")
         if not args.example:
             shutil.copytree(KIT / "templates/project-docs/tests", project / "tests")
+        if args.command == "app":
+            for template, name in (("plan.md", "plan.md"), ("agents.local.md.template", "agents.local.md")):
+                shutil.copyfile(KIT / "templates/project-docs" / template, project / name)
+            with (project / ".gitignore").open("a", encoding="utf-8") as ignore:
+                ignore.write("\nagents.local.md\n")
         if not args.no_git:
             subprocess.run(["git", "init", "--quiet", "--initial-branch=main", str(project)], check=True)
         if destination.exists() or destination.is_symlink():
@@ -138,7 +143,8 @@ def create(args):
     print(destination)
     if args.template == "ts-vite":
         print("下一步：在 App 目录执行 npm ci 和 npm run build")
-    print(f"从工作区运行 ./r4 preview {destination}")
+    dev_command = "dev" if args.command == "app" else "preview"
+    print(f"从工作区运行 ./r4 {dev_command} {destination}")
 
 
 def project_docs(project, destination):
@@ -350,7 +356,7 @@ def execute(args, run_log=None):
         run_log.step("simulate")
         simulate(args, run_log)
         return
-    if args.command == "create":
+    if args.command in ("create", "app"):
         create(args)
         return
     if args.command == "sync-sdk":
@@ -363,7 +369,7 @@ def execute(args, run_log=None):
         if run_log:
             run_log.step("prepare-app")
         app, depends = prepare(source, stage)
-        if args.command == "preview":
+        if args.command in ("dev", "preview"):
             run_log.step("preview")
             preview(source, stage, args.port, app["entry"], run_log)
         elif args.command == "test":
@@ -383,22 +389,27 @@ def execute(args, run_log=None):
             print(f"{output.resolve()}\nSHA256: {digest}\n权限: {', '.join(app['permissions'])}")
 
 
+def create_arguments(parser, default):
+    parser.add_argument("app", type=Path)
+    parser.add_argument("--example", choices=("move-and-verify", "hello-robot", "pomodoro", *CAPABILITY_EXAMPLES))
+    parser.add_argument("--template", choices=("js", "ts-vite", "app"), default=default)
+    parser.add_argument("--name", help="App 在设备上显示的名称")
+    parser.add_argument("--no-git", action="store_true", help="跳过独立 Git 仓库初始化")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    init = commands.add_parser("create", help="创建独立 JS 或 TypeScript + Vite 项目")
-    init.add_argument("app", type=Path)
-    init.add_argument("--example", choices=("move-and-verify", "hello-robot", "pomodoro", *CAPABILITY_EXAMPLES))
-    init.add_argument("--template", choices=("js", "ts-vite"), default="js")
-    init.add_argument("--name", help="App 在设备上显示的名称")
-    init.add_argument("--no-git", action="store_true", help="跳过独立 Git 仓库初始化")
+    create_arguments(commands.add_parser("create", help="创建独立 JS 或 TypeScript + Vite 项目"), "js")
+    app_commands = commands.add_parser("app", help="App 开发辅助").add_subparsers(dest="app_command", required=True)
+    create_arguments(app_commands.add_parser("init", help="创建带计划与本地上下文的 App"), "app")
     commands.add_parser("typegen", help="从锁定契约生成开发类型").add_argument("--check", action="store_true")
     sync = commands.add_parser("sync-sdk", help="刷新 App 内的 SDK 文件")
     sync.add_argument("app", type=Path)
-    for name in ("preview", "check", "test", "package"):
+    for name in ("dev", "preview", "check", "test", "package"):
         command = commands.add_parser(name)
         command.add_argument("app", type=Path, help="独立 App 目录")
-        if name == "preview":
+        if name in ("dev", "preview"):
             command.add_argument("--port", type=int, default=8000)
         if name == "package":
             command.add_argument("output", type=Path)
@@ -411,6 +422,10 @@ def main():
     docs.add_argument("app", type=Path)
     logs.add_arguments(commands.add_parser("logs", help="查看最近运行或导出设备会话日志"))
     args = parser.parse_args()
+    if getattr(args, "template", None) == "app":
+        args.template = "js"
+        if not args.example:
+            args.example = "pomodoro"
     try:
         if args.command == "typegen":
             import typegen
@@ -431,7 +446,7 @@ def main():
                 print(json.dumps(verify_docs.verify(source, KIT, KIT.parent, stage), ensure_ascii=False))
             return
         context = nullcontext()
-        if args.command in ("preview", "simulate"):
+        if args.command in ("dev", "preview", "simulate"):
             app_name = args.app.absolute().name if args.app is not None else "mujoco-demo"
             context = RunLog(KIT.parent, args.command, app_name)
         with context as run_log:

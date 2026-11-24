@@ -5,6 +5,10 @@ description: 创建 R4 App、接入 SDK，并用浏览器或 MuJoCo 验证功能
 
 # 创建与验证 App
 
+新建 App 时先明确业务目标、范围和完成判据。使用 `./r4 app init <app>` 生成 App、`plan.md` 和 Git 忽略的 `agents.local.md`。在编码前填写计划，记录待确认项和答案。已有 App 若包含这些文件，先读现有内容。设备授权以当前任务为准，本地文件只记录非敏感上下文。
+
+纯页面 App 可从 `./r4 app init apps/pomodoro` 开始，再运行 `./r4 dev apps/pomodoro` 和 `./r4 test apps/pomodoro`。SDK 示例及验证边界见[快速开始](../../../kit/docs/getting-started/README.md)。
+
 在工作区根目录运行：
 
 ```sh

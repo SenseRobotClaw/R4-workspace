@@ -73,3 +73,30 @@ class StandaloneProjectTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertFalse((app / "sdk.js").exists())
             self.assertFalse((app / ".git").exists())
+
+    def test_app_init_and_host_tests_with_zero_device_permissions(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            result = self.run_cli(root, "app", "init", "pomodoro", "--no-git")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            app = root / "pomodoro"
+            self.assertTrue((app / "plan.md").is_file())
+            self.assertTrue((app / "agents.local.md").is_file())
+            self.assertIn("agents.local.md", (app / ".gitignore").read_text().splitlines())
+            self.assertEqual(json.loads((app / "app.json").read_text())["permissions"], [])
+
+            result = self.run_cli(root, "test", "pomodoro")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            evidence = json.loads(result.stdout)
+            self.assertEqual(evidence["mode"], "host")
+            self.assertEqual(evidence["tests"], 1)
+            self.assertFalse(evidence["deviceVerified"])
+
+            (app / "timer.js").unlink()
+            result = self.run_cli(root, "test", "pomodoro")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("timer.js", result.stderr)
+
+    def test_typegen_snapshot(self):
+        result = self.run_cli(CLI.parent, "typegen", "--check")
+        self.assertEqual(result.returncode, 0, result.stderr)
