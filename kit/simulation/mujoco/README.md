@@ -1,6 +1,6 @@
-# R4 本机 MuJoCo 仿真
+# R4 PC 仿真（MuJoCo）
 
-本目录提供便携象棋桌面场景、32 枚棋子及三轴机械臂的运动配置。下列命令从工作区根目录执行。首次同步需要 uv 可取得 Python 3.12 和依赖包。同步完成后，仿真运行在本机回环网络。
+使用 `./r4 simulate` 在 Mac 或 Ubuntu 上调试 App 与本机 SDK 仿真服务，浏览器提供操作界面。打包后到机器人做真机验证。本目录提供便携象棋桌面场景、32 枚棋子及三轴机械臂的运动配置。下列命令从工作区根目录执行。首次同步需要 uv 可取得 Python 3.12 和依赖包。同步完成后，仿真运行在本机回环网络。
 
 ```sh
 ./r4 simulate
@@ -22,14 +22,14 @@ Linux 或 Windows 传入 `--viewer` 时使用普通的 `python`。关闭原生�
 ./r4 simulate apps/hello-robot
 ```
 
-`apps/hello-robot` 可先用 `./r4 create apps/hello-robot --example hello-robot` 创建。也可传入已有 App 的路径。工具按其运行清单组装相对资源，校验通过后启动本机静态服务和仿真会话。使用 SDK 的同源调用方式，连接后先查询能力，并识别能力响应的 `runtimeMode: "sim"`。当前 SDK 的 HTTP 握手通过 `mock` 兼容握手进入，实际仿真模式由能力响应确认。
+`apps/hello-robot` 可先用 `./r4 create apps/hello-robot --example hello-robot` 创建。也可传入已有 App 的路径。工具按其运行清单组装相对资源，校验通过后启动本机静态服务和仿真会话。使用 SDK 的同源调用方式，连接后先查询能力，并识别能力响应的 `runtimeMode: "sim"`。当前 SDK 的 HTTP 握手使用兼容值 `mock`。调试协议时保留该值，验收按能力响应的 `runtimeMode: "sim"` 记录为 PC 仿真。
 
 | 已实现的 SDK 方法 | 需要的权限 | 范围 |
 | --- | --- | --- |
 | `device.getCapabilities`、`arm.getStatus` | `device.read` | 公告和读取本机仿真状态 |
 | `arm.home`、`arm.moveTo` | `arm.motion` | 中国象棋模式 0，棋盘零基格坐标，支持 `move`、`pick`、`place` |
 
-当前二维「移棋并复核」项目使用内存模拟。要练习 SDK 取放，先用本目录演示理解调用与复核，再在独立项目中调用已公告的仿真能力。场景只模拟机械臂与棋盘，视觉识别和真机外设另行验收。仿真服务只监听 `127.0.0.1`，不需要 ROS、相邻源码仓、设备连接、CAD 贴图或训练模型。
+「移棋并复核」的浏览器预览使用二维内存棋盘。要练习 SDK 取放，先用本目录演示理解调用与复核，再在独立项目中调用已公告的仿真能力。场景只模拟机械臂与棋盘，视觉识别和真机外设另行验收。仿真服务只监听 `127.0.0.1`，不需要 ROS、相邻源码仓、设备连接、CAD 贴图或训练模型。
 
 ## 来源与验证
 

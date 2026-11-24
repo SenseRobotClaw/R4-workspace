@@ -13,7 +13,7 @@
 日志用 ./r4 logs；真机执行按已有授权、目标与状态守卫，回执需区分主机、模拟、真实设备。
 
 ## 4. 文档地图
-README.md 介绍使用，docs/requirements.md 与 docs/design.md 保存需求和设计，docs/validation.md 只追加，docs/validation-summary.json 存当前证据，CHANGELOG.md 记录版本变化。按[升级清单]({kit}/docs/reference/documentation.md)维护；不存在的文档在新增实质功能时建立，不伪造验收。
+README.md 介绍使用，docs/requirements.md 与 docs/design.md 保存需求和设计，docs/validation.md 只追加，docs/validation-summary.json 存当前证据，CHANGELOG.md 记录版本变化。按[升级清单]({kit}/docs/reference/app-validation.md)维护；不存在的文档在新增实质功能时建立，不伪造验收。
 
 ## 5. 不要做什么
 不改生成 sdk.js，不重放未知动作，不因纯文档改动硬升版本。查[错误原文]({kit}/docs/reference/errors.md)和[键名]({kit}/docs/reference/keys.md)，不要让用户选择接口、权限或底层参数。

@@ -16,7 +16,7 @@
 
 **用户配合：** 工具不能感知时问“刚才吸盘有没有下压？有没有吸气声？”；无需让用户判断应该用哪个动作或设置多少行程。
 
-**依据与限制：** [机械臂 API](../sdk/generated/arm-control.md)、[原生公开动作](../sdk/generated/mcu-control.md)、[逐步动作案例](../sdk/vision-and-motion.md#棋盘-a-放入左棋盒的逐步动作)。案例原生值只对该样机有验证证据。
+**依据与限制：** [机械臂 API](../sdk/generated/arm-control.md)、[原生公开动作](../sdk/generated/mcu-control.md)、[逐步动作案例](../case-studies/board-a-to-left-tray.md#棋盘-a-放入左棋盒的逐步动作)。案例原生值只对该样机有验证证据。
 
 ## ARM-002
 

@@ -2,14 +2,29 @@
 
 调用前先查[资源生命周期与同页重复](../reference/lifecycle.md)、[错误原文](../reference/errors.md)、[按键](../reference/keys.md)。字母观察后不要循环初始化另一相机配置。
 
+## 能力卡
 
-首次接入请先读[核心概念与调用流程](core-concepts.md)。按能力选方法和示例时，查 [SDK API 与 Demo 对照表](api-reference.md)。按用户目标选应用案例时，查[应用开发案例索引](../case-studies/README.md)。
+| 目标 | 接入说明 | 契约与选项 |
+| --- | --- | --- |
+| 相机预览、拍照、托管帧 | [相机](guides/camera.md) | 能力卡、设备公告 |
+| 手势与目标检测 | [视觉检测](guides/vision-detection.md) | [vision-observe](generated/vision-observe.md) |
+| 录音、VAD、ASR、TTS | [语音](guides/speech.md) | 能力卡、设备公告 |
+| 离线音频与存储 | [音频与存储](guides/audio-storage.md) | 能力卡、设备公告 |
+| 系统状态、设置、Launcher | [系统与 Launcher](guides/system.md) | 能力卡、设备公告 |
+| 棋类规则、计划、确认 | [对弈引擎](guides/game-engine.md) | 能力卡、设备公告 |
+| 语音助手指令与记忆 | [语音助手](guides/voice-assistant.md) | 能力卡、设备公告 |
+| 四区观察与字块取放 | [字母观察](guides/tile-game-observation.md)、[字块取放](guides/tile-game-motion.md) | [视觉](generated/vision-observe.md)、[机械臂](generated/arm-control.md) |
+| 视觉定位、机械臂与摆棋 | [视觉与搬运](vision-and-motion.md) | [视觉](generated/vision-control.md)、[机械臂](generated/arm-control.md)、[摆棋](generated/piece-placement.md) |
+
+能力目录提供方法、权限和选项。缺少生成字段参考时，按能力卡及设备实际回执核对请求和结果形状。
+
+首次接入请先读[核心概念与调用流程](core-concepts.md)。按能力选方法和示例时，查 [SDK API 与 Demo 对照表](api-reference.md)。按用户目标查[端到端案例](../case-studies/README.md)。能力卡见上表。
 
 做字母/字块游戏、离线音频、学习记录或语音指令时，先读 [Word Games 案例](../case-studies/word-games.md)和对应指南：四区观察、字块取放、音频与存储、语音助手。
 
 [平台版本锁](../../platform.lock.json)记录契约及实现映射。[SDK 类型](../../sdk/sdk-generated.d.ts)和[能力目录](../../sdk/capabilities.json)与生成的浏览器 SDK 一并交付。构建工具在临时运行目录引入 [页面生命周期](../../framework/app-lifecycle.js)。
 
-应用在设备上先连接 SDK，再检查能力、能力选项与清单权限。模板保留可见焦点，并让鼠标和实体按键使用同一业务入口。应用只引用随包发布的相对资源。浏览器模拟不调用设备视觉或机械臂。
+应用在设备上先连接 SDK，再检查能力、能力选项与清单权限。模板保留可见焦点，并让鼠标和实体按键使用同一业务入口。应用只引用随包发布的相对资源。浏览器预览用于页面和业务逻辑。接入 SDK 时，先在 PC 仿真验证已实现的能力，再在机器人上验证真实视觉、设备权限和动作。
 
 [棋盘任务](../../examples/move-and-verify/board-task.js)使用参考项目内部的观察与取放适配器。该接口是二维教学示例的应用层接口。真实机械臂和视觉调用使用平台已发布的接口、坐标系和能力声明。
 

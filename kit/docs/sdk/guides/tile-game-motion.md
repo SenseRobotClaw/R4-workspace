@@ -1,5 +1,9 @@
 # 字块游戏取放：Home、复合取放与 ready 恢复
 
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.3.0）。
+
+**验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收实物取放和新观察复核。
+
 适用：用机械臂搬运字母牌、棋子或类似小块，并且需要开局整理、判词后取子或失败恢复的 App。完整案例见 [Word Games 案例](../../case-studies/word-games.md)。
 
 本文以参考 App `references/pingci` 和锁定契约 [arm-control](../generated/arm-control.md) 为基础。参考 App 的坐标、速度、模式号和恢复顺序只对已核对样机成立，不能直接复制到其他设备。

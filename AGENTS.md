@@ -23,4 +23,4 @@
 
 ## App 入口与文档验证
 
-先读目标 App 的 AGENTS.md，尤其已知限制；资源能否同页重复、相机配置保留和返回失败不可忽略。提交前按[升级清单](kit/docs/reference/documentation.md)运行 `./r4 verify-docs <app>`，不把文档事实校验当新设备验收。平台生成 API 参考保持只读；生命周期补充在 kit/docs/reference/，契约新增字段应交上游生成器处理。
+先读目标 App 的 AGENTS.md，尤其已知限制；资源能否同页重复、相机配置保留和返回失败不可忽略。提交前按[升级清单](kit/docs/reference/app-validation.md)运行 `./r4 verify-docs <app>`，不把文档事实校验当新设备验收。平台生成 API 参考保持只读；生命周期补充在 kit/docs/reference/，契约新增字段应交上游生成器处理。

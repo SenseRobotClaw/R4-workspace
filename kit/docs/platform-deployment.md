@@ -23,13 +23,13 @@
 
 每次部署只读预检设备身份、运行状态和版本代次。完整组件版本检查复用 24 小时内的本地结果。设备身份、启动代次、平台代次改变时自动刷新；缺少可靠代次时直接检查版本。主动检查可加 `--refresh`。发行版本固定在套件的兼容清单中，部署时无需查询 GitHub 的最新版本。仅当设备不兼容、存在已批准升级路径且用户确认后获取 ZIP。兼容缓存和设备包存放在 `.r4/`，用户 App 的仓库由用户维护。
 
-## 维护者配置
+## 平台维护者专用配置
 
 `platform-compat.json` 使用 `schemaVersion: 1`，`sdkContractVersion` 对应套件的 SDK 契约。每个 `profiles` 条目声明 `model`、`architecture` 和 `compatible`，其中的每个发行有 `id` 与精确的 `packages` 版本映射。可选的 `update` 指定兼容发行的 `id` 和 `packages`、允许升级的原版本组合 `upgradeFrom`、HTTPS `url`、ZIP `sha256` 和签名信任配置 `signature`。签名配置包含 `signer` 和兼容清单旁的 OpenSSH `allowedSigners` 文件。未批准公开发行时保持 `profiles` 为空。
 
 发行 ZIP 的根目录包含 `manifest.json`、`manifest.json.sig` 和白名单 IPK。签名使用 OpenSSH 命名空间 `r4-platform-release`。签名清单用 `schemaVersion`、`release`、`sdkContractVersion`、`model`、`architecture` 绑定发行。其 `packages` 逐项列出 `name`、`version`、`file` 和 `sha256`。工具验证 ZIP 摘要、签名、完整组件集合和每个 IPK 的摘要，再把验证后的目录交给适配器。
 
-## 设备适配器契约
+## 平台维护者专用适配器契约
 
 设备适配器由平台团队交付。当前仓库包含供本地验收使用的文件模拟适配器。正式适配器需要对接获准的设备查询、平台同步和 App 安装入口。
 

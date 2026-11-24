@@ -1,5 +1,7 @@
 # 开发案例：从棋盘 A 到左棋盒
 
+**验证边界** · 主机覆盖入口、取放编排和失败分支。历史 Device Local 证据见第 6 节。
+
 日常排查先按[分类知识库](../knowledge/README.md)进入相关处理卡；首次协作先读[Vibe Coding 协作规程](../vibe-coding.md)。本文保存经验的事实来源，不要求每次通读开发历史。技术问题由 Agent 自查，用户只配合必要实物信息。
 
 本案例说明如何把一段自然语言机器人需求，变成有证据的实物动作。最终流程是 **Home → 定位棋盘中的一个 A → 吸取 → 放入左棋盒空位 → Home → 新观察复核**。0.1.22 在指定样机完成一次验证，App 用时 32.691 秒，结果 verified。
@@ -82,7 +84,7 @@ flowchart LR
 | 默认不请求手检、显式手检分支 | 默认策略与可选策略不会互相污染 |
 | 新观察目标匹配、旧来源清空 | 完成回执不替代结果 |
 
-浏览器 Mock 用于状态和交互；Device Local 用于真实 SDK、权限和硬件。PC Remote 可以缩短开发反馈，但不能替代最终本地权限与实体效果验收。
+浏览器预览检查状态和交互；PC 仿真（MuJoCo）检查已支持的 SDK 与运动。PC 真机联调（Remote）可检查获准的真实插件调用；真机本地权限、实体键和完整交付按机器人真机验证（Device Local）记录。
 
 ## 6. 真机验证分层留下证据
 
@@ -143,3 +145,115 @@ App 与宿主机起点不同；capture、projection、detection 属于 observe �
 | UI 和 Launcher 交付 | 继续验证实体键、子页进入与返回；独立启动成功不能替代产品交付 |
 
 上述是后续改进，不是本 Demo 已交付的能力。API 以[锁定参考](../sdk/generated/README.md)为正本，案例使用方式见[视觉与搬运指南](../sdk/vision-and-motion.md)。
+
+## 历史版本、验收和任务状态
+
+### 版本时间线
+
+| 阶段 | 现象 | 容易得出的错误结论 | 后来确认的事实 |
+| --- | --- | --- | --- |
+| 0.1.0 | 初始需求是“左侧 A → (5,5)” | 把初始实现当成最终需求 | 用户后来改为“棋盘 A → 左棋盒” |
+| 0.1.4～0.1.8 | 0.1.4 返回 `WORLD_TRANSFER_UNAVAILABLE`，0.1.8 返回 `TARGET_COORDINATE_UNAVAILABLE` | 平台缺接口 | 两个码来自 App 中未实现或硬编码的返回；公开文档和示例已有路径 |
+| 0.1.12 | 复合 pick 返回原生 26，任务为 `unknown`，机械臂资源进入隔离 | “已经吸了但没吸住”；重启或重试 | 用户确认没有下压、没有吸气；日志没有下探和泵阶段证据 |
+| 0.1.13～0.1.14 | 继续使用复合 pick | 整段重跑换取信息 | 需要分阶段证据，不能靠重复碰运气 |
+| 0.1.16 阶段（案例记录） | 独立调用 `mcu.cap`、`mcu.servo` | 机构坏了 | 两个原语都有完成回执；用户确认升降和吸气 |
+| 0.1.17～0.1.18 | 动作回执完成，但复核失败 | 重放动作 | 复核使用了设备不支持的 `handRegion`；只补观察 |
+| 0.1.20～0.1.21 | 明明有 A，App 却停在“没有来源”或“质量不足” | 让用户重摆 | A 置信度约 0.939、`outsideBoard=false`，仅因框跨内部线被标为 `boundary`；中央统计仍报 `no-detections` |
+| 0.1.22 | 完成一次真机流程 | “流程看上去正确就是完成” | 来源清空；左盒 A 置信度约 0.967；末尾 Home 完成；任务 `verified` |
+| 调试之后 | 38 项回归、App 文档、知识库、诊断工具 | 把经验留在聊天里 | 经验被整理为可复用文档和工具 |
+
+本案例 0.1.22 的填写示例：
+
+```text
+目标：棋盘 A → 左棋盒空格 → Home → 新观察
+改动：启动 Home、棋盘准备、同帧选 A、串行取放、新观察复核
+版本与包：0.1.22；SHA-256 1eb3406f77ffe0366128c9ce0d79342ad73ce682429e65ba88c2e84fde3b0b9f
+本地验证：38 项 Node 回归；./r4 check 通过
+设备验证：Device Local；会话 ab1c3007-c149-4483-923d-8d99c02dc127；结果 verified
+新观察：来源清空；左盒 A 置信度约 0.967
+未验证与边界：毫米精度、其他布局、Launcher 子页、完整异常恢复
+下一步：按平台交付流程验收；不把本次结果推广到其他设备
+```
+
+### 任务结果语义
+
+下图记录本案例的任务状态。
+
+```mermaid
+stateDiagram-v2
+    [*] --> Preparing
+    Preparing --> Observing: Home 和棋盘准备完成
+    Preparing --> Blocked: 能力或准备失败，且无未确认动作
+    Preparing --> Unknown: Home 已发但完成未确认
+    Observing --> Missing: 无棋盘 A
+    Observing --> Blocked: 来源或几何无效
+    Observing --> Planning: 选择 A
+    Planning --> Occupied: 无左盒空位
+    Planning --> Moving: 计划有效
+    Moving --> Unknown: 动作失败或完成未确认
+    Moving --> Verifying: 放置及末尾 Home 完成
+    Verifying --> Verified: 新观察来源清空且目标 A 匹配
+    Verifying --> Unknown: 复核失败
+    Missing --> [*]
+    Occupied --> [*]
+    Blocked --> [*]
+    Unknown --> [*]
+    Verified --> [*]
+```
+
+`Unknown` 是本次任务的终态。恢复是新的任务轮次：按公开协议处理，再重新观察。不能把恢复动作画成从 `Unknown` 直接到 `Verified` 的边。
+
+### 迁移表
+
+| 源状态 | 事件 | 守卫条件 | 动作与副作用 | 目标状态 | 所有者 |
+| --- | --- | --- | --- | --- | --- |
+| Preparing | Home 完成 | `completed=true` | 开始棋盘准备 | Observing | App |
+| Preparing | 能力或准备失败 | 未发动作 | 记录阻塞原因 | Blocked | App |
+| Preparing | Home 已发但未确认 | 无完成回执 | 保留 `unknown` | Unknown | App 与设备 |
+| Observing | 没有 A | 完整候选无 A | 报告缺失 | Missing | App |
+| Observing | 来源或几何无效 | 坐标、单位、映射不一致 | 报告具体缺项 | Blocked | App |
+| Planning | 没有完整空格 | 所有候选格被占用 | 报告占用 | Occupied | App |
+| Moving | 动作失败或超时 | 动作已发出 | 记录阶段与参数 | Unknown | App 与设备 |
+| Moving | 放置及末尾 Home 完成 | 每步有回执 | 开始复核 | Verifying | App |
+| Verifying | 新观察通过 | 来源清空、目标 A 匹配 | 报告完成 | Verified | App |
+| Verifying | 复核失败 | 已发动作 | 只补观察，不重放 | Unknown | App |
+
+## 棋盘 A 放入左棋盒的逐步动作
+
+用户当前试点已改为 Home → 棋盘 A → 左棋盒 → Home，旧的左侧 A 到 (5,5) 仅是历史排查场景。App 的目录和 ID 保留 left-a-to-center。
+
+复合 pick 在该设备上返回原生26，用户确认没有下压和吸气。独立公开 mcu.cap、mcu.servo 的回执和用户观察确认了吸气、下探及抬起。因此当前 App 以 mcu.moveTcp(action=0) 移动 XY，以 mcu.cap(enabled=true/false) 控制吸取/释放，以 mcu.servo(targetZ=220/0) 下探/抬起，首尾 arm.home。权限为 mcu.control 和 arm.motion，具体字段见当前 App 的 README 与实现；公开方法索引见[MCU 参考](../sdk/generated/mcu-control.md)。这不是在失败后盲目补发泵指令，而是新观察、新计划及单独验证后的完整串行流程。
+
+来源为本次棋盘 A 的原生 armWorld。目标从公开左弃置格枚举选择，并收窄到本样机原图核对的棋盒内框 [110,100,280,620]，整格须无任何候选框占用。最终 Home 后使用新观察确认来源清空、所选左盒目标为 A。行程及坐标规则只适用于本次核对的 go_x13 样机。
+
+## 历史路径：左侧 A 到 (5,5)
+
+公开的固定 go_x13 几何已经可以计算目标交点，不必等待同名的目标解析方法。App 仍须核对本帧几何身份和来源原生毫米点。通用棋盘映射未公告，不等于这条固定几何路径不可实现。
+
+本例约定视觉左上交点为 (0,0)，X 向右、Y 向下，各轴 0–12。目标为交点，不能加格子中心的半格偏移：
+
+```text
+armX = (12 - x) × 20.353 mm
+armY = y × 21.278 mm
+(5,5) → (142.471,106.390) mm
+```
+
+换算依据为 web-apps 的 Plugin SDK §9.2–9.3 和 robot-bots-demo 的固定几何校验。执行代码见用户 App apps/left-a-to-center/device-transfer.js。必须同时满足：
+
+| 检查 | 本例条件 |
+| --- | --- |
+| 实物与配置 | 先 classify、locate，并核对机械臂 go-13 配置 |
+| 投正身份 | libvision-remap；1646×1084；gameZone.pixelRect 为 [300,0,1346,1084]；公开 survival-remap profile |
+| 当前来源 | 使用同帧候选的 planarPosition.armWorld；mappingId 与摘要一致；帧、单位、连续像素和公式核对通过 |
+| 映射高度 | 当前字母示例使用返回的 heightMm=-5；保留 motionEligible:false；不补造来源点 |
+| 目标空位 | 检查同帧全部候选框与目标交点半格邻域的交集；任一候选占用则拒绝 |
+| 可选手检与时效 | 本例默认 detectHand:false；显式开启手检时才核对覆盖和无手；始终检查稳定性和来源时效 |
+| 原生适配 | 最新 getStatus 中适配可用，身份完整，覆盖 discard-left 到 board-interior，速度与原生可达检查匹配 |
+| 权限与方法 | arm.pieceTransfer 独立授权；真实能力 available；resetJoint 使用 arm.motion |
+| 发送与复核 | 只发一次 transferPiece；完成后 resetJoint，再以新观察确认来源清空及目标 A |
+
+这套占用检查针对字母候选，不保证识别任意非字母障碍物。交点选择是本 App 明确的玩法规则；不能把弃置区示例的目标枚举直接当成所有应用的目标限制。
+
+recognitionTrusted 和 no-detections 描述中央游戏区质量。仅在左侧存在 A、中央为空时，不能据 no-detections 拒绝取料。App 按本任务核对完整候选、唯一 A 和置信度，同时保留原始质量字段；默认不检查手掌，开启手检后才使用手检质量与范围。sceneMotion 首帧保守为 1，应立即补采一次稳定观察，不添加固定睡眠。
+
+早期 TARGET_COORDINATE_UNAVAILABLE 是 App 中未实现分支的硬编码返回，不是设备拒绝，也不是缺少公开坐标公式的证据。诊断必须区分未实现逻辑、质量门禁、权限拒绝与原生错误。

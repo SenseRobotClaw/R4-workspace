@@ -29,7 +29,7 @@ class RunbookTest(unittest.TestCase):
             self.assertFalse(any(command.startswith("exec-out") for command in commands))
 
     def test_documented_result_reader_ignores_banner_and_other_sessions(self):
-        document = (KIT / "docs/run-motion-app.md").read_text()
+        document = (KIT / "docs/logs.md").read_text()
         code = re.search(r"\| python3 -c '(.*?)' SESSION_ID", document, re.S).group(1)
         def event(session, state):
             return json.dumps({"sessionId": session, "event": "web.console",

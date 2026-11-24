@@ -1,5 +1,9 @@
 # 字母与字块游戏的四区观察
 
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.3.0）。
+
+**验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收真实观察、分区和同帧分页。
+
 适用：需要同时识别词区、待用区和左右弃牌区的字母游戏。典型流程是 Home → 观察 → 拼词/判词 → 取放 → 两张新帧复核。完整案例见 [Word Games 案例](../../case-studies/word-games.md)。
 
 本文以参考 App `references/pingci` 的 `vision.observeLetters` 调用为例。字段和阈值来自该 App 的适配代码，属于**参考形状**，不替代锁定契约。实际设备必须先读 `device.getCapabilities()`，按公告的 `available`、`actions` 和 `options` 决定请求。锁定参考见 [vision-observe](../generated/vision-observe.md)。

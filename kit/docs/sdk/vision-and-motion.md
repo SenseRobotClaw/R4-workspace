@@ -52,38 +52,6 @@ App 必须一起校验坐标帧、单位、映射身份、观察时效和数值�
 
 `arm.transferPiece` 当前接受 `{frame:"arm-world",adapterId,from:{x,y},to:{x,y}}`。参数单位为 mm，适配身份来自发送前的 `arm.getStatus().worldTransfer`。来源和目标允许落在已公告的棋盘内部或左侧区。当前 go_x13 适配对应设备模式 1/7；其他配置可能返回不可用。其当前协议没有 board/grid 分支。实现版本与设备实际公告一起核对。
 
-## 左侧 A → (5,5) 的现有实现路径
-
-公开的固定 go_x13 几何已经可以计算目标交点，不必等待同名的目标解析方法。App 仍须核对本帧几何身份和来源原生毫米点。通用棋盘映射未公告，不等于这条固定几何路径不可实现。
-
-本例约定视觉左上交点为 (0,0)，X 向右、Y 向下，各轴 0–12。目标为交点，不能加格子中心的半格偏移：
-
-```text
-armX = (12 - x) × 20.353 mm
-armY = y × 21.278 mm
-(5,5) → (142.471,106.390) mm
-```
-
-换算依据为 web-apps 的 Plugin SDK §9.2–9.3 和 robot-bots-demo 的固定几何校验。执行代码见用户 App apps/left-a-to-center/device-transfer.js。必须同时满足：
-
-| 检查 | 本例条件 |
-| --- | --- |
-| 实物与配置 | 先 classify、locate，并核对机械臂 go-13 配置 |
-| 投正身份 | libvision-remap；1646×1084；gameZone.pixelRect 为 [300,0,1346,1084]；公开 survival-remap profile |
-| 当前来源 | 使用同帧候选的 planarPosition.armWorld；mappingId 与摘要一致；帧、单位、连续像素和公式核对通过 |
-| 映射高度 | 当前字母示例使用返回的 heightMm=-5；保留 motionEligible:false；不补造来源点 |
-| 目标空位 | 检查同帧全部候选框与目标交点半格邻域的交集；任一候选占用则拒绝 |
-| 可选手检与时效 | 本例默认 detectHand:false；显式开启手检时才核对覆盖和无手；始终检查稳定性和来源时效 |
-| 原生适配 | 最新 getStatus 中适配可用，身份完整，覆盖 discard-left 到 board-interior，速度与原生可达检查匹配 |
-| 权限与方法 | arm.pieceTransfer 独立授权；真实能力 available；resetJoint 使用 arm.motion |
-| 发送与复核 | 只发一次 transferPiece；完成后 resetJoint，再以新观察确认来源清空及目标 A |
-
-这套占用检查针对字母候选，不保证识别任意非字母障碍物。交点选择是本 App 明确的玩法规则；不能把弃置区示例的目标枚举直接当成所有应用的目标限制。
-
-recognitionTrusted 和 no-detections 描述中央游戏区质量。仅在左侧存在 A、中央为空时，不能据 no-detections 拒绝取料。App 按本任务核对完整候选、唯一 A 和置信度，同时保留原始质量字段；默认不检查手掌，开启手检后才使用手检质量与范围。sceneMotion 首帧保守为 1，应立即补采一次稳定观察，不添加固定睡眠。
-
-早期 TARGET_COORDINATE_UNAVAILABLE 是 App 中未实现分支的硬编码返回，不是设备拒绝，也不是缺少公开坐标公式的证据。诊断必须区分未实现逻辑、质量门禁、权限拒绝与原生错误。
-
 ## 执行、复核和错误
 
 ```mermaid
@@ -102,10 +70,4 @@ flowchart TD
 
 故障提示使用具体对象和阶段，例如“无法定位左侧 A”“当前设备不能解析目标格”“机械臂取子失败”“已取放，等待新棋面确认”。日志中保留内部模式、单位、方法名和会话 ID，供维护者定位。
 
-## 棋盘 A 放入左棋盒的逐步动作
-
-用户当前试点已改为 Home → 棋盘 A → 左棋盒 → Home，旧的左侧 A 到 (5,5) 仅是历史排查场景。App 的目录和 ID 保留 left-a-to-center。
-
-复合 pick 在该设备上返回原生26，用户确认没有下压和吸气。独立公开 mcu.cap、mcu.servo 的回执和用户观察确认了吸气、下探及抬起。因此当前 App 以 mcu.moveTcp(action=0) 移动 XY，以 mcu.cap(enabled=true/false) 控制吸取/释放，以 mcu.servo(targetZ=220/0) 下探/抬起，首尾 arm.home。权限为 mcu.control 和 arm.motion，具体字段见当前 App 的 README 与实现；公开方法索引见[MCU 参考](generated/mcu-control.md)。这不是在失败后盲目补发泵指令，而是新观察、新计划及单独验证后的完整串行流程。
-
-来源为本次棋盘 A 的原生 armWorld。目标从公开左弃置格枚举选择，并收窄到本样机原图核对的棋盒内框 [110,100,280,620]，整格须无任何候选框占用。最终 Home 后使用新观察确认来源清空、所选左盒目标为 A。行程及坐标规则只适用于本次核对的 go_x13 样机。
+样机的逐步动作和历史坐标路径见[棋盘 A 案例](../case-studies/board-a-to-left-tray.md#棋盘-a-放入左棋盒的逐步动作)。

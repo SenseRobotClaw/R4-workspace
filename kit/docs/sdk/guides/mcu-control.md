@@ -1,8 +1,12 @@
 # mcu-control 接入
 
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.3.0）。
+
+**验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收各阶段实际动作与最终位置。
+
 MCU 原语用于显式控制 XY、升降和吸取。它们不是毫米坐标，也不是所有设备通用的组合。
 
-先读[视觉与搬运指南](../vision-and-motion.md)的“棋盘 A 放入左棋盒的逐步动作”和 [arm-control 接入](arm-control.md)。公开权限和选项见[锁定参考](../generated/mcu-control.md)。
+先读[棋盘 A 案例的逐步动作](../../case-studies/board-a-to-left-tray.md#棋盘-a-放入左棋盒的逐步动作)和 [arm-control 接入](arm-control.md)。公开权限和选项见[锁定参考](../generated/mcu-control.md)。
 
 ## 使用原则
 

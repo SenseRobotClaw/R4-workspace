@@ -16,7 +16,7 @@ from urllib.parse import unquote, urlsplit
 
 
 # These are technical abbreviations, not error-code claims. Unknown uppercase
-# inline identifiers remain errors; add genuine error names to errors.md.
+# inline identifiers remain errors; register error names in the applicable reference.
 NON_ERROR_TERMS = {"ADC", "ADB", "AP", "API", "BOM", "CI", "CLI", "CPU", "CSS", "DNS",
                    "DOM", "GPIO", "HDMI", "HTML", "HTTP", "HTTPS", "I2C", "ID", "IMU",
                    "IP", "IPK", "JS", "JSON", "LED", "MAC", "MCU", "NFC", "OK", "OTA",
@@ -87,8 +87,12 @@ def run_tests(source):
 
 def reference_sets(kit):
     reference = kit / "docs/reference"
-    errors = set(re.findall(r"^## ([A-Z][A-Z0-9_]+)$",
-                            (reference / "errors.md").read_text(), re.MULTILINE))
+    errors = {
+        code
+        for name in ("errors.md", "example-error-codes.md")
+        for code in re.findall(r"^## ([A-Z][A-Z0-9_]+)$",
+                               (reference / name).read_text(), re.MULTILINE)
+    }
     keys = set()
     for line in (reference / "keys.md").read_text().splitlines():
         if line.startswith("| ") and "`" in line:
@@ -115,7 +119,7 @@ def check_markdown(source, version, count, errors, keys):
                 require(int(declared) == count, f"{path.name}: 测试数量 {declared} 与实际 {count} 不一致")
         for code in re.findall(r"`([A-Z][A-Z0-9_]+)`", text):
             if code not in NON_ERROR_TERMS and not code.startswith(("R4_", "UV_", "SDK_")):
-                require(code in errors, f"{path.name}: 错误码未登记 errors.md: {code}")
+                require(code in errors, f"{path.name}: 错误码未登记于平台或示例错误参考: {code}")
         for kind, values in re.findall(r"<!--\s*r4-docs:(errors|keys)\s+([^>]+?)\s*-->", text):
             known = errors if kind == "errors" else keys
             for name in values.split():

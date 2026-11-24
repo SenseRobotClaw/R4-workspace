@@ -91,34 +91,7 @@ adb -s SERIAL shell '/usr/bin/web-runtime --status'
 
 检查新 sessionId、实际 appId/version、local 后端、前台和权限。按 App 约定等待本会话的终态；本 Demo 使用 R4_TASK_RESULT。取放成功要有新观察，不以 page.loaded 或 completed:true 代替实物效果。
 
-用下面的只读命令读取本次会话的业务终态，SESSION_ID 来自刚才的状态。读取当前和上一轮转文件，过滤 banner、其他会话和非终态事件；未找到会非零退出，不能当作完成：
-
-```sh
-adb -s SERIAL shell 'for log in /tmp/web-runtime/runtime.jsonl.1 /tmp/web-runtime/runtime.jsonl; do if [ -f "$log" ]; then tail -c 1048576 "$log"; printf "\n"; fi; done' | python3 -c '
-import json, sys
-session = sys.argv[1]
-found = False
-for raw in sys.stdin:
-    try:
-        event = json.loads(raw)
-    except ValueError:
-        continue
-    if not isinstance(event, dict) or event.get("sessionId") != session or event.get("event") != "web.console":
-        continue
-    message = event.get("message", "")
-    if not isinstance(message, str) or not message.startswith("R4_TASK_RESULT "):
-        continue
-    try:
-        result = json.loads(message[len("R4_TASK_RESULT "):])
-    except ValueError:
-        continue
-    if isinstance(result, dict) and result.get("state") in {"verified", "missing", "blocked", "occupied", "unknown"}:
-        print(json.dumps(result, ensure_ascii=False))
-        found = True
-if not found:
-    sys.exit("未找到本次会话终态：继续只读检查，勿重新发送动作")
-' SESSION_ID
-```
+按[业务终态采集](logs.md#从原始日志核对运动-app-业务终态)取得当前会话的 `R4_TASK_RESULT`。
 
 未找到时在 App 约定的截止时间内只读轮询；超时保留未知诊断，不重新启动或重放动作。相同会话可以有多次运行，按日志顺序判断最后一次结果及其时间，不能把前一次 verified 当成本次完成。
 

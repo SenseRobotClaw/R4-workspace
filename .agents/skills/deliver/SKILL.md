@@ -22,7 +22,7 @@ description: 检查、打包和部署 R4 App；需要桌面长期保留时处理
 
 用户已授权交付时，Agent 自行完成包摘要、设备发现、版本核对和实际结果采集，不要求用户查序列号、哈希或执行技术命令。按[部署处理卡](../../../kit/docs/knowledge/deployment.md)判断下一步；目标设备确实无法确定时用实物名称澄清，缺少现场连接时再请用户接通。
 
-按[升级清单](../../../kit/docs/reference/documentation.md)运行 `./r4 verify-docs <app>`：核对当前摘要、实际测试数、脚本 include 和包摘要；旧验收先归档，不改写成新版本通过。运动 App 只有 ADB 开发机时无正式一键入口，按[受控运行指南](../../../kit/docs/run-motion-app.md)执行；不能调用只读验收器内部函数或改权限白名单。
+按[升级清单](../../../kit/docs/reference/app-validation.md)运行 `./r4 verify-docs <app>`：核对当前摘要、实际测试数、脚本 include 和包摘要；旧验收先归档，不改写成新版本通过。运动 App 只有 ADB 开发机时无正式一键入口，按[受控运行指南](../../../kit/docs/run-motion-app.md)执行；不能调用只读验收器内部函数或改权限白名单。
 
 ## 安装并保留到桌面
 
