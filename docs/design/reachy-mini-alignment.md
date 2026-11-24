@@ -1,6 +1,6 @@
 # Reachy Mini 对标：R4 开发者与 Coding Agent 体验改进设计
 
-> 状态：v0.1 草案，供批量实施。每个改进项独立提交，完成一项勾选一项。
+> 状态：Batch A/B/C 已实现并在本地主机验证。正式设备发行和实物安全验收取决于平台交付。
 >
 > 读者：R4 平台维护者、执行批量修改的 Coding Agent。
 >
@@ -67,7 +67,7 @@ git clone
   → ./r4 package apps/pomodoro output
 ```
 
-`app init`、`dev`、`test` 和 `typegen` 已进入本地 CLI。`publish` 与 `install` 仍是后续批次目标。
+`app init`、`dev`、`test`、`typegen`、`mock`、`publish` 与 `install --dev` 已进入本地 CLI。安装命令的目标是目录内文件模拟，正式交付沿用平台适配器。
 
 要求：
 
@@ -99,9 +99,9 @@ git clone
 ```text
 r4 publish apps/pomodoro --catalog <私有目录>
   → 生成签名清单
-  → r4 install pomodoro@<版本> --dev
-  → 设备状态守卫
-  → 启动、验收、日志
+  → r4 install pomodoro@<版本> --dev --target <文件模拟目录>
+  → 校验签名、摘要与模拟设备状态
+  → 本地 IPK 与文件模拟回执
 ```
 
 要求：
@@ -164,17 +164,17 @@ r4 publish apps/pomodoro --catalog <私有目录>
 - 193 个方法类型生成通过；`tsc --noEmit` 通过。
 - 文档链接测试、runbook 测试、`git diff --check` 通过。
 
-当前验证覆盖临时目录创建、Chrome 番茄钟操作、六个示例的主机测试、TypeScript 模板构建和番茄钟打包。首次准备环境的用时尚未从全新主机测量。类型层沿用锁定请求与响应声明，对通用 JSON 保留原类型。主机测试使用本地测试桩，通用 Mock 设备服务仍在 Batch B。
+当前验证覆盖临时目录创建、Chrome 番茄钟操作、六个示例的主机测试、TypeScript 模板构建和番茄钟打包。首次准备环境的用时尚未从全新主机测量。类型层沿用锁定请求与响应声明，对通用 JSON 保留原类型。
 
 ### Batch B：分发与类型化（P1）
 
 包含：DX-02、DX-07、DX-08、DX-09、DX-14。
 
-- [ ] DX-02 类型化客户端包
-- [ ] DX-07 私有目录与 dev-kit 安装
-- [ ] DX-08 目录签名格式
-- [ ] DX-09 Mock 设备
-- [ ] DX-14 CI/lint/typecheck
+- [x] DX-02 类型化客户端包
+- [x] DX-07 私有目录与 dev-kit 安装
+- [x] DX-08 目录签名格式
+- [x] DX-09 Mock 设备
+- [x] DX-14 CI/lint/typecheck
 
 文件：
 
@@ -194,12 +194,12 @@ r4 publish apps/pomodoro --catalog <私有目录>
 
 包含：DX-10、DX-11、DX-13、DX-15、DX-16、DX-17。
 
-- [ ] DX-10 高层动作与安全辅助
-- [ ] DX-11 任务型 Skill
-- [ ] DX-13 文档站/英文 Quickstart
-- [ ] DX-15 贡献与发布模板
-- [ ] DX-16 物理安全契约
-- [ ] DX-17 App 画廊/社区入口
+- [x] DX-10 高层动作与安全辅助
+- [x] DX-11 任务型 Skill
+- [x] DX-13 文档站/英文 Quickstart
+- [x] DX-15 贡献与发布模板
+- [x] DX-16 物理安全契约
+- [x] DX-17 App 画廊/社区入口
 
 文件：
 
@@ -215,6 +215,8 @@ r4 publish apps/pomodoro --catalog <私有目录>
 - 5 个新 Skill 的链接和命令通过文档测试。
 - 文档站可构建；英文 Quickstart 可独立跑通。
 - 贡献者按 CONTRIBUTING 提交一个文档修正。
+
+本地验证覆盖签名与包篡改拒绝、模拟设备忙碌拒绝、Mock 权限和超时、TS 模板及离线声明包、串行动作守卫、Chromium 交互 smoke 和文档站构建。设备兼容 profile 保持现状。正式 npm 发布、托管文档和社区平台由维护者决定。
 
 ## 6. 文件级修改清单
 
@@ -263,7 +265,7 @@ cd apps/ts-template && npm ci && npm run build
 | 首次预览时间 | 干净工作区 ≤ 5 分钟 |
 | 类型覆盖 | 193 个方法 100% 有调用签名和选项类型；响应字段按 schema 覆盖 |
 | 示例 | 6 个自包含示例通过 `r4 test` |
-| App 安装 | dev-kit 目录一条命令，≤ 2 分钟 |
+| App 安装 | 文件模拟安装一条命令，并验证签名、状态和回执。正式设备用时待平台验收。 |
 | Agent 闭环 | `plan.md` → Skill → `r4 test` → 报告 |
 | CI | 文档测试 + runbook + lint/typecheck + 示例 smoke 全绿 |
 

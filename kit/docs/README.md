@@ -4,7 +4,7 @@
 | --- | --- |
 | 第一次创建和预览 App | [快速开始](getting-started/README.md)、[English Quickstart](getting-started/quickstart-en.md) |
 | 接入某个 SDK 能力 | [SDK 能力索引](sdk/README.md#能力卡) |
-| 实现完整业务 | [端到端案例](case-studies/README.md) |
+| 实现完整业务 | [端到端案例](case-studies/README.md)、[示例画廊](gallery.md) |
 | 排查失败 | [按现象查知识库](knowledge/README.md) |
 | 查错误、按键、生命周期 | [错误原文](reference/errors.md)、[按键](reference/keys.md)、[资源生命周期](reference/lifecycle.md)、[页面生命周期](reference/app-lifecycle.md) |
 | 本地工具链或常见问题 | [本地工具链排查](troubleshooting.md)、[FAQ](faq.md) |

@@ -18,6 +18,7 @@ nav:
   - 快速开始: getting-started/README.md
   - English Quickstart: getting-started/quickstart-en.md
   - SDK 能力: sdk/README.md
+  - App 示例画廊: gallery.md
   - 案例: case-studies/README.md
   - 测试与验收: guides/testing.md
   - 设备交付: delivery/README.md
