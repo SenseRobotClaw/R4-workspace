@@ -11,3 +11,5 @@
 ## 文档站与贡献
 
 用 `uv run --with-requirements docs/requirements.txt mkdocs build --site-dir /tmp/r4-docs-site` 构建站点。把路径换成你的站点输出目录。文档站同时提供引用源码的纯文本版本。
+
+见[贡献与问题反馈](../CONTRIBUTING.md)、[发布说明](release-notes.md)和[示例画廊](../kit/docs/gallery.md)。

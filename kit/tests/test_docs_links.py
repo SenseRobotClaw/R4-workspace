@@ -24,6 +24,7 @@ CAPABILITY_CARDS = [
 ]
 LINK_DOCUMENTS = [
     ROOT / "README.md",
+    ROOT / "CONTRIBUTING.md",
     ROOT / ".agents/skills/README.md",
     ROOT / "AGENTS.md",
     KIT / "README.md",

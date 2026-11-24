@@ -23,3 +23,5 @@
 App 修改后从工作区运行 `./r4 verify-docs apps/<app-id>`。该命令运行 App Node 测试并核对版本声明、打包脚本、当前验证摘要及本地 IPK；不证明新真机效果。见[文档事实源与升级清单](kit/docs/reference/app-validation.md)、[错误原文](kit/docs/reference/errors.md)、[按键](kit/docs/reference/keys.md)、[资源生命周期](kit/docs/reference/lifecycle.md)。
 
 安装后需要桌面卡片及正常重启后保留，按 [Launcher 持久交付](kit/docs/launcher-delivery.md) 执行。
+
+贡献改动时见[贡献指南](CONTRIBUTING.md)。
