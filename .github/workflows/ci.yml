@@ -48,6 +48,7 @@ jobs:
           for example in camera-status speech-sample device-readouts; do
             ./r4 create "apps/$example" --example "$example" --no-git
             ./r4 test "apps/$example"
+            ./r4 test "kit/examples/$example"
           done
       - name: Generate and verify the browser preview
         run: |

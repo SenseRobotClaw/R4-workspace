@@ -1,6 +1,6 @@
 # 私有 App 目录和文件模拟安装
 
-应用作者需要已有的 OpenSSH 签名密钥。验证方从管理员取得可信 `allowed_signers`，并指定签名者身份。密钥、信任文件和目录放在应用源码树之外。
+应用作者需要已有的 OpenSSH 签名密钥。验证方从管理员取得可信 `allowed_signers`，并指定签名者身份。`allowed_signers` 每行写 `身份 公钥`，身份必须与 `--signer` 一致；可直接用 `printf 'my-team %s' "$(cat signing-key.pub)" > allowed_signers` 生成。密钥、信任文件和目录放在应用源码树之外。
 
 ```sh
 ./r4 publish apps/pomodoro --catalog /path/to/catalog --key /path/to/signing-key

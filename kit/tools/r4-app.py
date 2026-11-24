@@ -133,7 +133,7 @@ def create(args):
         if args.example in CAPABILITY_EXAMPLES:
             shared = KIT / "examples/shared"
             shutil.copyfile(shared / "capability-probe.js", project / "capability-probe.js")
-            shutil.copytree(shared / "tests", project / "tests")
+            shutil.copytree(shared / "tests", project / "tests", dirs_exist_ok=True)
         if not args.example:
             shutil.copytree(KIT / "templates/project-docs/tests", project / "tests")
         if args.command == "app":

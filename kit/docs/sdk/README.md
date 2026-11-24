@@ -18,6 +18,10 @@
 
 能力目录提供方法、权限和选项。缺少生成字段参考时，按能力卡及设备实际回执核对请求和结果形状。
 
+## TypeScript 类型
+
+TS + Vite 模板在创建时生成 `src/generated` 离线声明包。修改锁定契约后运行 `./r4 typegen --check` 核对方法、选项和权限类型；需要独立类型包时运行 `./r4 typegen --package <新目录>` 并 `npm pack`。声明包不含运行时代码，生产仍加载 App 内的 `sdk.js`。用法见 [@r4/sdk](../../../packages/sdk/README.md)。
+
 首次接入请先读[核心概念与调用流程](core-concepts.md)。按能力选方法和示例时，查 [SDK API 与 Demo 对照表](api-reference.md)。按用户目标查[端到端案例](../case-studies/README.md)。能力卡见上表。
 
 做字母/字块游戏、离线音频、学习记录或语音指令时，先读 [Word Games 案例](../case-studies/word-games.md)和对应指南：四区观察、字块取放、音频与存储、语音助手。

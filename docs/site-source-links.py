@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "kit/docs"
 LINK = re.compile(r"(\[[^\]\n]+\]\()([^\s)]+)(\))")
 FENCE = re.compile(r"(?ms)^(`{3,}|~{3,}).*?^\1\s*$")
-SOURCE_ROOTS = (ROOT / "kit", ROOT / ".agents/skills", ROOT / "materials")
+SOURCE_ROOTS = (ROOT / "kit", ROOT / ".agents/skills", ROOT / "materials", ROOT / "packages")
 SOURCE_TYPES = {".md", ".html", ".js", ".ts", ".py", ".json"}
 sources = {}
 
