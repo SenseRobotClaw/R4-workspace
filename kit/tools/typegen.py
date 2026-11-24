@@ -1,6 +1,8 @@
 """Generate an offline TypeScript capability map from the locked SDK inputs."""
 import json
 import re
+import shutil
+import tempfile
 
 from pathlib import Path
 
@@ -46,3 +48,23 @@ def generate(kit: Path, check: bool) -> None:
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(content, encoding="utf-8")
     print("SDK 类型索引已核对")
+
+
+def package_files(kit: Path) -> list[Path]:
+    source = kit.parent / "packages/sdk"
+    return [source / name for name in ("package.json", "index.d.ts", "README.md")] + [kit.parent / "LICENSE"]
+
+
+def pack(kit: Path, destination: Path) -> None:
+    destination = destination.absolute()
+    if destination.exists() or destination.is_symlink():
+        raise ValueError("类型包目标须为新目录")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".r4-typegen-", dir=destination.parent) as work:
+        stage = Path(work) / "sdk"
+        stage.mkdir()
+        for asset in [*package_files(kit), kit / "sdk/sdk-generated.d.ts"]:
+            shutil.copyfile(asset, stage / asset.name)
+        (stage / "methods.d.ts").write_text(render(kit, "./sdk-generated"), encoding="utf-8")
+        stage.rename(destination)
+    print(destination)

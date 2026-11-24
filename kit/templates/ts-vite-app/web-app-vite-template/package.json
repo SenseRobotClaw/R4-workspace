@@ -11,6 +11,7 @@
     "build": "npm run typecheck && vite build"
   },
   "devDependencies": {
+    "@r4/sdk": "file:src/generated",
     "typescript": "5.9.3",
     "vite": "6.4.6"
   }

@@ -5,3 +5,5 @@
 ## TypeScript 开发类型
 
 运行 `./r4 typegen` 从锁定能力目录生成 `types/methods.d.ts`，或用 `--check` 检查生成结果。TypeScript App 的创建和 `sync-sdk` 会复制同一类型映射。映射提供方法名、声明权限和设备目录中的选项形状。请求和响应沿用锁定 SDK 类型，只有通用 JSON 声明时仍须校验实际字段。
+
+用 `./r4 typegen --package <新目录>` 组装离线的 `@r4/sdk` 声明包，随后在该目录执行 `npm pack`。TS 模板使用包内 `src/generated` 类型依赖，运行文件继续使用原有 SDK。

@@ -1,0 +1,9 @@
+{
+  "name": "@r4/sdk",
+  "version": "0.1.0",
+  "description": "Offline TypeScript declarations for the R4 Web SDK",
+  "license": "SEE LICENSE IN LICENSE",
+  "types": "./index.d.ts",
+  "exports": {".": {"types": "./index.d.ts"}},
+  "files": ["index.d.ts", "methods.d.ts", "sdk-generated.d.ts", "LICENSE"]
+}

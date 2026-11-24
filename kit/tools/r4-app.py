@@ -76,6 +76,10 @@ def sync_sdk(source):
     if built:
         import typegen
 
+        if (source / "package.json").is_file() and read_json(source / "package.json").get(
+                "devDependencies", {}).get("@r4/sdk") == "file:src/generated":
+            bindings.extend((asset, source / "src/generated" / asset.name)
+                            for asset in typegen.package_files(KIT))
         target = source / "src/generated/methods.d.ts"
         generated = (target, typegen.render(KIT, "./sdk-generated").encode("utf-8"))
     targets = [target for _, target in bindings]
@@ -403,7 +407,10 @@ def main():
     create_arguments(commands.add_parser("create", help="创建独立 JS 或 TypeScript + Vite 项目"), "js")
     app_commands = commands.add_parser("app", help="App 开发辅助").add_subparsers(dest="app_command", required=True)
     create_arguments(app_commands.add_parser("init", help="创建带计划与本地上下文的 App"), "app")
-    commands.add_parser("typegen", help="从锁定契约生成开发类型").add_argument("--check", action="store_true")
+    types = commands.add_parser("typegen", help="从锁定契约生成开发类型")
+    type_mode = types.add_mutually_exclusive_group()
+    type_mode.add_argument("--check", action="store_true")
+    type_mode.add_argument("--package", type=Path, help="组装离线声明包到新目录")
     sync = commands.add_parser("sync-sdk", help="刷新 App 内的 SDK 文件")
     sync.add_argument("app", type=Path)
     for name in ("dev", "preview", "check", "test", "package"):
@@ -431,7 +438,10 @@ def main():
             import typegen
 
             verify_snapshot()
-            typegen.generate(KIT, args.check)
+            if args.package:
+                typegen.pack(KIT, args.package)
+            else:
+                typegen.generate(KIT, args.check)
             return
         if args.command == "logs":
             logs.run(args, KIT.parent)

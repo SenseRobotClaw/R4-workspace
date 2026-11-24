@@ -1,4 +1,4 @@
-import type { ContractSdk } from './generated/sdk-generated';
+import type { ContractSdk } from '@r4/sdk';
 
 type Connection = ContractSdk & {
   navigation: {showLauncher(): Promise<boolean>};
