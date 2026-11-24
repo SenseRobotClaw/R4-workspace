@@ -43,3 +43,18 @@ test('cancelling leaves a completed step intact and prevents the next request', 
     {code: 'CANCELLED', step: 1});
   assert.equal(attempts, 1);
 });
+
+test('non-idle status or missing capability blocks the device call', async () => {
+  const sdk = {
+    device: {getCapabilities: async () => ({capabilities: []})},
+    arm: {getStatus: async () => ({state: 'busy'})},
+    invoke: async () => assert.fail('action must not be dispatched'),
+  };
+  const motion = create(sdk, {canStart: state => state.state === 'idle', validateMove: () => true});
+  await assert.rejects(motion.home(), {code: 'NOT_SUPPORTED'});
+  sdk.device.getCapabilities = async () => ({
+    capabilities: [{available: true, actions: ['arm.home', 'arm.getStatus']}],
+  });
+  await assert.rejects(motion.home(), {code: 'INVALID_ARGUMENT'});
+  await assert.rejects(motion.sequence([{method: 'arm.home', params: {speed: 5}}]), TypeError);
+});

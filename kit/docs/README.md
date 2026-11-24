@@ -15,3 +15,5 @@
 基础参考见[清单](reference/manifest.md)、[权限](reference/permissions.md)、[机器人 WebUI 设计指南](guides/ui.md)、[离线资源](guides/assets.md)及[测试与验收](guides/testing.md)。
 
 维护者可查[案例与能力卡写作规范](reference/docs-style.md)。
+
+开发动作编排前查[物理安全边界](reference/motion-safety.md)。
