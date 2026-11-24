@@ -1,0 +1,20 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-r4
+        name: Python lint
+        language: system
+        entry: uvx ruff@0.14.10 check
+        files: '^(kit/tools/(catalog|mock_device|sdk_http|typegen)\.py|docs/site-source-links\.py)$'
+        types: [python]
+      - id: eslint-r4
+        name: JavaScript lint
+        language: system
+        entry: npx --yes eslint@10.15.0
+        files: '^kit/(framework/(app-shell|motion)\.js|examples/(shared/capability-probe|pomodoro/(app|timer))\.js)$'
+      - id: r4-docs
+        name: Documentation links
+        language: system
+        entry: uv run --project kit --locked python -m unittest kit.tests.test_docs_links
+        files: '\.md$'
+        pass_filenames: false

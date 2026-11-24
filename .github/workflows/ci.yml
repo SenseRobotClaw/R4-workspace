@@ -16,6 +16,17 @@ jobs:
           node-version-file: kit/templates/ts-vite-app/web-app-vite-template/.nvmrc
       - run: uv run --no-project --python 3.12 python -m unittest discover -s bootstrap
       - run: uv run --project kit --locked --extra simulation python -m unittest discover -s kit/tests
+  lint-and-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: kit/templates/ts-vite-app/web-app-vite-template/.nvmrc
+      - run: uvx ruff@0.14.10 check kit/tools/{catalog,mock_device,sdk_http,typegen}.py
+      - run: uvx --python 3.12 mypy@1.19.1 --config-file kit/pyproject.toml kit/tools/typegen.py
+      - run: npx --yes eslint@10.15.0 kit/framework/app-shell.js kit/examples/shared/capability-probe.js kit/examples/pomodoro/*.js
   app-smoke:
     runs-on: ubuntu-latest
     steps:
@@ -73,3 +84,8 @@ jobs:
           ./r4 check apps/ts-smoke
           echo '// verify stale build rejection' >> apps/ts-smoke/src/main.ts
           if ./r4 check apps/ts-smoke; then exit 1; fi
+      - name: Exercise App controls in Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/r4-browser" --no-audit --no-fund playwright@1.57.0
+          "$RUNNER_TEMP/r4-browser/node_modules/.bin/playwright" install --with-deps chromium
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/r4-browser/node_modules/playwright" node kit/tests/browser_smoke.cjs
