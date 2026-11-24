@@ -2,7 +2,7 @@
 
 | 当前任务 | 下一篇 |
 | --- | --- |
-| 第一次创建和预览 App | [快速开始](getting-started/README.md) |
+| 第一次创建和预览 App | [快速开始](getting-started/README.md)、[English Quickstart](getting-started/quickstart-en.md) |
 | 接入某个 SDK 能力 | [SDK 能力索引](sdk/README.md#能力卡) |
 | 实现完整业务 | [端到端案例](case-studies/README.md) |
 | 排查失败 | [按现象查知识库](knowledge/README.md) |

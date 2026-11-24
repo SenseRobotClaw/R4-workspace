@@ -1,0 +1,23 @@
+site_name: R4 Developer Kit
+docs_dir: kit/docs
+use_directory_urls: false
+theme: mkdocs
+markdown_extensions:
+  - fenced_code
+  - tables
+  - toc:
+      slugify: !!python/name:markdown.extensions.toc.slugify_unicode
+hooks:
+  - docs/site-source-links.py
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+nav:
+  - 文档地图: README.md
+  - 快速开始: getting-started/README.md
+  - English Quickstart: getting-started/quickstart-en.md
+  - SDK 能力: sdk/README.md
+  - 案例: case-studies/README.md
+  - 测试与验收: guides/testing.md
+  - 设备交付: delivery/README.md

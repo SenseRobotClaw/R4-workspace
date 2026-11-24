@@ -7,3 +7,7 @@
 工作区更新见[发布说明](../bootstrap/README.md)。试点现场材料见[试点文档](../materials/pilot/README.md)。
 
 设计与改进路线图：[Reachy Mini 对标设计](design/reachy-mini-alignment.md)。
+
+## 文档站与贡献
+
+用 `uv run --with-requirements docs/requirements.txt mkdocs build --site-dir /tmp/r4-docs-site` 构建站点。把路径换成你的站点输出目录。文档站同时提供引用源码的纯文本版本。
