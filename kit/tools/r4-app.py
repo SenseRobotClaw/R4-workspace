@@ -67,7 +67,16 @@ def sync_sdk(source):
     if built:
         bindings.extend((path, source / "src/generated" / path.name) for path in (
             KIT / "sdk/sdk-generated.d.ts", KIT / "framework/app-lifecycle.d.ts"))
-    for _, target in bindings:
+    generated = None
+    if built:
+        import typegen
+
+        target = source / "src/generated/methods.d.ts"
+        generated = (target, typegen.render(KIT, "./sdk-generated").encode("utf-8"))
+    targets = [target for _, target in bindings]
+    if generated:
+        targets.append(generated[0])
+    for target in targets:
         if any(path.is_symlink() for path in (target, *target.parents) if path.is_relative_to(source)):
             raise ValueError(f"SDK 文件路径不可使用符号链接: {target}")
     for asset, target in bindings:
@@ -75,6 +84,10 @@ def sync_sdk(source):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(asset, target)
+    if generated:
+        target, content = generated
+        if not target.is_file() or target.read_bytes() != content:
+            target.write_bytes(content)
 
 
 def create(args):
@@ -359,6 +372,7 @@ def main():
     init.add_argument("--template", choices=("js", "ts-vite"), default="js")
     init.add_argument("--name", help="App 在设备上显示的名称")
     init.add_argument("--no-git", action="store_true", help="跳过独立 Git 仓库初始化")
+    commands.add_parser("typegen", help="从锁定契约生成开发类型").add_argument("--check", action="store_true")
     sync = commands.add_parser("sync-sdk", help="刷新 App 内的 SDK 文件")
     sync.add_argument("app", type=Path)
     for name in ("preview", "check", "package"):
@@ -378,6 +392,12 @@ def main():
     logs.add_arguments(commands.add_parser("logs", help="查看最近运行或导出设备会话日志"))
     args = parser.parse_args()
     try:
+        if args.command == "typegen":
+            import typegen
+
+            verify_snapshot()
+            typegen.generate(KIT, args.check)
+            return
         if args.command == "logs":
             logs.run(args, KIT.parent)
             return

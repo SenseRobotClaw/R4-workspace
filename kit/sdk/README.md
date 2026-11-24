@@ -1,3 +1,7 @@
 # 生成物来源
 
 本目录的 SDK、类型和能力清单来自 `platform.lock.json` 锁定的公开平台契约，使用 Web Apps 的 SDK 生成器导出。`snapshot.json` 固定套件内容摘要并记录导出时的 Web Apps 提交。应用生命周期与静态清单校验器也取自该仓库。升级时以平台签名契约和兼容映射为正本，重新生成快照。
+
+## TypeScript 开发类型
+
+运行 `./r4 typegen` 从锁定能力目录生成 `types/methods.d.ts`，或用 `--check` 检查生成结果。TypeScript App 的创建和 `sync-sdk` 会复制同一类型映射。映射提供方法名、声明权限和设备目录中的选项形状。请求和响应沿用锁定 SDK 类型，只有通用 JSON 声明时仍须校验实际字段。
