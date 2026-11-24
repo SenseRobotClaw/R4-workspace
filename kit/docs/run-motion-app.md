@@ -76,18 +76,14 @@ adb -s SERIAL shell '/usr/bin/web-runtime --status'
 
 ## 4. 启动一次并按会话验收
 
-APP_ID 来自清单。ROTATION 和运行环境沿用此前已核对的设备显示配置，不把样机值推广到所有机器人。下例为可信 root 开发 App 的独立 Local 调试启动；普通正式交付应使用 Launcher 根会话。
+App ID 从清单取得。使用平台团队为目标设备提供的独立启动入口，将应用目录指向 `/usr/share/web-apps/<app-id>`。沿用该设备已核对的显示配置和启动参数。如果平台尚未提供该设备的获准入口和参数，**当前启动步骤阻塞**。停在安装及校验完成阶段，向平台团队索取。正式交付走 Launcher 根会话。
 
-```sh
-adb -s SERIAL shell 'export QTWEBENGINE_DISABLE_SANDBOX=1
-export QT_QPA_PLATFORM=linuxfb:rotation=ROTATION
-export QT_QPA_EVDEV_TOUCHSCREEN_PARAMETERS=rotate=ROTATION:inverty:invertx
-export QT_QPA_FB_DRM=1 QT_QPA_PLATFORM_PLUGIN_PATH=/usr/lib/Qt/plugins
-export QT_PLUGIN_PATH=/usr/lib/Qt/plugins QML2_IMPORT_PATH=/usr/lib/Qt/qml
-start-stop-daemon -S -b -x /usr/bin/web-runtime -- --app-dir /usr/share/web-apps/APP_ID'
+启动一次后，从工作区执行以下命令。将 `SERIAL` 替换为已核对的设备序列号，从状态输出取得本次 `SESSION_ID`。
+
+~~~sh
 adb -s SERIAL shell '/usr/bin/web-runtime --status'
 ./r4 logs --serial SERIAL --session SESSION_ID
-```
+~~~
 
 检查新 sessionId、实际 appId/version、local 后端、前台和权限。按 App 约定等待本会话的终态；本 Demo 使用 R4_TASK_RESULT。取放成功要有新观察，不以 page.loaded 或 completed:true 代替实物效果。
 

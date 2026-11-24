@@ -108,6 +108,10 @@ class VerifyDeviceTest(unittest.TestCase):
         self.assertIn('"launcherRestored": true', self.console.getvalue())
         self.assertLess(fixture.calls.index("push"),
                         next(i for i, call in enumerate(fixture.calls) if "start-stop-daemon" in call))
+        startup, = (call for call in fixture.calls if "start-stop-daemon" in call)
+        self.assertIn("--app-dir /usr/share/web-apps/example", startup)
+        self.assertIn("linuxfb:rotation=90", startup)
+        self.assertIn("rotate=90:inverty:invertx", startup)
 
     def test_same_version_checks_installed_hashes_and_skips_upload(self):
         fixture = DeviceFixture(self.console)

@@ -20,6 +20,8 @@ description: 创建 R4 App、接入 SDK，并用浏览器或 MuJoCo 验证功能
 
 先按用户目标查[端到端案例](../../../kit/docs/case-studies/README.md)。选案例后，按实际玩法提取最小 API、权限和验收场景，再核对当前契约。
 
+涉及界面时，先按[机器人 WebUI 设计指南](../../../kit/docs/guides/ui.md)规划页面骨架、焦点和状态，再按验收表验证。
+
 先查 [SDK 方法与权限](../../../kit/docs/sdk/api-reference.md) 再接入新能力。连接后读取 `device.getCapabilities()`，按公告的 `available`、`actions`、`options` 和 App 权限决定行为。超时或断线时保留结果未知。
 
 在 PC 上先开发、仿真和打包，再部署到机器人验证。浏览器预览检查页面；SDK 和机械臂调试优先使用 PC 仿真（MuJoCo）支持的场景。练习 SDK 调用时可用 `./r4 create apps/hello-robot --example hello-robot`，再用 `./r4 simulate apps/hello-robot` 在本机 MuJoCo 验证。

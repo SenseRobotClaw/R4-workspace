@@ -7,26 +7,24 @@ import sys
 import unittest
 
 KIT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(KIT / "tools"))
-import verify_device
-
-
 class RunbookTest(unittest.TestCase):
-    def test_documented_startup_matches_tool_including_touch_rotation(self):
-        class Device:
-            def shell(self, script):
-                self.script = script
-        device = Device()
-        verify_device.start_app(device, {"id": "motion-doc-smoke"}, 90)
+    def test_runbook_requires_approved_startup_and_explicit_adb_target(self):
         document = (KIT / "docs/run-motion-app.md").read_text()
-        command = re.search(r"adb -s SERIAL shell '(export QTWEBENGINE_DISABLE_SANDBOX=1\n.*?)'", document, re.S)
-        self.assertIsNotNone(command)
-        actual = command.group(1).replace("ROTATION", "90").replace("APP_ID", "motion-doc-smoke")
-        self.assertEqual(actual.strip(), device.script.strip())
+        startup = document.split("## 4. 启动一次并按会话验收", 1)[1].split("## 5.", 1)[0]
+        self.assertIn("平台团队为目标设备提供的独立启动入口", startup)
+        self.assertIn("/usr/share/web-apps/<app-id>", startup)
+        self.assertIn("当前启动步骤阻塞", startup)
+        self.assertNotIn("linuxfb:rotation=", document)
+        self.assertNotRegex(startup, r"\bexport\s")
+
         for path in (KIT / "docs/run-motion-app.md", KIT / "docs/reference/keys.md"):
-            commands = re.findall(r"^adb -s SERIAL (.+)$", path.read_text(), re.M)
-            self.assertTrue(commands)
-            self.assertFalse(any(command.startswith("exec-out") for command in commands))
+            commands = re.findall(r"^adb (.+)$", path.read_text(), re.M)
+            device_commands = [command for command in commands if command != "devices -l"]
+            self.assertTrue(device_commands, path)
+            for command in device_commands:
+                with self.subTest(path=path.name, command=command):
+                    self.assertTrue(command.startswith("-s SERIAL "))
+                    self.assertNotRegex(command, r"^\S+\s+\S+\s+exec-out\b")
 
     def test_documented_result_reader_ignores_banner_and_other_sessions(self):
         document = (KIT / "docs/logs.md").read_text()

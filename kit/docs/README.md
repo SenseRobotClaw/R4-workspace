@@ -12,6 +12,6 @@
 
 和 Coding Agent 协作时可直接描述目标与验收条件。见[协作规程](vibe-coding.md)。运行模式、术语和验收证据见[开发指南](reference/development-guide.md)。
 
-基础参考见[清单](reference/manifest.md)、[权限](reference/permissions.md)、[UI 和按键](guides/ui.md)、[离线资源](guides/assets.md)及[测试与验收](guides/testing.md)。
+基础参考见[清单](reference/manifest.md)、[权限](reference/permissions.md)、[机器人 WebUI 设计指南](guides/ui.md)、[离线资源](guides/assets.md)及[测试与验收](guides/testing.md)。
 
 维护者可查[案例与能力卡写作规范](reference/docs-style.md)。

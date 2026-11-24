@@ -2,4 +2,6 @@
 
 开发、排查和设备交付见 [R4 开发文档](../kit/docs/README.md)。
 
+第一次设计界面时，先读[机器人 WebUI 设计指南](../kit/docs/guides/ui.md)，核对布局、实体键和焦点验收。
+
 工作区更新见[发布说明](../bootstrap/README.md)。试点现场材料见[试点文档](../materials/pilot/README.md)。
