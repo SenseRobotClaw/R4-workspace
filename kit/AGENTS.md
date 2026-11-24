@@ -1,6 +1,6 @@
 # R4 套件 Agent 指南
 
-先读 [工作区 AGENTS.md](../AGENTS.md) 并使用其中的任务 Skills。核对 [SDK 契约](docs/sdk/api-reference.md)，以实际连接的能力公告、应用权限和返回值为准。
+先读 [工作区 AGENTS.md](../AGENTS.md) 并按[任务技能](../.agents/skills/README.md)选择入口。核对 [SDK 契约](docs/sdk/api-reference.md)，以实际连接的能力公告、应用权限和返回值为准。
 
 - 新建 App 可用 `./r4 app init`。编码前填好 `plan.md` 的完成判据和未知项，有 `agents.local.md` 时先核对本地上下文。使用 `./r4 test` 记录主机回归结果。
 - 用原生 JS 开发简单 App，复杂 App 用 TypeScript + Vite。所有生产资源要用本地相对路径。

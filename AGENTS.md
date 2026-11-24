@@ -13,6 +13,8 @@
 - App 迁移单独执行，保留用户源码、资源及 Git 工作树。按用户要求提交或推送。
 - 真机连接、安装、启动、动作及平台同步按交付流程分别核对授权和目标。
 
+更细的任务路径见 [R4 任务技能](.agents/skills/README.md)。
+
 ## 面向 Vibe Coding 用户
 
 - 首次协作或需要确认用户与 Agent 的分工时，先读 [Vibe Coding 协作规程](kit/docs/vibe-coding.md)。

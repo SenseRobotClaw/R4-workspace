@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 import unittest
 from urllib.parse import unquote, urlsplit
 
@@ -22,6 +24,7 @@ CAPABILITY_CARDS = [
 ]
 LINK_DOCUMENTS = [
     ROOT / "README.md",
+    ROOT / ".agents/skills/README.md",
     ROOT / "AGENTS.md",
     KIT / "README.md",
     KIT / "AGENTS.md",
@@ -78,6 +81,22 @@ class DocumentationLinksTest(unittest.TestCase):
         workspace_index = ROOT / "docs/README.md"
         self.assertIn(workspace_index, {target for _, target in local_links(ROOT / "README.md")})
         self.assertIn(docs / "README.md", {target for _, target in local_links(workspace_index)})
+
+    def test_task_skill_commands_exist(self):
+        cli = KIT / "tools/r4-app.py"
+        for name in ("create-ui-app", "create-camera-audio-app", "test-app", "publish-app", "motion-safety"):
+            skill = ROOT / ".agents/skills" / name / "SKILL.md"
+            text = skill.read_text(encoding="utf-8")
+            commands = set(re.findall(r"`\./r4 ([a-z-]+(?: init)?) [^`]+`", text))
+            if name == "motion-safety":
+                self.assertTrue((KIT / "tests/js/motion.test.cjs").is_file())
+                continue
+            self.assertTrue(commands, name)
+            for command in sorted(commands):
+                with self.subTest(skill=name, command=command):
+                    result = subprocess.run([sys.executable, "-B", str(cli), *command.split(), "--help"],
+                                            capture_output=True, text=True, timeout=10)
+                    self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_method_index_matches_locked_catalog(self):
         catalog = json.loads((KIT / "sdk/capabilities.json").read_text(encoding="utf-8"))
