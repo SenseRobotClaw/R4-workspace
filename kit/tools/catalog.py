@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 from zipfile import BadZipFile, ZipFile
@@ -70,7 +71,18 @@ def publish(directory, package, app, dependencies, key):
             zipfile.writestr("manifest.json.sig", signature)
             zipfile.writestr("app.ipk", payload)
         destination = directory / f"{app['id']}@{app['version']}.zip"
-        os.link(staged, destination)
+        try:
+            output = destination.open("xb")
+        except FileExistsError as error:
+            raise ValueError(f"目录版本已存在，拒绝覆盖: {destination}") from error
+        try:
+            with output, staged.open("rb") as source:
+                shutil.copyfileobj(source, output)
+                output.flush()
+                os.fsync(output.fileno())
+        except BaseException:
+            destination.unlink()
+            raise
     return destination
 
 
@@ -122,7 +134,13 @@ def install(identifier, directory, target, allowed_signers, signer):
     receipt = {**manifest, "mode": "file-simulation", "deviceVerified": False}
     state_path = target / "device-state.json"
     lock = target / ".r4-install.lock"
-    lock.mkdir()
+    try:
+        lock.mkdir()
+    except FileExistsError as error:
+        raise ValueError(
+            f"模拟安装锁已存在: {lock}。确认所有主机的安装进程已结束后，"
+            "仅用 rmdir 移除遗留的空锁目录再重试"
+        ) from error
     try:
         if state_path.exists() or state_path.is_symlink():
             require(state_path.is_file() and not state_path.is_symlink()

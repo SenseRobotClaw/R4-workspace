@@ -8,10 +8,12 @@ import sys
 import tempfile
 from threading import Thread
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 KIT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KIT / "tools"))
+from catalog import publish
 from mock_device import METHODS, MockDevice
 from sdk_http import RpcError, serve_app
 
@@ -95,6 +97,26 @@ class CatalogTest(unittest.TestCase):
             result = cli("publish", "timer", "--catalog", "catalog", "--key", str(key))
             self.assertEqual(result.returncode, 0, result.stderr)
             bundle = Path(result.stdout.strip())
+            original = bundle.read_bytes()
+            with ZipFile(bundle) as archive:
+                package = root / "app.ipk"
+                package.write_bytes(archive.read("app.ipk"))
+                manifest = json.loads(archive.read("manifest.json"))
+
+            def fail_copy(_source, destination):
+                destination.write(b"partial")
+                raise OSError("interrupted copy")
+
+            with patch("catalog.shutil.copyfileobj", side_effect=fail_copy):
+                with self.assertRaisesRegex(OSError, "interrupted copy"):
+                    publish(root / "write-failure", package, {"id": "timer", "version": "0.1.0",
+                                                             "permissions": manifest["permissions"]},
+                            manifest["dependencies"], key)
+            self.assertFalse((root / "write-failure/timer@0.1.0.zip").exists())
+            repeated = cli("publish", "timer", "--catalog", "catalog", "--key", str(key))
+            self.assertNotEqual(repeated.returncode, 0)
+            self.assertIn("拒绝覆盖", repeated.stderr)
+            self.assertEqual(bundle.read_bytes(), original)
             args = ("install", "timer@0.1.0", "--dev", "--catalog", "catalog", "--allowed-signers",
                     str(trust), "--signer", "fixture", "--target")
             blocked = root / "blocked"
@@ -103,6 +125,16 @@ class CatalogTest(unittest.TestCase):
             rejected = cli(*args, "blocked")
             self.assertIn("忙碌", rejected.stderr)
             self.assertFalse((blocked / "timer@0.1.0").exists())
+            target = root / "target"
+            target.mkdir()
+            lock = target / ".r4-install.lock"
+            lock.mkdir()
+            locked = cli(*args, "target")
+            self.assertNotEqual(locked.returncode, 0)
+            self.assertIn("rmdir", locked.stderr)
+            self.assertTrue(lock.is_dir())
+            self.assertFalse((target / "timer@0.1.0").exists())
+            lock.rmdir()
             result = cli(*args, "target")
             self.assertEqual(result.returncode, 0, result.stderr)
             receipt = json.loads(result.stdout)
