@@ -128,6 +128,8 @@ def create(args):
             shared = KIT / "examples/shared"
             shutil.copyfile(shared / "capability-probe.js", project / "capability-probe.js")
             shutil.copytree(shared / "tests", project / "tests")
+        if not args.example:
+            shutil.copytree(KIT / "templates/project-docs/tests", project / "tests")
         if not args.no_git:
             subprocess.run(["git", "init", "--quiet", "--initial-branch=main", str(project)], check=True)
         if destination.exists() or destination.is_symlink():
@@ -364,6 +366,14 @@ def execute(args, run_log=None):
         if args.command == "preview":
             run_log.step("preview")
             preview(source, stage, args.port, app["entry"], run_log)
+        elif args.command == "test":
+            from verify_docs import check_scripts, run_tests
+            check_scripts(stage, app, project_config(source))
+            count = run_tests(source)
+            if not count:
+                raise ValueError("没有找到 tests/ 下的 Node 回归测试；参见 kit/docs/guides/testing.md")
+            print(json.dumps({"status": "passed", "appId": app["id"], "version": app["version"],
+                              "mode": "host", "tests": count, "deviceVerified": False}))
         elif args.command == "check":
             print(f"检查通过: {app['id']} {app['version']}")
         else:
@@ -385,7 +395,7 @@ def main():
     commands.add_parser("typegen", help="从锁定契约生成开发类型").add_argument("--check", action="store_true")
     sync = commands.add_parser("sync-sdk", help="刷新 App 内的 SDK 文件")
     sync.add_argument("app", type=Path)
-    for name in ("preview", "check", "package"):
+    for name in ("preview", "check", "test", "package"):
         command = commands.add_parser(name)
         command.add_argument("app", type=Path, help="独立 App 目录")
         if name == "preview":
