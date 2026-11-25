@@ -16,7 +16,7 @@ description: 检查、打包和部署 R4 App；需要桌面长期保留时处理
 
 执行 Git 操作前在 App 目录运行 `git rev-parse --show-toplevel` 和 `git status --short`，保留已有修改。按用户授权提交或推送。
 
-需要设备时，按[部署入口](../../../kit/docs/platform-deployment.md)核对指定设备和批准的适配器。兼容设备直接按授权部署。工具返回 `update-required` 时，Agent 自行核对组件和兼容组合。需要新授权时，用“更新机器人运行组件，屏幕会短暂停止”等实物影响说明；用户确认后再传回 `approval` 执行签名平台同步及部署，不让用户选择底层版本。按[设备交付与验收](../../../materials/pilot/README.md)记录实际结果。
+需要设备时，按[部署入口](../../../kit/docs/platform-deployment.md)核对指定设备和批准的适配器。兼容设备直接按授权部署。工具返回 `update-required` 时，Agent 自行核对组件和兼容组合。需要新授权时，用“更新机器人运行组件，屏幕会短暂停止”等实物影响说明；用户确认后再传回 `approval` 执行签名平台同步及部署，不让用户选择底层版本。按[设备交付与验收](../../../kit/docs/delivery/site-acceptance.md)记录实际结果。
 
 真机只读验收使用 `./r4 deploy --verify`，一次完成检查、安装、等待 App 结果和恢复桌面。启动前核对 App 版本会发送 `R4_TASK_RESULT`，流程收到后立即报告，结束时交付两段耗时和诊断路径。
 

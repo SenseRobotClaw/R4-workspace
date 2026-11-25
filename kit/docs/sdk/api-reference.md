@@ -35,7 +35,7 @@
 
 1. 在[能力目录](../../sdk/capabilities.json)中按全名查方法。插件条目给出权限、能力名、契约版本及已定义选项。设备和屏幕等 Runtime 接口的权限同时查对应模板清单及平台说明。
 2. 用[类型声明](../../sdk/sdk-generated.d.ts)和上表的调用点核对参数与结果。通用 JSON 类型的字段语义继续查该版平台提供的接口契约。没有生成字段参考的域，按能力卡理解调用方式，用实际设备回执核对支持范围和结果。用[平台锁](../../platform.lock.json)核对 Runtime 与插件实现版本。
-3. 分开记录模拟和现场结果。播放提交、取放回执、相机画面和最终棋面各自使用对应的完成判据。[SDK 核心概念](core-concepts.md) · [现场验收表](../../../materials/pilot/r4-sdk-customer-site-acceptance.md)
+3. 分开记录模拟和现场结果。播放提交、取放回执、相机画面和最终棋面各自使用对应的完成判据。[SDK 核心概念](core-concepts.md) · [现场验收表](../delivery/site-acceptance.md)
 
 按能力找接入说明，见 [SDK 能力索引](README.md#能力卡)。
 
