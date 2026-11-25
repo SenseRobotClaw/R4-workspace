@@ -90,8 +90,7 @@ test('device recovers native empty pick once and accepts confirmed service recov
   vm.runInNewContext(fs.readFileSync(require.resolve('../device-board.js'), 'utf8'), {window});
   const cap = (method, options) => ({available: true, actions: [method], options});
   const info = {capabilities: [
-    cap('vision.observeLetters', {handDetectionAvailable: true, pageSize: 4,
-      cameras: ['board-left'], letterRegions: ['full-frame'], handRegions: ['full-frame']}),
+    cap('vision.observeLetters', {pageSize: 4, cameras: ['board-left'], letterRegions: ['full-frame']}),
     cap('vision.getObservationPage'),
     cap('arm.transferPiece', {frames: ['arm-world'], regions: ['board-interior']}),
     cap('arm.getStatus'), cap('arm.home'),

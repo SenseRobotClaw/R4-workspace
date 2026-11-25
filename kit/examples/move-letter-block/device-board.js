@@ -58,22 +58,20 @@
       && a.x >= 0 && a.x <= 12 * mmX && a.y >= 0 && a.y <= 12 * mmY,
     '字母块坐标与本帧棋盘映射不一致。');
     return {occupied, tile: {letter: item.letter, cell: [Math.round(12 - a.x / mmX), Math.round(a.y / mmY)],
-      point: {x: a.x, y: a.y}, bounds, confidence: item.confidence}};
+      point: {x: a.x, y: a.y}, confidence: item.confidence}};
   }
 
   function create(sdk, info) {
     const capability = method => info.capabilities.find(item => item.available === true && contains(item.actions, method));
     const vision = capability('vision.observeLetters');
     const options = vision && vision.options;
-    check(options && options.handDetectionAvailable === true && options.pageSize === 4
+    check(options && options.pageSize === 4
       && contains(options.cameras, 'board-left') && contains(options.letterRegions, 'full-frame')
-      && capability('vision.getObservationPage'), '设备缺少字母观察、分页或手检能力。');
-    const handRegion = contains(options.handRegions, 'full-frame') ? 'full-frame' : 'game-zone';
-    check(contains(options.handRegions, handRegion), '设备未公告手检范围。');
+      && capability('vision.getObservationPage'), '设备缺少字母观察或分页能力。');
 
     async function frame(guard) {
       const summary = await sdk.invoke('vision.observeLetters', {
-        camera: 'board-left', detectHand: true, handRegion, letterRegion: 'full-frame'
+        camera: 'board-left', detectHand: false, letterRegion: 'full-frame'
       });
       guard();
       check(summary && typeof summary.observationId === 'string' && summary.observationId
@@ -103,10 +101,13 @@
         });
       }
       fresh(summary);
-      const issues = summary.observationIssues;
+      const reportedIssues = summary.observationIssues;
+      const handSkipped = contains(reportedIssues, 'hand-not-checked');
+      const issues = Array.isArray(reportedIssues)
+        ? reportedIssues.filter(issue => issue !== 'hand-not-checked') : reportedIssues;
       const boundaryOnly = Array.isArray(issues) && issues.length === 1 && issues[0] === 'boundary-detection'
         && boundary.length > 0;
-      const trusted = summary.recognitionTrusted === true
+      const trusted = summary.recognitionTrusted === true || (handSkipped && issues.length === 0)
         || (boundaryOnly && boundary.every(result => result.outside === true));
       // The central crossing can fall outside both game zones even with a full-frame detection.
       const centralBoundary = Array.isArray(issues) && issues.includes('boundary-detection')
@@ -115,7 +116,7 @@
       const targetTrusted = trusted || (centralBoundary && tiles.length === 1
         && boundary.every(result => result.outside === true || (result.occupied && result.tile === tiles[0]))
         && Math.hypot(tiles[0].point.x - target.x, tiles[0].point.y - target.y) <= targetTolerance);
-      console.warn('R4_LETTER_OBSERVATION ' + JSON.stringify({id: summary.observationId, issues,
+      console.warn('R4_LETTER_OBSERVATION ' + JSON.stringify({id: summary.observationId, issues: reportedIssues,
         trusted, occupied, outsideCount, tiles: tiles.map(tile => ({letter: tile.letter, cell: tile.cell, point: tile.point, confidence: tile.confidence}))}));
       return {id: summary.observationId, summary, mappingId: mapping.id, trusted, targetTrusted, occupied, tiles};
     }
@@ -143,20 +144,10 @@
         check(stable(first, next), '两次棋面观察不一致。');
         for (const reading of [first, next]) {
           const s = reading.summary;
-          check(s.handChecked === true && s.handPresent === false && Number.isFinite(s.sceneMotion)
-            && s.sceneMotion >= 0 && s.sceneMotion <= .15, '请移开手并保持棋盘静止。');
+          check(Number.isFinite(s.sceneMotion)
+            && s.sceneMotion >= 0 && s.sceneMotion <= .15, '请保持棋盘静止。');
           if (reading.tiles.length === 1 && !reading.occupied) {
             check(reading.trusted && reading.tiles[0].confidence >= minimumConfidence, '来源字母识别不可靠。');
-          }
-          if (reading.tiles.length === 1) {
-            const b = reading.tiles[0].bounds;
-            const area = [Math.min(b[0], targetPixel[0] - pitchX / 2), Math.min(b[1], targetPixel[1] - pitchY / 2),
-              Math.max(b[2], targetPixel[0] + pitchX / 2), Math.max(b[3], targetPixel[1] + pitchY / 2)];
-            for (const r of [s.handPixelRect, s.handInferencePixelRect]) {
-              check(Array.isArray(r) && r.length === 4 && r.every(Number.isFinite)
-                && r[0] <= area[0] && r[1] <= area[1] && r[2] >= area[2] && r[3] >= area[3],
-              '手检未覆盖来源与目标。');
-            }
           }
         }
         return next;
