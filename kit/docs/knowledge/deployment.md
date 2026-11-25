@@ -33,3 +33,19 @@
 **用户配合：** 无法自动验证实体键时，请用户“按一次返回，告诉我是否回到桌面”。不问用户如何配置 Launcher。
 
 **依据与限制：** [设备交付与验收](../../../materials/pilot/README.md)、[SDK 运行边界](../sdk/README.md#运行与恢复边界)。棋盘 A 案例没有完成这一层验收。
+
+## DEP-003
+
+**现象：** 独立会话按 Home/Back 不退出，或按 Back 没有回到桌面。
+
+**适用：** Device Local 独立启动、Launcher 登记、返回键语义。
+
+**Agent 自查：** 先确认当前会话是从 Launcher 卡片打开的子页，还是独立启动。再查 Runtime 的 `input.key` / `input.route`，以及 App 请求返回时的 `showLauncher()` 回执。需要验证卡片或重启保留时，再核对 Launcher 登记。登记只说明卡片配置，能否返回还取决于当前会话。
+
+**修复与继续：** 按[键参考](../reference/keys.md#键与输入参考)处理返回，按 [Launcher 持久交付](../launcher-delivery.md)验证卡片、子页返回和重启保留。`showLauncher()` 返回 `false` 时保持页面可见，并提示未返回。番茄钟按 Back 先关闭到点提示、再重置计时、空闲时请求返回。这是该 App 的交互策略。
+
+**完成验证：** 登记后从卡片打开、用实体键返回桌面，正常重启后仍可打开；未登记时明确记为专项验证，不写成桌面交付完成。
+
+**用户配合：** 无法自动观察返回时，请用户按一次返回并说明是否回到桌面。
+
+**依据与限制：** [Launcher 持久交付](../launcher-delivery.md)、[部署入口](../platform-deployment.md)。独立调试成功不等于桌面交付。

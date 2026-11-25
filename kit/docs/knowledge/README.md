@@ -18,8 +18,14 @@
 | Agent 声称平台缺接口 | [SDK SDK-002](sdk-device.md#sdk-002) |
 | 下载后不能运行、预览打不开 | [App APP-001](app-runtime.md#app-001) |
 | 测试通过，页面却失败 | [App APP-002](app-runtime.md#app-002) |
+| 真机实体键没反应 | [App APP-003](app-runtime.md#app-003) |
+| 到点或播放声音时页面退出 | [App APP-004](app-runtime.md#app-004) |
+| 设备截图后 Runtime 退出 | [App APP-005](app-runtime.md#app-005) |
+| 5 寸屏字太小或提示被挤出 | [App APP-006](app-runtime.md#app-006) |
+| 页面正常，检查却报失败 | [App APP-007](app-runtime.md#app-007) |
 | 电脑上修改了，机器人没变化 | [部署 DEP-001](deployment.md#dep-001) |
 | 安装后桌面找不到 App | [部署 DEP-002](deployment.md#dep-002) |
+| 独立会话 Home/Back 不退出 | [部署 DEP-003](deployment.md#dep-003) |
 | 提示完成，实物却不对 | [验证 VAL-001](verification-performance.md#val-001) |
 | 调试太慢、一直等 | [性能 VAL-002](verification-performance.md#val-002) |
 

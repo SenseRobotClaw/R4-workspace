@@ -25,7 +25,7 @@
 
 ## verify-docs 的范围
 
-命令只发现 tests/ 下的 *.test.cjs、*.test.mjs 和 *.test.js；自定义 npm 测试命令另按项目要求执行。命令运行本 App 的 Node 测试，比较实际 TAP 总数与当前摘要；检查交付 HTML 的脚本都在 include 中、版本声明、IPK 摘要及包内文件与本次运行内容一致。构建型 App 要先生产构建。历史记录不被强制更新为当前版本或当前测试数。
+命令只发现 tests/ 下的 *.test.cjs、*.test.mjs 和 *.test.js；自定义 npm 测试命令另按项目要求执行。命令运行本 App 的 Node 测试，比较实际 TAP 总数与当前摘要；检查交付 HTML 的脚本都在 include 中、版本声明、IPK 摘要及包内文件与本次运行内容一致。构建型 App 要先生产构建。历史记录不被强制更新为当前版本或当前测试数。设备检查失败先区分 App 行为与脚本断言，见 [APP-007](../knowledge/app-runtime.md#app-007)。
 
 Markdown 中显式的本地 IPK 链接和 SHA-256 声明也必须与当前摘要一致。历史 validation.md 的旧包引用不强制与当前包对齐；完整旧包留存另按发行归档核对，校验不宣称历史包都仍可取得。
 
