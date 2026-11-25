@@ -3,28 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>番茄钟</title>
   <link rel="icon" href="./favicon.svg">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main>
-    <h1>番茄钟</h1>
-    <div class="controls" aria-label="计时模式">
-      <button id="focus" type="button" aria-pressed="true">专注 · 25 分钟</button>
-      <button id="break" type="button" aria-pressed="false">休息 · 5 分钟</button>
-    </div>
-    <time id="clock" aria-label="剩余时间">25:00</time>
-    <div class="controls">
-      <button id="toggle" type="button">开始</button>
-      <button id="reset" type="button">重置</button>
-    </div>
-    <p id="status" role="status"></p>
+  <main class="shell">
+    <section class="clock-panel" aria-label="倒计时表盘">
+        <svg id="dial" class="clock" viewBox="0 0 400 400" width="520" height="520" role="img"
+             aria-label="倒计时与剩余进度">
+          <circle class="clock-bezel" cx="200" cy="200" r="188"></circle>
+          <circle class="clock-face" cx="200" cy="200" r="168"></circle>
+          <circle id="progress-ring" class="progress-ring" cx="200" cy="200" r="176"
+                  transform="rotate(-90 200 200)"></circle>
+          <g id="clock-marks" aria-hidden="true"></g>
+          <g id="clock-hand" class="clock-hand" transform="rotate(0 200 200)" aria-hidden="true">
+            <line class="hand-main" x1="200" y1="200" x2="200" y2="92"></line>
+            <line class="hand-tail" x1="200" y1="200" x2="200" y2="226"></line>
+          </g>
+          <g id="second-hand" class="second-hand" transform="rotate(0 200 200)" aria-hidden="true">
+            <line class="second-main" x1="200" y1="200" x2="200" y2="86"></line>
+            <line class="second-tail" x1="200" y1="200" x2="200" y2="214"></line>
+          </g>
+          <circle class="clock-hub" cx="200" cy="200" r="10"></circle>
+        </svg>
+    </section>
+    <section class="control-panel">
+      <header><h1>番茄钟</h1><p class="lede">选好时长，专注这一段。</p></header>
+      <div class="readout">
+        <time id="clock" aria-label="剩余时间">25:00</time>
+        <p id="status" role="status">准备开始</p>
+      </div>
+      <div id="presets" class="controls" aria-label="可选时长"></div>
+      <div class="controls">
+        <button id="toggle" type="button">开始</button>
+        <button id="reset" type="button">重置</button>
+      </div>
+    </section>
   </main>
+  <footer id="key-hint" class="key-hint">← → 选时长 · OK 开始 · Back 结束</footer>
   <script src="./sdk.js"></script>
   <script src="./app-lifecycle.js"></script>
-  <script src="./app-shell.js"></script>
   <script src="./timer.js"></script>
+  <script src="./controls.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
