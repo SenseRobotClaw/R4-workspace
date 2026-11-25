@@ -1,5 +1,7 @@
 # R4 开发文档
 
+按开发目标查[参考 Demo 分类与首批任务](reference-demo-plan.md)。
+
 | 当前任务 | 下一篇 |
 | --- | --- |
 | 第一次创建和预览 App | [快速开始](getting-started/README.md)、[English Quickstart](getting-started/quickstart-en.md) |

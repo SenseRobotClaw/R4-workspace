@@ -13,7 +13,7 @@ uv run --no-project --python 3.12 python bootstrap/workspace.py status
 uv run --no-project --python 3.12 python bootstrap/workspace.py update v0.1.0
 ```
 
-更新器从 `origin` 获取指定签名 Tag，验证签名和源、目标树后快进。若工作区有已跟踪文件的本地改动、分支不能快进、同名 Tag 不一致，或任一版本跟踪了 `apps/`、`references/`、`output/`、`.r4/` 下的路径，则停止。成功后继续使用同一 `kit/`。工作区更新和设备平台同步分别授权。
+更新器从 `origin` 获取指定签名 Tag，验证签名和源、目标树后快进。若工作区有已跟踪文件的本地改动、分支不能快进、同名 Tag 不一致，或任一版本跟踪了 `apps/`、`kit/examples/local/`、`output/`、`.r4/` 或旧版 `references/` 参考目录下的路径，则停止。成功后继续使用同一 `kit/`。工作区更新和设备平台同步分别授权。
 
 工作区 ZIP 适用于离线交付。要升级 ZIP 分发的工作区，在新目录解压新版，将用户 App 通过各自 Git 仓库检出或移动到新工作区。
 

@@ -16,6 +16,13 @@
 
 更细的任务路径见 [R4 任务技能](.agents/skills/README.md)。
 
+## 创建 App 前先选示例
+
+- 从用户的描述提取主流程、输入方式和需要的设备能力。先查[示例索引](kit/examples/README.md)，再创建 App。
+- 推荐一个当前可创建的主示例。用一句话告诉用户选择理由、第一个要改的文件或参数，以及第一项 PC 验收。主流程需要多个能力时，选一个起点，再用其他示例或能力卡补齐。
+- 没有合适示例时，选原生 JS 或 TypeScript + Vite 模板，按需参考案例。规划中的 Demo 只作路线参考。只有不同理解会改变实现时才澄清，例如是在屏幕上选字，还是识别棋盘上的实体字母。
+- 按 [develop Skill](.agents/skills/develop/SKILL.md) 在 `apps/<app-id>/` 创建独立项目，保留套件示例。已有 App 优先在其自己的 Git 项目中复用相关做法。
+
 ## 面向 Vibe Coding 用户
 
 - 首次协作或需要确认用户与 Agent 的分工时，先读 [Vibe Coding 协作规程](kit/docs/vibe-coding.md)。

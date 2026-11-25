@@ -53,9 +53,9 @@ class WorkspaceUpdateTest(unittest.TestCase):
         self.design.write_text("unstaged design\n")
         (self.app / "board.svg").write_bytes(b"<svg/>\n")
         self.before = self.snapshot()
-        for directory in ("references", "output", ".r4"):
+        for directory in ("references", "kit/examples/local", "output", ".r4"):
             path = self.workspace / directory
-            path.mkdir()
+            path.mkdir(parents=True)
             (path / "user-file").write_text(directory)
 
     def run_cmd(self, *arguments, ok=True):
@@ -91,7 +91,7 @@ class WorkspaceUpdateTest(unittest.TestCase):
         self.assertIn("v1.1.0", self.workspace_command("status"))
         self.assertEqual(self.snapshot(), self.before)
         self.assertFalse((self.workspace / ".r4/kits").exists())
-        for directory in ("references", "output", ".r4"):
+        for directory in ("references", "kit/examples/local", "output", ".r4"):
             self.assertEqual((self.workspace / directory / "user-file").read_text(), directory)
         output = self.root / "offline"
         self.workspace_command("archive", "v1.1.0", "--output", str(output))

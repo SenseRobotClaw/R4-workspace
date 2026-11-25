@@ -1,14 +1,33 @@
 # R4 示例
 
-| 示例 | 从工作区创建 | 验证边界 |
+创建 App 前，先按用户要完成的主流程选择起点。用下表确定一个主示例，记录首个修改点及 PC 验收步骤。需要组合能力时，再查[端到端案例](../docs/case-studies/README.md)和 [SDK 能力索引](../docs/sdk/README.md)。
+
+## 可直接创建的示例
+
+从工作区根目录运行 `./r4 app init apps/<新-app-id> --template js --example <示例名>`。它会复制示例、生成 `plan.md`、`agents.local.md` 和独立 Git 项目。修改在新 App 内进行；只想要快速可运行副本时可用 `./r4 create`，但不生成计划和本地上下文。
+
+| 用户目标 | 示例名 | 第一处修改 | PC 验收 |
+| --- | --- | --- | --- |
+| 开始、暂停和重置离线计时 | [`pomodoro`](pomodoro/) | 在 `app.js` 调整专注时长。 | 用 `dev` 预览，开始、暂停、继续并重置。 |
+| 移动一枚棋子并复核 | [`move-and-verify`](move-and-verify/) | 修改 `task-config.js` 的 `to`。 | 用 `preview` 打开二维棋盘。空目标格时确认起点清空、目标格有棋子；预占目标格时确认拒绝且棋面不变。 |
+| 检查设备能力，触发一次安全回零练习 | [`hello-robot`](hello-robot/README.md) | 在 `index.html` 修改操作提示。 | 用 `simulate` 启动 MuJoCo，点击「执行回零」，确认显示完成。 |
+| 读取并显示一张预览帧 | [`camera-single-frame`](camera-single-frame/DEMO.md) | 在 `style.css` 调整预览区域。 | 用 `preview` 分别打开 `?fixture=frame` 和 `?fixture=unavailable`。点击按钮确认测试图可见，缺能力时提示且无图。 |
+| 查询相机状态 | [`camera-status`](camera-status/) | 在 `actions.js` 改查询按钮文案。 | 用 `mock` 打开页面，点击查询并核对状态回执。 |
+| 发送一次语音播报 | [`speech-sample`](speech-sample/) | 修改 `actions.js` 的 `text`。 | 用 `mock` 验证回执，再用 `mock --fail tts.speak:TIMEOUT` 验证超时提示。 |
+| 读取私有记录、设备版本或棋种 | [`device-readouts`](device-readouts/) | 在 `actions.js` 调整要显示的查询入口。 | 用 `mock` 点击保留的查询，核对结果来自对应方法。 |
+
+命令中的 `dev`、`preview`、`simulate`、`mock` 和 `test` 都接收 App 路径，例如 `./r4 test apps/<新-app-id>`。修改运行文件后重启预览。浏览器、测试桩和 MuJoCo 的结果按各自模式记录。真实相机帧、设备释放、实体按键和实际出声需单独验收。
+
+## 规划中的 Demo
+
+下列条目当前没有对应的 `--example` 值。先用可用示例或空白模板搭主流程。
+
+| 用户目标 | 规划中的最小流程 | 当前可用参考 |
 | --- | --- | --- |
-| [番茄钟](pomodoro/) | `./r4 create apps/pomodoro --example pomodoro` | 计时、暂停、继续、重置；零设备权限。 |
-| [移棋并复核](move-and-verify/) | `./r4 create apps/my-board-app --example move-and-verify` | 浏览器棋盘、占用拒绝和落格复核。 |
-| [Hello Robot](hello-robot/README.md) | `./r4 create apps/hello-robot --example hello-robot` | SDK 能力发现、动作回执和 MuJoCo 回零。 |
-| [相机状态](camera-status/) | `./r4 create apps/camera-status --example camera-status` | Mock 返回相机状态；不采集图像或创建相机会话。 |
-| [语音播报](speech-sample/) | `./r4 create apps/speech-sample --example speech-sample` | Mock 返回播报回执；实际听感需现场确认。 |
-| [设备信息](device-readouts/) | `./r4 create apps/device-readouts --example device-readouts` | 私有记录、设备版本和棋种回执。 |
+| 逐字拼出一个词 | 一个词、一次提交、一次反馈 | 原生 JS 模板和 [Word Games 案例](../docs/case-studies/word-games.md)。 |
+| 做一个方块游戏 | 单局、落块、消行、暂停 | 原生 JS 模板和[离线小游戏案例](../docs/case-studies/offline-mini-games.md)。 |
+| 做单次观察、随包音频与进度，或单题摆放 | 每个 Demo 完成一个可验证的能力链路 | [Demo 计划](../docs/reference-demo-plan.md)中的来源与验收条件。 |
 
-创建后运行 `./r4 test apps/<示例>`，需要页面时运行 `./r4 dev apps/<示例>`。也可直接运行 `./r4 test kit/examples/<示例>`。创建命令复制该示例目录及套件 SDK。
+可选的完整上游源码放在 `kit/examples/local/`，各自保留 Git 仓库。
 
-完整截图、运行模式和未验证边界见[App 示例画廊](../docs/gallery.md)。
+完整截图、运行模式和未验证边界见[App 示例画廊](../docs/gallery.md)。相机单帧示例暂无画廊截图，验证步骤见其 Demo 指南。

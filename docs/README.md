@@ -8,6 +8,8 @@
 
 设计与改进路线图：[Reachy Mini 对标设计](design/reachy-mini-alignment.md)。
 
+参考 Demo 分类与首批任务：[reference-demo-plan.md](../kit/docs/reference-demo-plan.md)。
+
 ## 文档站与贡献
 
 用 `uv run --with-requirements docs/requirements.txt mkdocs build --site-dir /tmp/r4-docs-site` 构建站点。把路径换成你的站点输出目录。文档站同时提供引用源码的纯文本版本。

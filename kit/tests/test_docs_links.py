@@ -56,7 +56,7 @@ class DocumentationLinksTest(unittest.TestCase):
             if not path.is_file():
                 continue
             for raw, resolved in local_links(path):
-                if resolved.is_relative_to(ROOT / "apps") or resolved.is_relative_to(ROOT / "references"):
+                if any(resolved.is_relative_to(base) for base in (ROOT / "apps", ROOT / "references", KIT / "examples/local")):
                     if path.is_relative_to(KIT / "docs"):
                         broken.append(f"{path.relative_to(ROOT)} -> {raw}（非随套件交付路径）")
                         continue

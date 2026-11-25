@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>相机单帧预览</title>
+  <link rel="icon" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <h1>相机单帧预览</h1>
+    <p id="status" role="status">准备中</p>
+    <img id="frame" alt="本次读取的相机预览帧" hidden>
+    <button id="read" type="button">读取一帧</button>
+    <p>OK / Enter 读取一帧</p>
+  </main>
+  <script src="./sdk.js"></script>
+  <script src="./app-lifecycle.js"></script>
+  <script src="./preview.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

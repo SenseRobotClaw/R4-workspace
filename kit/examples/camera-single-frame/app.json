@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "camera-single-frame",
+  "name": "相机单帧预览",
+  "version": "0.1.0",
+  "minRuntimeVersion": "0.3.0",
+  "entry": "index.html",
+  "display": {"orientation": "landscape", "fullscreen": true},
+  "permissions": ["device.read", "camera.read", "camera.control", "input.keys"],
+  "network": {"mode": "deny"}
+}

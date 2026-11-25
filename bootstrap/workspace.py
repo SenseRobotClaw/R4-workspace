@@ -44,7 +44,9 @@ def check_tree(revision):
         if item:
             metadata, path = item.split("\t", 1)
             root_path = path.split("/", 1)[0].rstrip(". ").casefold()
-            require(root_path not in PROTECTED, f"工作区版本跟踪了受保护路径 {path}")
+            components = [part.rstrip(". ").casefold() for part in path.split("/")]
+            local_example = components[:3] == ["kit", "examples", "local"]
+            require(root_path not in PROTECTED and not local_example, f"工作区版本跟踪了受保护路径 {path}")
             require(not metadata.startswith("160000 "), f"工作区发行不能包含 Git submodule {path}")
 
 

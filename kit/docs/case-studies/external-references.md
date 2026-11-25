@@ -7,4 +7,4 @@
 | TypeScript + Vite 工程化 | `robot-bots-demo`、`word-games` | Word Games 案例覆盖业务与部分适配；Ports/Adapter 分层和测试结构尚未单独成文 |
 | 最小动作与能力体检 | [Hello Robot](../../examples/hello-robot/README.md) | 套件自带 MuJoCo 示例；`web-apps` 的 `hello-demo` 是更完整的内部参考 |
 
-源码路径相对于案例标明的参考仓。`references/` 是本机参考目录，不随套件分发；没有源码时按案例或能力卡的 API、权限和验收条件实现。开发套件按需取得完整参考项目。
+源码路径相对于案例标明的参考仓。`kit/examples/local/` 存放本机取得的完整上游源码，随套件交付的精简示例见[示例索引](../../examples/README.md)；没有源码时按案例或能力卡的 API、权限和验收条件实现。开发套件按需取得完整参考项目。

@@ -255,7 +255,7 @@ r4 publish apps/pomodoro --catalog <私有目录>
 不修改：
 
 - `kit/sdk/generated/`、`platform.lock.json`、`snapshot.json`。
-- `apps/` 下的用户 App、`references/`、`output/`、`.r4/`。
+- `apps/` 下的用户 App、`kit/examples/local/`、`output/`、`.r4/`。
 - 设备插件契约、固件、标定。
 
 ## 7. 验收与指标

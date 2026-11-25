@@ -16,7 +16,7 @@
 
 打开 [START-HERE.html](START-HERE.html)，把目标交给 Agent，或按[快速开始](kit/docs/getting-started/README.md)创建和预览 App。
 
-工作区文档入口见 [R4 Workspace 文档](docs/README.md)。工作区更新和离线分发见[发布说明](bootstrap/README.md)。
+工作区文档入口见 [R4 Workspace 文档](docs/README.md)。按开发目标选 Demo，见[参考 Demo 分类与首批任务](kit/docs/reference-demo-plan.md)。工作区更新和离线分发见[发布说明](bootstrap/README.md)。
 
 ## 文档与重复运行检查
 

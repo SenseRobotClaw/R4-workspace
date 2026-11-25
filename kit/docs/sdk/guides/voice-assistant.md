@@ -8,7 +8,7 @@
 
 语音识别、意图匹配和语音播报由平台语音助手负责。App 只声明可接收的指令、注册处理函数，并用 `say` 返回要播报的文字。App 不直接调用 TTS，也不把完整答案塞进 `say`。
 
-本文来自参考 App `references/pingci` 的 `assistant.json`、`assistant-client.js`、`voice-assistant.ts` 和 `wordgames.hint`。这是**宿主协议**，不是 193 个插件方法中的一项；接入前必须确认当前平台提供 `AssistantClient`。
+本文来自参考 App `kit/examples/local/pingci` 的 `assistant.json`、`assistant-client.js`、`voice-assistant.ts` 和 `wordgames.hint`。这是**宿主协议**，不是 193 个插件方法中的一项；接入前必须确认当前平台提供 `AssistantClient`。
 
 ## 1. 文件与加载顺序
 

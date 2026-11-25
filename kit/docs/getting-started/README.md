@@ -2,12 +2,24 @@
 
 先完成[主机准备](../../../.agents/skills/setup/SKILL.md)。
 
+## 按用户目标选起点
+
+创建前先查[示例索引](../../examples/README.md)。选最接近主流程的一个示例。组合需求先搭主流程，再参考相关能力卡。
+
+| 用户目标 | 当前可创建的示例 | 第一处修改 | PC 先验收什么 |
+| --- | --- | --- | --- |
+| 按 OK 显示一张相机画面 | `camera-single-frame` | 在 `style.css` 调整预览区域 | 用浏览器分别检查 `?fixture=frame` 显示测试图、`?fixture=unavailable` 提示缺能力且无图。 |
+| 移动棋子并检查落位 | `move-and-verify` | 修改 `task-config.js` 的 `to` | 用二维棋盘验证空目标格和已占用目标格。 |
+| 做一个可开始、暂停的离线计时器 | `pomodoro` | 修改 `app.js` 的专注时长 | 在浏览器开始、暂停、继续，再重置。 |
+
+简化拼词和俄罗斯方块仍在规划中。想做这类 App，可用原生 JS 或 TypeScript + Vite 模板，再按[示例索引](../../examples/README.md#规划中的-demo)选择案例参考。
+
 ## 创建纯页面 App
 
 从工作区根目录运行以下命令。打开预览输出的地址，验证页面及本地交互。番茄钟示例包含专注、休息、暂停、继续和重置，无需设备权限。用另一个终端执行本地测试。
 
 ```sh
-./r4 app init apps/pomodoro --template app --name "番茄钟"
+./r4 app init apps/pomodoro --template js --example pomodoro --name "番茄钟"
 ./r4 dev apps/pomodoro
 ./r4 test apps/pomodoro
 ```
@@ -19,7 +31,7 @@
 从工作区根目录创建、预览和检查。
 
 ```sh
-./r4 create apps/my-board-app --example move-and-verify --name "移棋并复核"
+./r4 app init apps/my-board-app --template js --example move-and-verify --name "移棋并复核"
 ./r4 preview apps/my-board-app
 ./r4 check apps/my-board-app
 ./r4 package apps/my-board-app output
@@ -46,6 +58,6 @@
 | 语音播报 | `speech-sample` | 用户点击后发出一次 TTS 请求。实际出声需要现场核对。 |
 | 设备信息查询 | `device-readouts` | 读 App 私有示例记录、设备版本及引擎棋种。 |
 
-运行 `./r4 create apps/camera-status --example camera-status` 创建相机状态示例。其他示例替换目录和参数。主机用 `./r4 test <app>` 验证能力公告的分支，再用 `./r4 dev <app>` 检查页面。真机按[交付入口](../delivery/README.md)单独验收。浏览器仅显示未连接时的界面，能力来自实际 Runtime。
+运行 `./r4 app init apps/camera-status --template js --example camera-status` 创建相机状态示例。其他示例替换目录和参数。主机用 `./r4 test <app>` 验证能力公告的分支，再用 `./r4 dev <app>` 检查页面。真机按[交付入口](../delivery/README.md)单独验收。浏览器仅显示未连接时的界面，能力来自实际 Runtime。
 
 无设备时，运行 `./r4 mock <app>` 用同源 SDK 接口验证有限的相机、语音、存储、系统和对弈回执。可用 `--fail tts.speak:TIMEOUT` 验证业务超时路径。详见[测试与验收](../guides/testing.md)。

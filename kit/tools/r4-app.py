@@ -23,7 +23,7 @@ import validate_app
 KIT = Path(__file__).resolve().parents[1]
 ARCHITECTURE = "arm_cortex-a53_neon-fp-armv8"
 ASSETS = {"sdk.js": "sdk/sdk.js", "app-lifecycle.js": "framework/app-lifecycle.js"}
-CAPABILITY_EXAMPLES = ("camera-status", "speech-sample", "device-readouts")
+CAPABILITY_EXAMPLES = ("camera-status", "camera-single-frame", "speech-sample", "device-readouts")
 CONFIG = "r4.config.json"
 LEGACY_CONFIG = "app-package.json"
 STATIC_SUFFIXES = {".html", ".css", ".js", ".json", ".png", ".jpg", ".jpeg", ".webp",
@@ -157,7 +157,10 @@ def project_docs(project, destination):
         kit_link = quote(KIT.as_uri(), safe="/:%")
     for name in ("README.md", "AGENTS.md", "CHANGELOG.md"):
         template = (KIT / "templates/project-docs" / name).read_text(encoding="utf-8")
-        (project / name).write_text(template.replace("{kit}", kit_link).replace("{version}", read_json(project / "app.json")["version"]), encoding="utf-8")
+        content = template.replace("{kit}", kit_link).replace("{version}", read_json(project / "app.json")["version"])
+        if name == "README.md" and (project / "DEMO.md").is_file():
+            content = content.rstrip() + "\n\n示例的功能、验收和修改入口见 [Demo 指南](DEMO.md)。\n"
+        (project / name).write_text(content, encoding="utf-8")
     ignore = project / ".gitignore"
     if not ignore.exists():
         ignore.write_text("dist/\n.venv/\n", encoding="utf-8")
