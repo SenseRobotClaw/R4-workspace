@@ -17,12 +17,12 @@
 <h2>任选一个起步任务</h2>
 <h3>纯页面番茄钟</h3>
 <blockquote>先读 AGENTS.md，准备 R4 开发环境，用 <code>./r4 app init apps/pomodoro</code> 创建番茄钟示例。启动预览，验证开始、暂停、继续、重置和到点提示，再运行 <code>./r4 test apps/pomodoro</code>。</blockquote>
-<h3>二维棋盘示例</h3>
-<blockquote>先读 AGENTS.md，准备 R4 开发环境，创建「移棋并复核」App，把目标格改为 D3，验证正常移棋和目标格占用，然后检查并打包。</blockquote>
+<h3>识别并移动字母块</h3>
+<blockquote>先读 AGENTS.md，准备 R4 开发环境，创建「移动字母块」App。识别 13 路围棋棋盘上的唯一字母块，将它移到中心交点 (6,6)，坐标从左上角 (0,0) 起算。归位后复核原位为空、字母块仍在目标。再按 OK 验证目标占用拦截，然后检查并打包。</blockquote>
 <ul>
 <li>课堂练习和小型 App 可以使用原生 JavaScript。</li>
 <li>多模块 App 可以使用 TypeScript + Vite。</li>
-<li>按 <a href="kit/simulation/mujoco/README.md">PC 仿真说明</a>使用 MuJoCo 调试已支持的 SDK 和机械臂动作，打包后再到机器人验证。</li>
+<li>涉及 SDK 或机械臂动作时，先做 PC 仿真，打包后再到机器人验证。</li>
 </ul>
 <p>开发工具都在当前工作区的 <code>kit/</code>。更新时可以请 Agent 切换到指定发布版本。</p>
 <p>查看 <a href="README.md">工作区说明</a>和<a href="bootstrap/README.md">初始化步骤</a>。</p>
