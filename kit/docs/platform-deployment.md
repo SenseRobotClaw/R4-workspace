@@ -1,5 +1,7 @@
 # 部署和平台兼容检查
 
+工作区自带 `packages/releases/*.tar.gz` 的平台检查与安装见[本地离线发行部署](offline-platform-release.md)，使用 `./r4 platform --release <版本>`，独立于下述默认空兼容清单。
+
 先按场景选择入口，不需要先阅读适配器实现：
 
 | 你的情况 | 路径 | 工作区命令/说明 |

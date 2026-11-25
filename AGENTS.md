@@ -6,6 +6,7 @@
 | --- | --- |
 | 准备工具、更新工作区 | [setup](.agents/skills/setup/SKILL.md) |
 | 创建、接入 SDK、验证 | [develop](.agents/skills/develop/SKILL.md) |
+| 本地平台发行检查与部署 | [deploy-platform-release](.agents/skills/deploy-platform-release/SKILL.md) |
 | 打包、Git、设备交付 | [deliver](.agents/skills/deliver/SKILL.md) |
 | PC 仿真验收 | [test-app 的 PC 仿真演示验收](.agents/skills/test-app/SKILL.md#pc-仿真演示验收) |
 | 复现失败 | [debug](.agents/skills/debug/SKILL.md) |

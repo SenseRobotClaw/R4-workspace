@@ -12,6 +12,8 @@
 
 本工作区可以生成 App 安装包。第三方真机部署还需要 R4 团队提供适配器、正式设备兼容清单及签名发行配置。当前套件未配置正式设备发行组合。安装后需要在 Launcher 显示卡片或在重启后保留时，还需获准的应用登记入口。具体条件见[部署与平台兼容检查](kit/docs/platform-deployment.md)和 [Launcher 持久交付](kit/docs/launcher-delivery.md)。
 
+本地 `packages/releases/` 已提供签名 `.tar.gz` 平台发行，可通过 `./r4 platform --release <版本>` 检查及部署。见[离线平台发行部署](kit/docs/offline-platform-release.md)。此入口使用配套 ADB 平台适配器，仍须匹配 SDK、型号和批准的升级来源；不代表通用 App 部署或 Launcher 登记已配置。
+
 ## 5 分钟快速开始
 
 打开 [START-HERE.html](START-HERE.html)，把目标交给 Agent，或按[快速开始](kit/docs/getting-started/README.md)创建和预览 App。
