@@ -56,7 +56,7 @@ packages/*.ipk
 
 ## 维护者导出
 
-在 web-packages 使用 `tools/export_workspace_release.py`，说明见该仓库的 `docs/workspace-export.md`。工作区归档工具使用 `git archive`，因此发行压缩包、索引和受信配置需随工作区提交并进入工作区签名发布 Tag，才会包含于离线工作区 ZIP；本地未提交文件不会自动进入工作区发布物。
+在 web-packages 使用 `tools/export_workspace_release.py`，说明见该仓库的 `docs/workspace-export.md`。发行压缩包通过 Git LFS 存储，索引和受信配置随普通 Git 提交。Git 检出后需先安装 Git LFS 并运行 `git lfs pull`，确保工作区文件为完整 tar.gz。归档工具从所选签名 Tag 读取内容，并按该版本的 LFS 指针校验、嵌入完整压缩包；本地未提交文件不会进入工作区发布物。离线 ZIP 接收者无需 Git LFS，详见工作区 bootstrap/README.md。
 
 回归：`python -m unittest discover -s kit/tests -p 'test_*platform*.py' -v`。包括真实临时签名 Tag/IPK 导出、离线计划/应用、旧 ZIP 兼容、拒绝篡改、越界归档和适配器失败边界；测试不连接真实设备。源码开发检出可运行全部测试，纯工作区分发中需要相邻 web-packages 的导出测试会跳过。
 

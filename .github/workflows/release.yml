@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true
       - uses: astral-sh/setup-uv@v5
       - run: uv run --no-project --python 3.12 python -m unittest discover -s bootstrap
       - run: uv run --project kit --locked --extra simulation python -m unittest discover -s kit/tests

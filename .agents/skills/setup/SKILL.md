@@ -15,6 +15,8 @@ Agent 自行运行 `uv --version` 和 `git --version`，读取主机系统、项
 
 安装来源见 [uv 官方说明](https://docs.astral.sh/uv/getting-started/installation/)。离线时先由维护方提供对应系统的 uv、Python 3.12 和依赖缓存，再运行 `uv sync --offline --locked --project kit`。
 
+Git 检出版本需要平台发行包时，先检查 `git lfs version`，缺少时按 [Git LFS 官方安装说明](https://git-lfs.com/) 安装，再从工作区运行 `git lfs install --local` 和 `git lfs pull`。不要把 LFS 指针当压缩包，也不要修改发行索引摘要迁就指针。工作区离线 ZIP 已包含完整发行包，无需为离线开发额外安装 Git LFS。
+
 工作区根目录执行：
 
 ```sh

@@ -89,6 +89,12 @@ class OfflineReleaseTest(unittest.TestCase):
                 self.verify()
         self.assertFalse((self.root / 'escape').exists())
 
+    def test_lfs_pointer_reports_download_step_before_unpacking(self):
+        pointer = self.root / "pointer.tar.gz"
+        pointer.write_text("version https://git-lfs.github.com/spec/v1\noid sha256:" + "0" * 64 + "\nsize 106302379\n")
+        with self.assertRaisesRegex(ValueError, "git lfs pull"):
+            self.verify(pointer)
+
     def test_tampered_digest_signature_and_ipk_stop_validation(self):
         with self.assertRaisesRegex(ValueError, 'SHA-256'):
             self.verify(entry={**self.entry, 'sha256': '0' * 64})

@@ -99,6 +99,45 @@ class WorkspaceUpdateTest(unittest.TestCase):
             self.assertEqual(archive.read("R4-Workspace/kit/cli.txt"), b"release 2\n")
             self.assertNotIn("R4-Workspace/apps/", archive.namelist())
 
+    @unittest.skipUnless(shutil.which("git-lfs"), "requires Git LFS")
+    def test_offline_archive_hydrates_tagged_lfs_object_and_fails_on_missing_or_corrupt_cache(self):
+        self.git(self.origin, "lfs", "install", "--local")
+        (self.origin / ".gitattributes").write_text("packages/releases/*.tar.gz filter=lfs diff=lfs merge=lfs -text\n")
+        relative = "packages/releases/web-platform-fixture.tar.gz"
+        payload = b"full offline platform tar.gz fixture\n" * 128
+        binary = self.origin / relative
+        binary.parent.mkdir(parents=True)
+        binary.write_bytes(payload)
+        self.git(self.origin, "add", ".gitattributes", relative)
+        self.release("v1.1.0")
+        self.workspace_command("update", "v1.1.0")
+        pointer = self.git(self.workspace, "show", "v1.1.0:" + relative)
+        self.assertIn("version https://git-lfs.github.com/spec/v1", pointer)
+        oid = hashlib.sha256(payload).hexdigest()
+        def cached(repo):
+            env = self.git(repo, "lfs", "env")
+            media = next(line.split("=", 1)[1] for line in env.splitlines() if line.startswith("LocalMediaDir="))
+            return Path(media) / oid[:2] / oid[2:4] / oid
+        missing = self.root / "missing"
+        self.assertIn("缺少所选发行", self.workspace_command("archive", "v1.1.0", "--output", str(missing), ok=False))
+        self.assertFalse(list(missing.glob("*.zip")))
+        target = cached(self.workspace)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(cached(self.origin), target)
+        # Archive must use the selected tag's object even when checkout content differs.
+        local = self.workspace / relative
+        local.write_bytes(b"user checkout content")
+        output = self.root / "hydrated"
+        self.workspace_command("archive", "v1.1.0", "--output", str(output))
+        with ZipFile(output / "r4-workspace-1.1.0.zip") as archive:
+            self.assertEqual(archive.read("R4-Workspace/" + relative), payload)
+        self.assertEqual(local.read_bytes(), b"user checkout content")
+        self.assertEqual(self.snapshot(), self.before)
+        target.write_bytes(b"x" * len(payload))
+        corrupt = self.root / "corrupt"
+        self.assertIn("摘要不匹配", self.workspace_command("archive", "v1.1.0", "--output", str(corrupt), ok=False))
+        self.assertFalse(list(corrupt.glob("*.zip")))
+
     def test_update_rejects_release_covering_user_paths_and_keeps_workspace_clean(self):
         path = self.origin / "apps/board"
         path.mkdir(parents=True)

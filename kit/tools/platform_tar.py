@@ -61,6 +61,9 @@ def control_metadata(path):
 def verify_tar(path, stage, entry, trust):
     """Check digest, safe members, SSH signature and the complete signed file set."""
     require(path.is_file() and not path.is_symlink(), "本地发行包必须是普通文件")
+    if path.stat().st_size <= 1024:
+        require(not path.read_bytes().startswith(b"version https://git-lfs.github.com/spec/v1"),
+                "发行包仍为 Git LFS 指针，请先安装 Git LFS 并运行 git lfs pull")
     require(re.fullmatch(r"[a-f0-9]{64}", entry["sha256"]) and sha256(path) == entry["sha256"],
             "设备发行 tar.gz 的 SHA-256 不匹配")
     version = token(entry["id"])

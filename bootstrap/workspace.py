@@ -1,14 +1,17 @@
 """Inspect, update or archive the R4 Workspace as a single versioned project."""
 
 import argparse
+import copy
 import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from uuid import uuid4
+from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,16 +107,65 @@ def update(tag):
         git("update-ref", "-d", fetched)
 
 
+def hydrate_release_zip(source, target):
+    """Embed locally cached LFS tarballs from the selected tree, never HEAD's files."""
+    media = None
+    pointer_pattern = re.compile(
+        rb"version https://git-lfs.github.com/spec/v1\noid sha256:([a-f0-9]{64})\nsize ([0-9]+)\n"
+    )
+    with ZipFile(source) as original, ZipFile(target, "w") as hydrated:
+        hydrated.comment = original.comment
+        for info in original.infolist():
+            pointer = None
+            if info.filename.startswith("R4-Workspace/packages/releases/") and info.filename.endswith(".tar.gz") and info.file_size <= 1024:
+                body = original.read(info)
+                pointer = pointer_pattern.fullmatch(body)
+                require(pointer or not body.startswith(b"version https://git-lfs.github.com/spec/v1"),
+                        "发行包 LFS 指针无效")
+            member = copy.copy(info)
+            if pointer:
+                oid, expected_size = pointer[1].decode(), int(pointer[2])
+                if media is None:
+                    try:
+                        locations = [line.removeprefix("LocalMediaDir=") for line in git("lfs", "env").splitlines()
+                                     if line.startswith("LocalMediaDir=")]
+                    except ValueError as error:
+                        raise ValueError("离线打包需要 Git LFS；请先安装并运行 git lfs pull") from error
+                    require(len(locations) == 1, "无法确定本地 Git LFS 对象目录")
+                    media = Path(locations[0])
+                    require(media.is_absolute(), "Git LFS 对象目录必须为绝对路径")
+                cached = media / oid[:2] / oid[2:4] / oid
+                require(cached.is_file() and not cached.is_symlink() and cached.stat().st_size == expected_size,
+                        "缺少所选发行的完整 LFS 对象，请先运行 git lfs fetch origin <签名Tag>")
+                member.file_size = expected_size
+                digest = hashlib.sha256()
+                count = 0
+                with cached.open("rb") as content, hydrated.open(member, "w", force_zip64=True) as output:
+                    for block in iter(lambda: content.read(1024 * 1024), b""):
+                        digest.update(block)
+                        count += len(block)
+                        output.write(block)
+                require(count == expected_size and digest.hexdigest() == oid, "Git LFS 对象摘要不匹配，未生成离线发行")
+            else:
+                with original.open(info) as content, hydrated.open(member, "w") as output:
+                    shutil.copyfileobj(content, output)
+
+
 def archive_release(tag, output):
-    """Create an offline workspace ZIP directly from the selected tagged tree."""
+    """Create a complete offline ZIP, hydrating LFS objects locked by the tagged tree."""
     check_tag(tag)
     revision = git("rev-parse", f"refs/tags/{tag}^{{commit}}").strip()
     check_tree(revision)
     output.mkdir(parents=True, exist_ok=True)
     archive = output / f"r4-workspace-{tag.removeprefix('v')}.zip"
-    git("archive", "--format=zip", "--prefix=R4-Workspace/", f"--output={archive}", revision)
-    with archive.open("rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    with TemporaryDirectory(prefix=".workspace-archive-", dir=output) as temporary:
+        source = Path(temporary) / "source.zip"
+        complete = Path(temporary) / "complete.zip"
+        git("archive", "--format=zip", "--prefix=R4-Workspace/", f"--output={source}", revision)
+        hydrate_release_zip(source, complete)
+        with complete.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        complete.replace(archive)
     archive.with_suffix(".zip.sha256").write_text(f"{digest}  {archive.name}\n", encoding="utf-8")
     print(archive)
 

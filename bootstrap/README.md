@@ -4,6 +4,17 @@
 
 获取 R4 团队指定的工作区 Git 发布版本，或下载该版本的工作区 ZIP，校验摘要后解压。打开根目录的 `START-HERE.html`，请 Agent 按 [Setup Env](../.agents/skills/setup/SKILL.md) 准备 uv 和 Python 3.12。从工作区根目录直接运行 `./r4`。Windows PowerShell 可以用 `uv run --project kit --locked python kit/tools/r4-app.py <参数>` 调用同一 CLI。Node 和 MuJoCo 按开发路径选用。
 
+## Git LFS 发行包
+
+Git 检出版本通过 Git LFS 管理 `packages/releases/*.tar.gz`，保留原路径与完整压缩包内容。首次使用 Git 版工作区，安装 [Git LFS](https://git-lfs.com/) 后执行：
+
+```sh
+git lfs install --local
+git lfs pull
+```
+
+CI checkout 同样启用 LFS。离线工作区 ZIP 由维护者打包时嵌入完整 tar.gz，接收者无需 Git LFS。GitHub 自动生成的源码 ZIP 不作为工作区离线交付物；请使用工作区发布流程生成的 ZIP。
+
 ## 更新工作区
 
 从工作区根目录操作。将示例 Tag 替换为 R4 团队提供的发布 Tag。Git 需使用平台团队提供的签名信任配置。Agent 先报告当前版本，核对后执行更新。
@@ -24,5 +35,7 @@ uv run --no-project --python 3.12 python bootstrap/workspace.py update v0.1.0
 ```sh
 uv run --no-project --python 3.12 python bootstrap/workspace.py archive v0.1.0 --output output/releases
 ```
+
+打包所选 Tag 前，需先 `git lfs fetch origin <签名Tag>` 确保该版本的 LFS 对象在本地。打包器按照所选 Tag 的指针读取缓存，逐个验证对象的大小和 SHA-256，再原子生成含完整压缩包的 ZIP；缺失或损坏对象时失败，不发布只有指针的离线包，不使用当前工作树文件替代所选版本。
 
 本地更新回归使用临时签名密钥和本地 Git 发行仓库。执行 `python -m unittest discover -s bootstrap -v`，检查签名更新、离线 ZIP、冲突和独立 App 工作树。
