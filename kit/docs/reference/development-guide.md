@@ -1,6 +1,6 @@
 # 从用户意图到可复验的 App
 
-从[快速开始](../getting-started/README.md)验证本地工具，再按[端到端案例](../case-studies/README.md)选择案例。单个能力见 [SDK 能力索引](../sdk/README.md#能力卡)。Agent 遇到异常时按[知识库](../knowledge/README.md)匹配现象。
+从[快速开始](../getting-started/README.md)验证本地工具，再按[端到端案例](../case-studies/README.md)选择案例。单个能力见 [SDK 能力索引](../sdk/README.md#能力卡)。Agent 遇到异常时按[知识库](../knowledge/README.md)匹配现象。涉及字母视觉取放、目标占用和同页重跑时，参照[移动字母块真实复盘](../case-studies/move-letter-block.md)。
 
 本页面向开发者和 Coding Agent：开发者先理解平台分工和验收边界，Agent 再按决策表和检查清单执行。字段先查[锁定参考](../sdk/generated/README.md)。未生成字段参考的域，按能力卡及实际设备回执核对。
 

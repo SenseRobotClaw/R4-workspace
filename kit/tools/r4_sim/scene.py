@@ -1,11 +1,14 @@
 """加载经过摘要校验的 robot_sim 资产，并管理仿真世界。"""
+import json
 from hashlib import sha256
 from pathlib import Path
+from xml.etree import ElementTree
 
 import mujoco
 import numpy as np
 
 RELATIVE_SCENE = Path("ros2_ws/src/r4_description/mjcf/portable_table_staging.xml")
+DETAILED_SCENE = RELATIVE_SCENE.with_name("detailed_table_staging.xml")
 ASSET_PATHS = (
     RELATIVE_SCENE,
     *(Path("ros2_ws/src/r4_motion/config") / name for name in
@@ -16,27 +19,34 @@ ASSET_PATHS = (
 JOINTS = ("joint_1", "joint_2", "tool_slide_joint")
 
 
-def load_assets(root, scene_path=RELATIVE_SCENE):
-    """验证场景、配置和三个纯 Python 模块的内容，再加载场景。"""
-    import json
-    manifest = json.loads(Path(__file__).with_name("assets.json").read_text())
-    if scene_path != RELATIVE_SCENE:
+def verify_scene(root, scene_path, *, physics=False):
+    """校验场景及其直接引用的资产，物理端同时校验运动配置。"""
+    if scene_path not in (RELATIVE_SCENE, DETAILED_SCENE):
         raise ValueError("未知桌面仿真场景")
-    for path in (scene_path, *ASSET_PATHS[1:]):
-        if sha256((root / path).read_bytes()).hexdigest() != manifest[str(path)]:
-            raise ValueError(f"robot_sim 资产与锁定版本不一致：{path}")
-    return Scene(root / scene_path), manifest[str(scene_path)]
+    manifest = json.loads(Path(__file__).with_name("assets.json").read_text())
+    path = root / scene_path
+
+    def verify(relative_path):
+        if sha256((root / relative_path).read_bytes()).hexdigest() != manifest.get(str(relative_path)):
+            raise ValueError(f"robot_sim 资产与锁定版本不一致：{relative_path}")
+
+    verify(scene_path)
+    for element in ElementTree.parse(path).iter():
+        if "file" in element.attrib:
+            verify(scene_path.parent / element.attrib["file"])
+    if physics:
+        for relative_path in ASSET_PATHS[1:]:
+            verify(relative_path)
+    return path, manifest[str(scene_path)]
+
+
+def load_assets(root, scene_path=RELATIVE_SCENE):
+    path, digest = verify_scene(root, scene_path, physics=True)
+    return Scene(path), digest
 
 
 def load_render_model(root, scene_path=RELATIVE_SCENE):
-    """校验并加载渲染场景。使用与物理计算相同的便携场景。"""
-    import json
-    manifest = json.loads(Path(__file__).with_name("assets.json").read_text())
-    if scene_path != RELATIVE_SCENE:
-        raise ValueError("未知桌面仿真场景")
-    path = root / scene_path
-    if sha256(path.read_bytes()).hexdigest() != manifest[str(scene_path)]:
-        raise ValueError(f"robot_sim 渲染场景与锁定版本不一致：{scene_path}")
+    path, _ = verify_scene(root, scene_path)
     return mujoco.MjModel.from_xml_path(str(path))
 
 

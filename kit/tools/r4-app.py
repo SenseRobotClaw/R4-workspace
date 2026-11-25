@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from urllib.parse import quote
 
@@ -339,7 +340,7 @@ def simulate(args, run_log=None):
             raise
         raise ValueError("请用 uv run --locked --extra simulation 启动 MuJoCo") from error
     if args.app is None:
-        run(KIT, args.port, args.viewer, run_log=run_log)
+        run(KIT, args.port, args.viewer, run_log=run_log, model=args.model)
         return
     with tempfile.TemporaryDirectory(prefix="r4-simulation-") as directory:
         source = args.app.absolute()
@@ -347,7 +348,7 @@ def simulate(args, run_log=None):
         app, _ = prepare(source, stage)
         files = {path.relative_to(stage).as_posix(): path.read_bytes()
                  for path in stage.rglob("*") if path.is_file()}
-        run(KIT, args.port, args.viewer, app, files, run_log=run_log)
+        run(KIT, args.port, args.viewer, app, files, run_log=run_log, model=args.model)
 
 
 def execute(args, run_log=None):
@@ -451,6 +452,8 @@ def main():
     simulation.add_argument("app", nargs="?", type=Path, help="独立 App 目录，缺省使用取放演示")
     simulation.add_argument("--port", type=int, default=8765)
     simulation.add_argument("--viewer", action="store_true", help="同时打开 MuJoCo 3D 窗口")
+    simulation.add_argument("--model", choices=("portable", "detailed"),
+                            help="场景模型，开启窗口默认 detailed，否则默认 portable")
     docs = commands.add_parser("verify-docs", help="核对文档、入口、Node回归与验收包的一致性")
     docs.add_argument("app", type=Path)
     logs.add_arguments(commands.add_parser("logs", help="查看最近运行或导出设备会话日志"))
@@ -487,6 +490,19 @@ def main():
                 prepare(source, stage)
                 print(json.dumps(verify_docs.verify(source, KIT, KIT.parent, stage), ensure_ascii=False))
             return
+        if args.command == "simulate" and args.viewer and sys.platform == "darwin" and not os.environ.get("MJPYTHON_BIN"):
+            launcher = Path(sys.executable).with_name("mjpython")
+            # mjpython opens the venv's interpreter by path. uv-managed Python
+            # resolves its sibling dynamic library relative to that path.
+            library_name = f"libpython{sys.version_info.major}.{sys.version_info.minor}.dylib"
+            library = Path(sys.base_prefix) / "lib" / library_name
+            link = Path(sys.prefix) / "lib" / library_name
+            if sys.prefix != sys.base_prefix and library.is_file():
+                try:
+                    link.symlink_to(library)
+                except FileExistsError:
+                    pass
+            os.execv(launcher, [str(launcher), *sys.argv])
         context = nullcontext()
         if args.command in ("dev", "preview", "simulate", "mock"):
             app_name = args.app.absolute().name if args.app is not None else "mujoco-demo"
