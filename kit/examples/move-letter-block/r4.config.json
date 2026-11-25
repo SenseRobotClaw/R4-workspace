@@ -4,10 +4,14 @@
   "include": [
     "app.json",
     "index.html",
-    "actions.js",
-    "capability-probe.js",
+    "favicon.png",
+    "style.css",
     "sdk.js",
     "app-lifecycle.js",
-    "app-shell.js"
+    "board-task.js",
+    "simulation.js",
+    "board-setup.js",
+    "device-board.js",
+    "app.js"
   ]
 }

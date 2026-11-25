@@ -29,7 +29,7 @@ class DeployPlatformTest(unittest.TestCase):
         self.workspace.mkdir()
         self.app = self.workspace / "apps/board-game"
         self.run_cmd(sys.executable, str(KIT / "tools/r4-app.py"), "create", str(self.app),
-                     "--example", "hello-robot")
+                     "--example", "move-letter-block")
         self.ipk_dir = self.workspace / "output"
         self.run_cmd(sys.executable, str(KIT / "tools/r4-app.py"), "package",
                      str(self.app), str(self.ipk_dir))

@@ -19,6 +19,6 @@ The test command reports host results. The IPK is a local artifact. Installation
 
 ## Move a letter block
 
-If you already have the standalone App at `apps/move-letter-block`, run `./r4 dev apps/move-letter-block` from the workspace root. Check placement and occupied-target handling in the browser. Run `./r4 simulate apps/move-letter-block` to verify the simulated arm motion. For on-device startup homing, board detection and verification, see the [Move Letter Block case study](../case-studies/move-letter-block.md).
+Create the recommended first robot App with `./r4 app init apps/my-letter-block --template js --example move-letter-block`. In the new App, change the target in `board-task.js` from `[6, 6]` to `[7, 6]`. Run `./r4 dev apps/my-letter-block` and check placement and occupied-target handling. Then run `./r4 simulate apps/my-letter-block` to verify simulated pick, place and homing. See the [example guide](../../examples/move-letter-block/DEMO.md) for checks and packaging. Run `./r4 simulate` without an App path to check SDK connectivity and homing in the [built-in MuJoCo demo](../../simulation/mujoco/README.md).
 
 For TypeScript, add `--template ts-vite` to the init command and choose a fresh App ID. From the new App directory, run `npm ci` and `npm run build` before starting the R4 preview. Runtime resources are packaged locally. See the [full documentation map](../README.md).

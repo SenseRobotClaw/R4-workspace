@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const {spawn, execFileSync} = require('node:child_process');
 const {once} = require('node:events');
-const {existsSync, mkdtempSync, rmSync} = require('node:fs');
+const {mkdtempSync, rmSync} = require('node:fs');
 const {tmpdir} = require('node:os');
 const {resolve, join} = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -64,16 +64,13 @@ async function main() {
       await page.getByRole('button', {name: '重置', exact: true}).click();
       await page.locator('#clock', {hasText: '25:00'}).waitFor();
     });
-    const moveLetterBlock = join(workspace, 'apps/move-letter-block');
-    if (existsSync(join(moveLetterBlock, 'app.json'))) {
-      await withApp(browser, root, 'move-letter-block', 'dev', {app: moveLetterBlock}, async (page) => {
-        await page.getByRole('button', {name: '开始移棋'}).click();
-        await page.getByText(/已复核/).waitFor();
-        await page.getByRole('combobox').selectOption('occupied');
-        await page.getByRole('button', {name: '再来一次'}).click();
-        await page.getByText(/已占用，棋面保持原样/).waitFor();
-      });
-    }
+    await withApp(browser, root, 'move-letter-block', 'dev', {}, async (page) => {
+      await page.getByRole('button', {name: '开始移棋'}).click();
+      await page.getByText(/已复核/).waitFor();
+      await page.getByRole('combobox').selectOption('occupied');
+      await page.getByRole('button', {name: '再来一次'}).click();
+      await page.getByText(/已占用，棋面保持原样/).waitFor();
+    });
     await withApp(browser, root, 'camera-status', 'preview', {}, async (page) => {
       const url = page.url();
       await page.goto(url + '?fixture=frame');

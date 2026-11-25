@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "hello-robot",
-  "name": "Hello Robot",
+  "id": "word-game",
+  "name": "字母拼词",
   "version": "0.1.0",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {"orientation": "landscape", "fullscreen": true},
-  "permissions": ["device.read", "arm.motion", "input.keys"],
+  "permissions": ["input.keys"],
   "network": {"mode": "deny"}
 }

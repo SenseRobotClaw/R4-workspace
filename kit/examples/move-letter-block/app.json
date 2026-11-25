@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "id": "device-readouts",
-  "name": "设备信息查询",
+  "id": "move-letter-block",
+  "name": "移动字母块",
   "version": "0.1.0",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
@@ -10,10 +10,11 @@
     "fullscreen": true
   },
   "permissions": [
+    "input.keys",
     "device.read",
-    "game.play",
-    "storage.read",
-    "system.read"
+    "vision.observe",
+    "arm.motion",
+    "arm.pieceTransfer"
   ],
   "network": {
     "mode": "deny"

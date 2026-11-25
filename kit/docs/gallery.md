@@ -4,13 +4,12 @@
 
 | 示例 | 运行命令 | 截图和验证边界 |
 | --- | --- | --- |
+| **首个机器人 App** · `move-letter-block` | `./r4 dev apps/move-letter-block` 或 `./r4 simulate apps/move-letter-block` | [移动字母块](../examples/move-letter-block/DEMO.md)。浏览器检查棋面变化和占用拒绝，MuJoCo 验证仿真取放和回零。 |
 | `pomodoro` | `./r4 dev apps/pomodoro` | [番茄钟](assets/examples/pomodoro.png)。浏览器验证计时和交互，实体键在设备上单独验收。 |
-| `hello-robot` | `./r4 simulate apps/hello-robot` | [未连接时的页面](assets/examples/hello-robot.png)。回零由用户明确触发，轨迹与设备效果分别验收。 |
 | `camera-single-frame` | `./r4 preview apps/camera-single-frame` | [浏览器测试图](assets/examples/camera-single-frame.png)（`?fixture=frame`）；缺能力时提示且无图。真实相机画面待真机验证。 |
 | `speech-sample` | `./r4 mock apps/speech-sample` | [语音播报](assets/examples/speech-sample.png)。Mock 返回播报回执，听感需现场确认。 |
-| `device-readouts` | `./r4 mock apps/device-readouts` | [设备信息](assets/examples/device-readouts.png)。Mock 回执涵盖私有记录、设备版本和棋种。 |
 
-已有 `apps/move-letter-block` 的工作区可用 `./r4 dev apps/move-letter-block` 运行取放示例。参见[移动字母块复盘](case-studies/move-letter-block.md)。
+真实字母识别和实体取放按[移动字母块复盘](case-studies/move-letter-block.md)验收。
 
 旧版番茄钟操作演示
 

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>移动字母块</title>
+  <link rel="icon" href="./favicon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <section class="board-panel" aria-label="13 路围棋棋盘">
+      <div class="board" id="board"></div>
+    </section>
+    <section class="actions">
+      <p id="mode" class="mode">正在连接</p>
+      <h1>移动字母块</h1>
+      <p class="destination">目标交点 <strong id="destination"></strong></p>
+      <p id="status" role="status" aria-live="polite">正在准备棋盘</p>
+      <div id="scenarios" hidden>
+        <label for="scenario">验收场景</label>
+        <select id="scenario">
+          <option value="empty">正常移棋</option>
+          <option value="occupied">目标格占用</option>
+        </select>
+      </div>
+      <button id="run" type="button" disabled>开始移棋</button>
+      <p class="hint">OK 重来一次</p>
+    </section>
+  </main>
+  <script src="./sdk.js"></script>
+  <script src="./app-lifecycle.js"></script>
+  <script src="./board-task.js"></script>
+  <script src="./simulation.js"></script>
+  <script src="./board-setup.js"></script>
+  <script src="./device-board.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -20,7 +20,7 @@ class StandaloneProjectTest(unittest.TestCase):
     def test_standalone_project_has_reproducible_static_ipk(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            for args in (("create", "lesson", "--example", "hello-robot"),
+            for args in (("create", "lesson", "--example", "move-letter-block"),
                          ("check", "lesson"), ("package", "lesson", "build"),
                          ("package", "lesson", "repeat")):
                 result = self.run_cli(root, *args)
@@ -34,7 +34,7 @@ class StandaloneProjectTest(unittest.TestCase):
                     prefix = "./usr/share/web-apps/lesson/"
                     manifest = json.load(data.extractfile(prefix + "app.json"))
                     self.assertEqual(manifest["id"], "lesson")
-                    self.assertEqual(manifest["permissions"], ["device.read", "arm.motion", "input.keys"])
+                    self.assertEqual(manifest["permissions"], ["input.keys", "device.read", "vision.observe", "arm.motion", "arm.pieceTransfer"])
                     targets = {entry.name.removeprefix(prefix) for entry in data if entry.isfile()}
                     declared = json.loads((root / "lesson/r4.config.json").read_text())["include"]
                     self.assertEqual(targets, set(declared))
@@ -63,7 +63,7 @@ class StandaloneProjectTest(unittest.TestCase):
     def test_legacy_source_uses_locked_assets_without_rewriting_project(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            result = self.run_cli(root, "create", "lesson", "--example", "hello-robot", "--no-git")
+            result = self.run_cli(root, "create", "lesson", "--example", "move-letter-block", "--no-git")
             self.assertEqual(result.returncode, 0, result.stderr)
             app = root / "lesson"
             (app / "r4.config.json").rename(app / "app-package.json")

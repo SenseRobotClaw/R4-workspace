@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #101b2a; color: #fff; font: 26px sans-serif; }
+main { flex: 1; width: 100%; max-width: 720px; margin: auto; padding: 24px; text-align: center; }
+h1 { margin: 0; font-size: 46px; }
+p { margin: 12px 0; }
+#guess { padding: 12px; background: #1d3148; border-radius: 10px; font: bold 52px monospace; letter-spacing: .2em; }
+.row { display: flex; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+button { min-width: 100px; min-height: 60px; margin: 6px; border: 2px solid #557387; border-radius: 10px; background: #233b54; color: #fff; font: bold 30px sans-serif; }
+button:focus { outline: 4px solid #ffdc85; outline-offset: 2px; }
+button:disabled { opacity: .5; }
+#status { min-height: 1.4em; }
+footer { padding: 12px; text-align: center; background: #07101b; }
+@media (max-height: 520px) {
+  main { padding: 12px; }
+  h1 { font-size: 32px; }
+  #guess { font-size: 34px; }
+  button { min-height: 44px; font-size: 24px; }
+  footer { font-size: 20px; }
+}

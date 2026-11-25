@@ -26,7 +26,7 @@
 | 设备能力 | `device.getCapabilities()` 使用 `device.read` | [原生 JS 状态台](../../templates/static-app/web-app-template/app.js) · [TS + Vite 状态页](../../templates/ts-vite-app/web-app-vite-template/src/main.ts) | 浏览器可看模拟状态。设备连接后可查看本次实际公告的能力。 |
 | 屏幕信息 | `display.getInfo()` 使用 `display.read` | [原生 JS 状态台](../../templates/static-app/web-app-template/app.js) | 读取逻辑尺寸、像素比等显示信息。浏览器返回模拟值。 |
 | 实体键与返回桌面 | 连接时传入 `onKey`，逻辑键需要 `input.keys`。使用 `sdk.navigation.showLauncher()` 请求返回桌面。 | [原生 JS 状态台](../../templates/static-app/web-app-template/app.js) · [TS + Vite 状态页](../../templates/ts-vite-app/web-app-vite-template/src/main.ts) | 浏览器可检查焦点和键盘逻辑。实体键和返回桌面在 Launcher 子页现场验收。 |
-| 机械臂 | `arm.getStatus()` 使用 `device.read`。`arm.home()`、`arm.moveTo()` 使用 `arm.motion`。 | [Hello Robot](../../examples/hello-robot/README.md) · [MuJoCo 取放源码](../../simulation/mujoco/demo/app.js) · [启动说明](../../simulation/mujoco/README.md) | 在 PC 上调用 SDK，验证三轴动作、取放回执、落格和场景复位。棋子位置来自仿真状态。 |
+| 机械臂 | `arm.getStatus()` 使用 `device.read`。`arm.home()`、`arm.moveTo()` 使用 `arm.motion`。 | [MuJoCo 取放源码](../../simulation/mujoco/demo/app.js) · [启动说明](../../simulation/mujoco/README.md) | 在 PC 上调用 SDK，验证三轴动作、取放回执、落格和场景复位。棋子位置来自仿真状态。 |
 | 棋盘任务逻辑 | `apps/move-letter-block` 中的 `LetterTask.run` 使用观察与取放适配器。 | [移动字母块复盘](../case-studies/move-letter-block.md) | 验证目标占用、取放和新棋面复核。 |
 
 原生 JS 和 TS 模板分别按各自的[原生 JS 指南](../getting-started/README.md)和 [TypeScript + Vite 指南](../getting-started/typescript-vite.md)创建项目。MuJoCo 按启动说明运行。

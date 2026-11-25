@@ -6,7 +6,7 @@
 
 适用：用机械臂搬运字母牌、棋子或类似小块，并且需要开局整理、判词后取子或失败恢复的 App。完整案例见 [Word Games 案例](../../case-studies/word-games.md)。
 
-本文以参考 App `kit/examples/local/pingci` 和锁定契约 [arm-control](../generated/arm-control.md) 为基础。参考 App 的坐标、速度、模式号和恢复顺序只对已核对样机成立，不能直接复制到其他设备。
+本文以参考 App 完整 Word Games（见 [案例](../../case-studies/word-games.md)） 和锁定契约 [arm-control](../generated/arm-control.md) 为基础。参考 App 的坐标、速度、模式号和恢复顺序只对已核对样机成立，不能直接复制到其他设备。
 
 ## 1. 先读能力，不发动作
 

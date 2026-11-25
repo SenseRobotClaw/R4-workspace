@@ -13,19 +13,19 @@ description: 创建 R4 App、接入 SDK，并用浏览器或 MuJoCo 验证功能
 
 ## 创建独立 App
 
-从工作区根目录运行。以下用套件内的番茄钟说明创建流程。
+从工作区根目录运行。机器人取放任务从套件内的「移动字母块」起步。已有用户 App 时优先在其独立仓库继续开发。
 
 ```sh
-./r4 app init apps/my-timer --template js --example pomodoro --name "番茄钟"
-./r4 test apps/my-timer
-./r4 preview apps/my-timer
+./r4 app init apps/my-letter-block --template js --example move-letter-block --name "移动字母块"
+./r4 test apps/my-letter-block
+./r4 dev apps/my-letter-block
 ```
 
 `app init` 生成 App、`plan.md` 和 Git 忽略的 `agents.local.md`。编码前在计划中写清目标、范围、完成判据和待确认项。已有 App 先读现有计划和项目说明。本地文件只记录非敏感上下文。
 
 简单游戏用原生 JS。多模块项目可用 `--template ts-vite` 创建空白工程，再在 App 目录运行 `npm ci` 和 `npm run build`。创建时默认初始化 App 自己的 Git 仓库。
 
-移棋任务优先复用已有的 `apps/move-letter-block`。目标交点在 `board-task.js`。用 `./r4 dev apps/move-letter-block` 验证正常落位和目标格占用，再用 MuJoCo 验证动作。详见[移动字母块复盘](../../../kit/docs/case-studies/move-letter-block.md)。
+先改新项目 `board-task.js` 的目标交点。用浏览器检查正常落位和占用拒绝，再用 `./r4 simulate apps/my-letter-block` 核对仿真取放、回零和新观察。验收通过后用 `./r4 package apps/my-letter-block output/my-letter-block` 打包。见[示例指南](../../../kit/examples/move-letter-block/DEMO.md)。
 
 按[从意图到验收](../../../kit/docs/reference/development-guide.md)记录失败分支、PC 验收证据和停止条件。设备操作以本次任务授权为准。
 
@@ -33,7 +33,7 @@ description: 创建 R4 App、接入 SDK，并用浏览器或 MuJoCo 验证功能
 
 先查 [SDK 方法与权限](../../../kit/docs/sdk/api-reference.md) 再接入新能力。连接后读取 `device.getCapabilities()`，按公告的 `available`、`actions`、`options` 和 App 权限决定行为。超时或断线时保留结果未知。
 
-在 PC 上先开发、仿真和打包，再部署到机器人验证。浏览器预览检查页面；SDK 和机械臂调试优先使用 PC 仿真（MuJoCo）支持的场景。练习 SDK 调用时可用 `./r4 app init apps/hello-robot --template js --example hello-robot`，再用 `./r4 simulate apps/hello-robot` 在本机 MuJoCo 验证。
+在 PC 上先开发、仿真和打包，再部署到机器人验证。浏览器预览检查页面；SDK 和机械臂调试优先使用 PC 仿真（MuJoCo）支持的场景。排查 SDK 连接、状态和仿真回零时，运行不带 App 路径的 `./r4 simulate`，使用[内置 MuJoCo 演示](../../../kit/simulation/mujoco/README.md)。
 
 
 涉及视觉、机械臂、取放或目标格时，先读[视觉与搬运指南](../../../kit/docs/sdk/vision-and-motion.md)的任务表，再核对对应[锁定 API](../../../kit/docs/sdk/generated/README.md)。判断无法实现时，写出具体缺失的来源坐标、目标解析或设备适配，记录已查方法及设备拒绝；泛化 JSON 类型和缺少同名一体方法均不足以证明基础能力不可组合。
