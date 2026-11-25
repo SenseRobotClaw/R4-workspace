@@ -101,6 +101,8 @@ class WorkspaceUpdateTest(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("git-lfs"), "requires Git LFS")
     def test_offline_archive_hydrates_tagged_lfs_object_and_fails_on_missing_or_corrupt_cache(self):
+        for repo in (self.origin, self.workspace):
+            self.git(repo, "config", "lfs.storage", str(repo / ".git/lfs"))
         self.git(self.origin, "lfs", "install", "--local")
         (self.origin / ".gitattributes").write_text("packages/releases/*.tar.gz filter=lfs diff=lfs merge=lfs -text\n")
         relative = "packages/releases/web-platform-fixture.tar.gz"
@@ -118,10 +120,12 @@ class WorkspaceUpdateTest(unittest.TestCase):
             env = self.git(repo, "lfs", "env")
             media = next(line.split("=", 1)[1] for line in env.splitlines() if line.startswith("LocalMediaDir="))
             return Path(media) / oid[:2] / oid[2:4] / oid
+        target = cached(self.workspace)
+        # A system-wide LFS filter may already have hydrated the merge checkout.
+        target.unlink(missing_ok=True)
         missing = self.root / "missing"
         self.assertIn("缺少所选发行", self.workspace_command("archive", "v1.1.0", "--output", str(missing), ok=False))
         self.assertFalse(list(missing.glob("*.zip")))
-        target = cached(self.workspace)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(cached(self.origin), target)
         # Archive must use the selected tag's object even when checkout content differs.

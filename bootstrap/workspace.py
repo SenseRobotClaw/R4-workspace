@@ -4,6 +4,7 @@ import argparse
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -19,9 +20,9 @@ TAG = re.compile(r"v\d+\.\d+\.\d+(?:-[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)?")
 PROTECTED = {"apps", "references", "output", ".r4"}
 
 
-def git(*arguments):
+def git(*arguments, env=None):
     result = subprocess.run(["git", "-C", str(ROOT), *arguments],
-                            capture_output=True, text=True)
+                            capture_output=True, text=True, env=env)
     if result.returncode:
         raise ValueError(result.stderr.strip() or result.stdout.strip()
                          or f"Git 操作失败 {arguments[0]}")
@@ -161,7 +162,8 @@ def archive_release(tag, output):
     with TemporaryDirectory(prefix=".workspace-archive-", dir=output) as temporary:
         source = Path(temporary) / "source.zip"
         complete = Path(temporary) / "complete.zip"
-        git("archive", "--format=zip", "--prefix=R4-Workspace/", f"--output={source}", revision)
+        git("archive", "--format=zip", "--prefix=R4-Workspace/", f"--output={source}", revision,
+            env={**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"})
         hydrate_release_zip(source, complete)
         with complete.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
