@@ -16,7 +16,7 @@
 
 **用户配合：** 工具确认设备确实不在线才请用户连接或通电；多台设备且目标无法确定时，用实物名称澄清目标，不要求用户解释网络与序列号。
 
-**依据与限制：** [部署入口](../platform-deployment.md)、[deliver Skill](../../../.agents/skills/deliver/SKILL.md)、[设备交付](../../../materials/pilot/README.md)。不安装未知包或借更新清除未知动作。
+**依据与限制：** [部署入口](../platform-deployment.md)、[deliver Skill](../../../.agents/skills/deliver/SKILL.md)、[设备交付](../delivery/README.md)。不安装未知包或借更新清除未知动作。
 
 ## DEP-002
 
@@ -32,7 +32,7 @@
 
 **用户配合：** 无法自动验证实体键时，请用户“按一次返回，告诉我是否回到桌面”。不问用户如何配置 Launcher。
 
-**依据与限制：** [设备交付与验收](../../../materials/pilot/README.md)、[SDK 运行边界](../sdk/README.md#运行与恢复边界)。棋盘 A 案例没有完成这一层验收。
+**依据与限制：** [设备交付与验收](../delivery/README.md)、[SDK 运行边界](../sdk/README.md#运行与恢复边界)。棋盘 A 案例没有完成这一层验收。
 
 ## DEP-003
 

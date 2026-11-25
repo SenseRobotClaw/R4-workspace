@@ -6,7 +6,7 @@
 
 第一次设计界面时，先读[机器人 WebUI 设计指南](../kit/docs/guides/ui.md)，核对布局、实体键和焦点验收。
 
-工作区更新见[发布说明](../bootstrap/README.md)。试点现场材料见[试点文档](../materials/pilot/README.md)。
+工作区更新见[发布说明](../bootstrap/README.md)。客户试点见[天使客户快速开始](angel-customer-quickstart.md)。现场交付与验收见[设备交付入口](../kit/docs/delivery/README.md)。
 
 设计与改进路线图：[Reachy Mini 对标设计](design/reachy-mini-alignment.md)。
 
