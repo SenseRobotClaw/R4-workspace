@@ -52,10 +52,10 @@
 
 | 示例 | `--example` 值 | 验收边界 |
 | --- | --- | --- |
-| 相机状态 | `camera-status` | 读取状态。样例不创建相机会话。 |
+| [相机单帧预览](../../examples/camera-single-frame/DEMO.md) | `camera-single-frame` | 先查相机状态，再读取一帧。PC 用测试图检查显示和缺能力提示。 |
 | 语音播报 | `speech-sample` | 用户点击后发出一次 TTS 请求。实际出声需要现场核对。 |
 | 设备信息查询 | `device-readouts` | 读 App 私有示例记录、设备版本及引擎棋种。 |
 
-运行 `./r4 app init apps/camera-status --template js --example camera-status` 创建相机状态示例。其他示例替换目录和参数。主机用 `./r4 test <app>` 验证能力公告的分支，再用 `./r4 dev <app>` 检查页面。真机按[交付入口](../delivery/README.md)单独验收。浏览器仅显示未连接时的界面，能力来自实际 Runtime。
+运行 `./r4 app init apps/my-camera-preview --template js --example camera-single-frame`，再按示例指南用 `./r4 test` 和 `./r4 preview` 验证。语音播报和设备信息用下文的测试桩模式。真机按[交付入口](../delivery/README.md)单独验收。
 
 无设备时，运行 `./r4 mock <app>` 用同源 SDK 接口验证有限的相机、语音、存储、系统和对弈回执。可用 `--fail tts.speak:TIMEOUT` 验证业务超时路径。详见[测试与验收](../guides/testing.md)。

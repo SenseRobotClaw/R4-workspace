@@ -1,6 +1,6 @@
 # 相机单帧预览
 
-点击「读取一帧」或按 OK，读取并解码一张 JPEG，确认相机会话关闭后再显示画面。改界面从 `index.html` 和 `style.css` 开始。调用链在 `preview.js`，设备连接和页面事件在 `app.js`。
+点击「读取一帧」或按 OK，读取并解码一张 JPEG，确认相机会话关闭后再显示画面。改界面从 `index.html` 和 `style.css` 开始。调用链在 `preview.js`，设备连接和页面事件在 `app.js`。流程在开会话前调用 `camera.getStatus` 检查占用。旧教程中的 `--example camera-status` 会创建本示例。
 
 ## 创建自己的 App
 

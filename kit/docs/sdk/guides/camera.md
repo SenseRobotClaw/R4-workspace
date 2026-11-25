@@ -8,6 +8,12 @@
 
 **完成判据**：所选镜头的图像解码成功且尺寸有效；拍照核对本次照片资源；退出后确认本应用持有的会话已释放。预览帧到达不等于已开始持续采集，拍照回执不等于照片已保存。
 
+## 从示例开始
+
+用 `./r4 app init apps/my-camera-preview --template js --example camera-single-frame` 创建[相机单帧预览](../../../examples/camera-single-frame/DEMO.md)。示例在打开会话前查询相机状态，读到一帧并解码后确认关闭，再显示画面。旧参数 `--example camera-status` 也会创建这个示例。
+
+运行 `./r4 preview apps/my-camera-preview`。在预览地址加 `?fixture=frame` 检查测试图，加 `?fixture=unavailable` 检查缺能力提示及无图状态。真实取帧、实体 OK 和会话释放在目标设备单独验收。
+
 ## 1. 能力与权限
 
 | 用途 | 方法 | 权限 | 能力名 |

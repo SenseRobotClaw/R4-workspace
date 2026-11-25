@@ -23,7 +23,8 @@ import validate_app
 KIT = Path(__file__).resolve().parents[1]
 ARCHITECTURE = "arm_cortex-a53_neon-fp-armv8"
 ASSETS = {"sdk.js": "sdk/sdk.js", "app-lifecycle.js": "framework/app-lifecycle.js"}
-CAPABILITY_EXAMPLES = ("camera-status", "camera-single-frame", "speech-sample", "device-readouts")
+CAPABILITY_EXAMPLES = ("camera-single-frame", "speech-sample", "device-readouts")
+EXAMPLE_ALIASES = {"camera-status": "camera-single-frame"}
 CONFIG = "r4.config.json"
 LEGACY_CONFIG = "app-package.json"
 STATIC_SUFFIXES = {".html", ".css", ".js", ".json", ".png", ".jpg", ".jpeg", ".webp",
@@ -112,7 +113,8 @@ def create(args):
     if args.example and args.template != "js":
         raise ValueError("示例使用原生 JS 模板")
     if args.example:
-        template = KIT / "examples" / args.example
+        example = EXAMPLE_ALIASES.get(args.example, args.example)
+        template = KIT / "examples" / example
     else:
         template = KIT / "templates" / ({
             "ts-vite": "ts-vite-app/web-app-vite-template",
@@ -409,7 +411,7 @@ def execute(args, run_log=None):
 
 def create_arguments(parser, default):
     parser.add_argument("app", type=Path)
-    parser.add_argument("--example", choices=("hello-robot", "pomodoro", *CAPABILITY_EXAMPLES))
+    parser.add_argument("--example", choices=("hello-robot", "pomodoro", *CAPABILITY_EXAMPLES, *EXAMPLE_ALIASES))
     parser.add_argument("--template", choices=("js", "ts-vite", "app"), default=default)
     parser.add_argument("--name", help="App 在设备上显示的名称")
     parser.add_argument("--no-git", action="store_true", help="跳过独立 Git 仓库初始化")

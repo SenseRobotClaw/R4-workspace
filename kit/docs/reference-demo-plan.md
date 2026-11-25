@@ -11,7 +11,7 @@
 | `apps/` | 从起点创建的个人 App，由开发者用独立 Git 仓库维护。 |
 | `output/` | IPK 等验证产物。 |
 
-相机 Demo 已并入 [kit/examples](../examples/camera-single-frame/DEMO.md)。可选的完整上游源码放在示例目录的 `local/` 下，保留自己的 Git 历史。现有入门示例见[示例索引](../examples/README.md)，复杂业务见[端到端案例](case-studies/README.md)。
+相机状态查询和单帧预览已合并为[相机单帧预览](../examples/camera-single-frame/DEMO.md)。新项目使用 `--example camera-single-frame`。旧参数 `--example camera-status` 仍创建同一个示例。已用新旧入口创建独立 App，并在 Chrome 验证测试图正常显示、能力缺失时提示且无图。真实画面、实体 OK 和会话释放待真机验收。可选的完整上游源码放在示例目录的 `local/` 下，保留自己的 Git 历史。现有入门示例见[示例索引](../examples/README.md)，复杂业务见[端到端案例](case-studies/README.md)。
 
 ## 按开发目标分类
 

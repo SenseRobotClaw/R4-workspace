@@ -74,6 +74,19 @@ async function main() {
         await page.getByText(/已占用，棋面保持原样/).waitFor();
       });
     }
+    await withApp(browser, root, 'camera-status', 'preview', {}, async (page) => {
+      const url = page.url();
+      await page.goto(url + '?fixture=frame');
+      await page.getByRole('button', {name: '读取一帧'}).click();
+      await page.getByRole('status').filter({hasText: 'PC 测试图已显示，会话已关闭'}).waitFor();
+      const frame = page.locator('#frame');
+      assert.equal(await frame.evaluate(image => image.naturalWidth), 320);
+
+      await page.goto(url + '?fixture=unavailable');
+      await page.getByRole('button', {name: '读取一帧'}).click();
+      await page.getByRole('status').filter({hasText: '相机预览能力不可用'}).waitFor();
+      assert(await frame.isHidden());
+    });
     await withApp(browser, root, 'speech-sample', 'mock', {args: ['--fail', 'tts.speak:TIMEOUT']}, async (page) => {
       const action = page.getByRole('button', {name: '播报示例'});
       await action.click();

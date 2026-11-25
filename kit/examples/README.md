@@ -11,7 +11,6 @@
 | 开始、暂停和重置离线计时 | [`pomodoro`](pomodoro/) | 在 `app.js` 调整专注时长。 | 用 `dev` 预览，开始、暂停、继续并重置。 |
 | 检查设备能力，触发一次安全回零练习 | [`hello-robot`](hello-robot/README.md) | 在 `index.html` 修改操作提示。 | 用 `simulate` 启动 MuJoCo，点击「执行回零」，确认显示完成。 |
 | 读取并显示一张预览帧 | [`camera-single-frame`](camera-single-frame/DEMO.md) | 在 `style.css` 调整预览区域。 | 用 `preview` 分别打开 `?fixture=frame` 和 `?fixture=unavailable`。点击按钮确认测试图可见，缺能力时提示且无图。 |
-| 查询相机状态 | [`camera-status`](camera-status/) | 在 `actions.js` 改查询按钮文案。 | 用 `mock` 打开页面，点击查询并核对状态回执。 |
 | 发送一次语音播报 | [`speech-sample`](speech-sample/) | 修改 `actions.js` 的 `text`。 | 用 `mock` 验证回执，再用 `mock --fail tts.speak:TIMEOUT` 验证超时提示。 |
 | 读取私有记录、设备版本或棋种 | [`device-readouts`](device-readouts/) | 在 `actions.js` 调整要显示的查询入口。 | 用 `mock` 点击保留的查询，核对结果来自对应方法。 |
 
