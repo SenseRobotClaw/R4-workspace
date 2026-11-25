@@ -9,6 +9,8 @@
   var page = AppLifecycle.page();
   var confirmation = 0;
   var started = false;
+  var previousPhase = 'idle';
+  var playFinishTone;
   var clock = document.getElementById('clock');
   var toggle = document.getElementById('toggle');
   var status = document.getElementById('status');
@@ -39,6 +41,8 @@
   function render() {
     var state = timer.read();
     var current = phase(state);
+    var justFinished = current === 'finished' && previousPhase !== 'finished';
+    previousPhase = current;
     var seconds = Math.ceil(state.remaining / 1000);
     var ratio = state.remaining / duration;
     if (confirmation && Date.now() >= confirmation) confirmation = 0;
@@ -66,6 +70,7 @@
       button.disabled = current === 'running' || current === 'paused' || !!confirmation;
       button.setAttribute('aria-pressed', String(index === selected));
     });
+    if (justFinished && playFinishTone && !document.hidden && !page.isDisposed()) playFinishTone();
   }
 
   function reset() {
@@ -121,8 +126,29 @@
   render();
   toggle.focus();
 
+  function prepareFinishTone(sdk) {
+    return sdk.device.getCapabilities().then(function (catalog) {
+      if (!catalog || !Array.isArray(catalog.capabilities)) return;
+      var available = catalog.capabilities.some(function (item) {
+        return item && item.name === 'audio.play' && item.available === true &&
+          Array.isArray(item.actions) && item.actions.indexOf('audio.play') >= 0;
+      });
+      if (!available) return;
+      playFinishTone = function () {
+        // Keep the URI's App ID aligned with app.json when renaming the example.
+        // The visual alert is already shown. A failed submission is not retried.
+        sdk.invoke('audio.play', {uri: 'app:///apps/pomodoro/audio/finish.wav', volume: 0.8})
+          .catch(function (failure) { console.warn('到点提示音提交失败', failure); });
+      };
+    });
+  }
+
   if (window.qt || window.parent !== window) {
-    AppLifecycle.connect({lifecycle: page, onKey: handleKey}).catch(function (failure) {
+    AppLifecycle.connect({lifecycle: page, onKey: handleKey}).then(function (sdk) {
+      return prepareFinishTone(sdk).catch(function (failure) {
+        console.warn('到点提示音不可用', failure);
+      });
+    }).catch(function (failure) {
       console.warn('设备按键连接失败', failure);
     });
   }

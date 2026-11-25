@@ -10,6 +10,7 @@
     "app.js",
     "sdk.js",
     "app-lifecycle.js",
-    "controls.js"
+    "controls.js",
+    "audio/finish.wav"
   ]
 }
