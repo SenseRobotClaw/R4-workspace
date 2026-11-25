@@ -5,7 +5,7 @@
 在工作区根目录创建 App：
 
 ```sh
-./r4 create apps/my-r4-app --template ts-vite
+./r4 app init apps/my-r4-app --template ts-vite
 cd apps/my-r4-app
 npm ci
 npm run build

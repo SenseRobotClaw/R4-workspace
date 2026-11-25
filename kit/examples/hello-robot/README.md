@@ -5,7 +5,7 @@
 从工作区根目录执行：
 
 ```sh
-./r4 create apps/hello-robot --example hello-robot
+./r4 app init apps/hello-robot --template js --example hello-robot
 ./r4 simulate apps/hello-robot
 ```
 

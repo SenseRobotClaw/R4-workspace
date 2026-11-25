@@ -5,7 +5,7 @@ description: 用最小 App 复现 R4 开发环境、预览、SDK、构建或交�
 
 # 排查 R4 App
 
-先定位当前 App 和最近日志，按[知识库](../../../kit/docs/knowledge/README.md)匹配用户现象。只有确需隔离环境或基线问题时，才从工作区创建最小 App：`./r4 create apps/debug-demo --example move-and-verify`，再检查和预览；同名目录已存在时换新名称。
+先定位当前 App 和最近日志，按[知识库](../../../kit/docs/knowledge/README.md)匹配用户现象。只有确需隔离环境或基线问题时，才从工作区创建最小 App：`./r4 app init apps/debug-demo --template js --example move-and-verify`，再检查和预览；同名目录已存在时换新名称。
 
 - 基线也失败时，核对 uv、Python 和锁文件。
 - 基线通过时，检查目标 App 的运行资源清单、生产构建时效、SDK 快照及浏览器控制台。

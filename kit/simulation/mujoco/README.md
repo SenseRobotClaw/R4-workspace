@@ -22,7 +22,7 @@
 ./r4 simulate apps/hello-robot
 ```
 
-`apps/hello-robot` 可先用 `./r4 create apps/hello-robot --example hello-robot` 创建。也可传入已有 App 的路径。工具按其运行清单组装相对资源，校验通过后启动本机静态服务和仿真会话。使用 SDK 的同源调用方式，连接后先查询能力，并识别能力响应的 `runtimeMode: "sim"`。当前 SDK 的 HTTP 握手使用兼容值 `mock`。调试协议时保留该值，验收按能力响应的 `runtimeMode: "sim"` 记录为 PC 仿真。
+`apps/hello-robot` 可先用 `./r4 app init apps/hello-robot --template js --example hello-robot` 创建。也可传入已有 App 的路径。工具按其运行清单组装相对资源，校验通过后启动本机静态服务和仿真会话。使用 SDK 的同源调用方式，连接后先查询能力，并识别能力响应的 `runtimeMode: "sim"`。当前 SDK 的 HTTP 握手使用兼容值 `mock`。调试协议时保留该值，验收按能力响应的 `runtimeMode: "sim"` 记录为 PC 仿真。
 
 | 已实现的 SDK 方法 | 需要的权限 | 范围 |
 | --- | --- | --- |
