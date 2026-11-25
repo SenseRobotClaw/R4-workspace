@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #0e1826; color: #fff; font: 22px/1.45 sans-serif; }
+main { min-height: 100vh; max-width: 1050px; margin: auto; padding: 24px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 24px; }
+section { min-width: min(280px, 100%); }
+h1 { font-size: 38px; margin: 0; }
+button, select { color: #fff; background: #24486a; border: 2px solid #82a1bf; border-radius: 8px; padding: 12px; font: inherit; }
+button:focus, select:focus { outline: 4px solid #ffd779; outline-offset: 2px; }
+button:disabled { opacity: .5; }
+canvas { background: #07101a; height: min(74vh, 520px); width: auto; border: 2px solid #557291; }
+img { width: min(100%, 480px); height: auto; }
+#results { max-height: 28vh; overflow: auto; }
+#board:not(canvas) { display: grid; grid-template-columns: repeat(7, 32px); gap: 2px; }
+#board span { width: 32px; height: 32px; background: #233b54; }
+#board .filled { background: #82d5b2; }

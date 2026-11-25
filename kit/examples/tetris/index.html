@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>单局俄罗斯方块</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./favicon.svg">
+</head>
+<body>
+  <main><canvas id="board" width="200" height="400" aria-label="方块棋盘"></canvas><section><h1>单局俄罗斯方块</h1><p id="status" role="status"></p><p>消行 <strong id="lines">0</strong></p><button id="run">开始</button> <button id="reset">重开</button><p id="input-status"></p><p>← → 移动 · ↑ 旋转 · ↓ 下落<br>OK 开始或暂停 · Back 暂停</p></section></main>
+  <script src="./sdk.js"></script>
+  <script src="./app-lifecycle.js"></script>
+  <script src="./game.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

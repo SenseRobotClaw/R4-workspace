@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "detect-objects",
+  "name": "单帧目标检测",
+  "version": "0.1.0",
+  "minRuntimeVersion": "0.3.0",
+  "entry": "index.html",
+  "display": {
+    "orientation": "landscape",
+    "fullscreen": true
+  },
+  "permissions": [
+    "input.keys",
+    "device.read",
+    "vision.observe"
+  ],
+  "network": {
+    "mode": "deny"
+  }
+}
