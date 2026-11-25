@@ -13,19 +13,19 @@ description: 创建 R4 App、接入 SDK，并用浏览器或 MuJoCo 验证功能
 
 ## 创建独立 App
 
-从工作区根目录运行。选定示例后替换示例名和项目名。
+从工作区根目录运行。以下用套件内的番茄钟说明创建流程。
 
 ```sh
-./r4 app init apps/my-board-app --template js --example move-and-verify --name "移棋并复核"
-./r4 test apps/my-board-app
-./r4 preview apps/my-board-app
+./r4 app init apps/my-timer --template js --example pomodoro --name "番茄钟"
+./r4 test apps/my-timer
+./r4 preview apps/my-timer
 ```
 
 `app init` 生成 App、`plan.md` 和 Git 忽略的 `agents.local.md`。编码前在计划中写清目标、范围、完成判据和待确认项。已有 App 先读现有计划和项目说明。本地文件只记录非敏感上下文。
 
 简单游戏用原生 JS。多模块项目可用 `--template ts-vite` 创建空白工程，再在 App 目录运行 `npm ci` 和 `npm run build`。创建时默认初始化 App 自己的 Git 仓库。
 
-以「移棋并复核」为例，在新 App 的 `task-config.js` 修改目标格。重启预览后，先验证空目标格，确认起点为空且目标格有预期棋子。再预占目标格，确认请求被拒绝且棋面保持原样。
+移棋任务优先复用已有的 `apps/move-letter-block`。目标交点在 `board-task.js`。用 `./r4 dev apps/move-letter-block` 验证正常落位和目标格占用，再用 MuJoCo 验证动作。详见[移动字母块复盘](../../../kit/docs/case-studies/move-letter-block.md)。
 
 按[从意图到验收](../../../kit/docs/reference/development-guide.md)记录失败分支、PC 验收证据和停止条件。设备操作以本次任务授权为准。
 

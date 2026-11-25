@@ -20,6 +20,8 @@ Git 检出版本先按 [Git LFS 说明](bootstrap/README.md#git-lfs-发行包)�
 
 工作区文档入口见 [R4 Workspace 文档](docs/README.md)。按开发目标选 Demo，见[参考 Demo 分类与首批任务](kit/docs/reference-demo-plan.md)。工作区更新和离线分发见[发布说明](bootstrap/README.md)。
 
+移动字母块示例位于工作区的 `apps/move-letter-block`。已有该 App 时，从工作区根目录运行 `./r4 dev apps/move-letter-block`。浏览器、MuJoCo 和真机各自的验收方式见[移动字母块复盘](kit/docs/case-studies/move-letter-block.md)。
+
 ## 工作区目录
 
 | 目录 | 用途 |

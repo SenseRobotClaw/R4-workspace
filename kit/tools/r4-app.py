@@ -204,8 +204,7 @@ def stage_file(source, stage, name):
     relative = PurePosixPath(name)
     if relative.suffix.lower() not in STATIC_SUFFIXES or name in {CONFIG, LEGACY_CONFIG}:
         raise ValueError(f"不支持的静态运行文件: {name}")
-    fallback = ASSETS | {"board-task.js": "examples/move-and-verify/board-task.js",
-                         "app-shell.js": "framework/app-shell.js"}
+    fallback = ASSETS | {"app-shell.js": "framework/app-shell.js"}
     actual = source / relative
     stop = source
     if name in fallback and not actual.exists() and not actual.is_symlink():
@@ -410,7 +409,7 @@ def execute(args, run_log=None):
 
 def create_arguments(parser, default):
     parser.add_argument("app", type=Path)
-    parser.add_argument("--example", choices=("move-and-verify", "hello-robot", "pomodoro", *CAPABILITY_EXAMPLES))
+    parser.add_argument("--example", choices=("hello-robot", "pomodoro", *CAPABILITY_EXAMPLES))
     parser.add_argument("--template", choices=("js", "ts-vite", "app"), default=default)
     parser.add_argument("--name", help="App 在设备上显示的名称")
     parser.add_argument("--no-git", action="store_true", help="跳过独立 Git 仓库初始化")

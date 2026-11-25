@@ -9,14 +9,13 @@
 | 用户目标 | 当前可创建的示例 | 第一处修改 | PC 先验收什么 |
 | --- | --- | --- | --- |
 | 按 OK 显示一张相机画面 | `camera-single-frame` | 在 `style.css` 调整预览区域 | 用浏览器分别检查 `?fixture=frame` 显示测试图、`?fixture=unavailable` 提示缺能力且无图。 |
-| 移动棋子并检查落位 | `move-and-verify` | 修改 `task-config.js` 的 `to` | 用二维棋盘验证空目标格和已占用目标格。 |
 | 做一个可开始、暂停的离线计时器 | `pomodoro` | 修改 `app.js` 的专注时长 | 在浏览器开始、暂停、继续，再重置。 |
 
 简化拼词和俄罗斯方块仍在规划中。想做这类 App，可用原生 JS 或 TypeScript + Vite 模板，再按[示例索引](../../examples/README.md#规划中的-demo)选择案例参考。
 
 ## 创建纯页面 App
 
-从工作区根目录运行以下命令。打开预览输出的地址，验证页面及本地交互。番茄钟示例包含专注、休息、暂停、继续和重置，无需设备权限。用另一个终端执行本地测试。
+从工作区根目录运行以下命令。打开预览输出的地址，验证页面及本地交互。番茄钟示例包含专注、休息、暂停、继续和重置，设备上只使用实体按键权限。用另一个终端执行本地测试。
 
 ```sh
 ./r4 app init apps/pomodoro --template js --example pomodoro --name "番茄钟"
@@ -26,18 +25,17 @@
 
 `app init` 同时生成计划和本地协作上下文。`agents.local.md` 默认由 Git 忽略。`dev` 使用与 `preview` 相同的校验和静态服务。`test` 校验运行资源并执行 App 的 Node 测试，报告仅适用于主机。
 
-## 运行二维棋盘示例
+## 运行移动字母块示例
 
-从工作区根目录创建、预览和检查。
+`apps/move-letter-block` 是独立 App，需已存在于工作区。它由 App 仓库单独管理，套件的 `--example` 列表只包含随套件提供的模板。从工作区根目录直接运行：
 
 ```sh
-./r4 app init apps/my-board-app --template js --example move-and-verify --name "移棋并复核"
-./r4 preview apps/my-board-app
-./r4 check apps/my-board-app
-./r4 package apps/my-board-app output
+./r4 dev apps/move-letter-block
+./r4 test apps/move-letter-block
+./r4 package apps/move-letter-block output
 ```
 
-这里使用浏览器预览 · 二维棋盘模拟。浏览器打开打印的地址。默认将 A2 的棋子移到 C2。更改 App 的 `task-config.js` 中的 `to` 后，重启预览并分别检查空目标格和占用目标格。预览发现源码变化时提示重启，以继续提供已校验的快照。
+浏览器选择「正常移棋」和「目标格占用」两种场景，核对落位及占用拦截。用 `./r4 simulate apps/move-letter-block` 验证 PC 动作。真机启动、归位和复核见[移动字母块复盘](../case-studies/move-letter-block.md)。
 
 | 文件 | 责任 |
 | --- | --- |

@@ -1,5 +1,7 @@
 # Agent 首次开发验收
 
+本页保留当时的验收结果。当前移棋示例见[移动字母块复盘](../kit/docs/case-studies/move-letter-block.md)。
+
 ## 基线与方法
 
 从提交 `10eba10` 导出干净源码，在临时目录叠加本轮 [起始页](../START-HERE.html)。在 macOS 上使用已安装的 uv、Git、Node 和 Chrome，未接入机器人。参考 Reachy Mini 的任务式验收，本轮由同一个 Codex 依次执行起始页的三条自然语言需求。此轮覆盖流程可执行性，未做独立 Agent 盲测或空电脑安装测试。

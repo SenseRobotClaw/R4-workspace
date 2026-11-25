@@ -29,7 +29,7 @@ class DeployPlatformTest(unittest.TestCase):
         self.workspace.mkdir()
         self.app = self.workspace / "apps/board-game"
         self.run_cmd(sys.executable, str(KIT / "tools/r4-app.py"), "create", str(self.app),
-                     "--example", "move-and-verify")
+                     "--example", "hello-robot")
         self.ipk_dir = self.workspace / "output"
         self.run_cmd(sys.executable, str(KIT / "tools/r4-app.py"), "package",
                      str(self.app), str(self.ipk_dir))
@@ -37,9 +37,9 @@ class DeployPlatformTest(unittest.TestCase):
         self.git("init", "--quiet")
         self.git("add", ".")
         self.git("-c", "user.name=R4 Test", "-c", "user.email=r4@example.invalid", "commit", "-qm", "Initial app")
-        task = self.app / "task-config.js"
+        task = self.app / "app.js"
         task.write_text(task.read_text() + "\n// staged design\n")
-        self.git("add", "task-config.js")
+        self.git("add", "app.js")
         task.write_text(task.read_text() + "\n// user working design\n")
         (self.app / "board-sketch.svg").write_text("<svg/>\n")
         self.before = self.snapshot()

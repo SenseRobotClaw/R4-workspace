@@ -20,7 +20,7 @@ class StandaloneProjectTest(unittest.TestCase):
     def test_standalone_project_has_reproducible_static_ipk(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            for args in (("create", "lesson", "--example", "move-and-verify"),
+            for args in (("create", "lesson", "--example", "hello-robot"),
                          ("check", "lesson"), ("package", "lesson", "build"),
                          ("package", "lesson", "repeat")):
                 result = self.run_cli(root, *args)
@@ -34,7 +34,7 @@ class StandaloneProjectTest(unittest.TestCase):
                     prefix = "./usr/share/web-apps/lesson/"
                     manifest = json.load(data.extractfile(prefix + "app.json"))
                     self.assertEqual(manifest["id"], "lesson")
-                    self.assertEqual(manifest["permissions"], ["input.keys"])
+                    self.assertEqual(manifest["permissions"], ["device.read", "arm.motion", "input.keys"])
                     targets = {entry.name.removeprefix(prefix) for entry in data if entry.isfile()}
                     declared = json.loads((root / "lesson/r4.config.json").read_text())["include"]
                     self.assertEqual(targets, set(declared))
@@ -42,7 +42,7 @@ class StandaloneProjectTest(unittest.TestCase):
             self.assertNotEqual(conflict.returncode, 0)
             self.assertIn("--force", conflict.stderr)
             self.assertEqual(self.run_cli(root, "package", "lesson", "build", "--force").returncode, 0)
-            for name in ("sdk.js", "app-lifecycle.js", "board-task.js", "README.md", "AGENTS.md", "CHANGELOG.md"):
+            for name in ("sdk.js", "app-lifecycle.js", "README.md", "AGENTS.md", "CHANGELOG.md"):
                 self.assertTrue((root / "lesson" / name).is_file(), name)
             self.assertTrue((root / "lesson/.git").is_dir())
 
@@ -63,11 +63,11 @@ class StandaloneProjectTest(unittest.TestCase):
     def test_legacy_source_uses_locked_assets_without_rewriting_project(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            result = self.run_cli(root, "create", "lesson", "--example", "move-and-verify", "--no-git")
+            result = self.run_cli(root, "create", "lesson", "--example", "hello-robot", "--no-git")
             self.assertEqual(result.returncode, 0, result.stderr)
             app = root / "lesson"
             (app / "r4.config.json").rename(app / "app-package.json")
-            for name in ("sdk.js", "app-lifecycle.js", "board-task.js"):
+            for name in ("sdk.js", "app-lifecycle.js"):
                 (app / name).unlink()
             result = self.run_cli(root, "check", "lesson")
             self.assertEqual(result.returncode, 0, result.stderr)

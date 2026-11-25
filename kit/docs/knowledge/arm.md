@@ -32,7 +32,7 @@
 
 **用户配合：** 只在目标含糊时澄清实物顺序，不问 Home 应调用哪个接口。
 
-**依据与限制：** [开发案例](../case-studies/board-a-to-left-tray.md)。本次用户要求启动 Home，不是 SDK 所有应用的统一默认。
+**依据与限制：** [棋盒搬运案例](../case-studies/board-a-to-left-tray.md)与[移动字母块启动验收](../case-studies/move-letter-block.md#真机启动先归位再观察棋盘)。启动 Home 由 App 的任务流程决定。
 
 ## ARM-003
 

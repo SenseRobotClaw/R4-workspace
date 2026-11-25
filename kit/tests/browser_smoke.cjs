@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const {spawn, execFileSync} = require('node:child_process');
 const {once} = require('node:events');
-const {mkdtempSync, rmSync} = require('node:fs');
+const {existsSync, mkdtempSync, rmSync} = require('node:fs');
 const {tmpdir} = require('node:os');
 const {resolve, join} = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -11,9 +11,10 @@ const workspace = resolve(process.env.R4_WORKSPACE || join(__dirname, '../..'));
 const cli = join(workspace, 'r4');
 
 async function withApp(browser, root, example, mode, options, test) {
-  const app = join(root, example);
-  execFileSync(cli, ['create', app, '--example', example, '--no-git'], {cwd: root});
-  const child = spawn(cli, [mode, app, '--port', '0', ...options], {
+  const existingApp = options.app;
+  const app = existingApp || join(root, example);
+  if (!existingApp) execFileSync(cli, ['create', app, '--example', example, '--no-git'], {cwd: root});
+  const child = spawn(cli, [mode, app, '--port', '0', ...(options.args || [])], {
     cwd: root, stdio: ['ignore', 'pipe', 'pipe'],
   });
   const closed = once(child, 'close');
@@ -54,7 +55,7 @@ async function main() {
   let browser;
   try {
     browser = await chromium.launch({executablePath: process.env.CHROME_EXECUTABLE});
-    await withApp(browser, root, 'pomodoro', 'dev', [], async (page) => {
+    await withApp(browser, root, 'pomodoro', 'dev', {}, async (page) => {
       await page.getByRole('button', {name: '开始', exact: true}).click();
       await page.locator('#clock', {hasText: '24:59'}).waitFor();
       await page.getByRole('button', {name: '暂停', exact: true}).click();
@@ -63,14 +64,17 @@ async function main() {
       await page.getByRole('button', {name: '重置', exact: true}).click();
       await page.locator('#clock', {hasText: '25:00'}).waitFor();
     });
-    await withApp(browser, root, 'move-and-verify', 'dev', [], async (page) => {
-      await page.getByRole('button', {name: '执行移棋'}).click();
-      await page.getByText(/复核完成/).waitFor();
-      await page.getByRole('button', {name: '重置为占用目标'}).click();
-      await page.getByRole('button', {name: '执行移棋'}).click();
-      await page.getByText(/目标格已占用，棋面未改变/).waitFor();
-    });
-    await withApp(browser, root, 'speech-sample', 'mock', ['--fail', 'tts.speak:TIMEOUT'], async (page) => {
+    const moveLetterBlock = join(workspace, 'apps/move-letter-block');
+    if (existsSync(join(moveLetterBlock, 'app.json'))) {
+      await withApp(browser, root, 'move-letter-block', 'dev', {app: moveLetterBlock}, async (page) => {
+        await page.getByRole('button', {name: '开始移棋'}).click();
+        await page.getByText(/已复核/).waitFor();
+        await page.getByRole('combobox').selectOption('occupied');
+        await page.getByRole('button', {name: '再来一次'}).click();
+        await page.getByText(/已占用，棋面保持原样/).waitFor();
+      });
+    }
+    await withApp(browser, root, 'speech-sample', 'mock', {args: ['--fail', 'tts.speak:TIMEOUT']}, async (page) => {
       const action = page.getByRole('button', {name: '播报示例'});
       await action.click();
       await page.getByRole('status').filter({hasText: /Mock.*结果未知/}).waitFor();

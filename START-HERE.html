@@ -22,9 +22,9 @@
 <h3>显示相机画面 · 单帧预览</h3>
 <blockquote>做一个点一下就显示一张画面的 App，把预览区域放大。电脑上用测试图验证；相机能力不可用时提示原因。检查并打包。</blockquote>
 <p><code>camera-single-frame</code>。浏览器验证测试图和缺能力提示。真机另验真实帧、实体 OK 和会话释放。</p>
-<h3>移动棋子 · 移棋并复核</h3>
-<blockquote>做一个把红棋从 A2 移到 D2 的 App。移动后检查原位为空、目标格有棋子；目标格有棋子时拒绝移动。在电脑上检查并打包。</blockquote>
-<p><code>move-and-verify</code>。浏览器二维棋盘验证规则。要练习模拟机械臂回零，选 <code>hello-robot</code> 的 MuJoCo 场景。真实识别、取放和复核需要设备验收。</p>
+<h3>移动字母块 · 取放并复核</h3>
+<blockquote>把一枚字母块移到 13 路围棋盘的中央交点。目标已占用时保持原位。移动后重新观察，确认原位为空且目标有字母块。</blockquote>
+<p>工作区已有 <code>apps/move-letter-block</code> 时，直接运行 <code>./r4 dev apps/move-letter-block</code>。动作仿真和真机验证见<a href="kit/docs/case-studies/move-letter-block.md">移动字母块复盘</a>。</p>
 <p>开发工具都在当前工作区的 <code>kit/</code>。更新时可以请 Agent 切换到指定发布版本。</p>
 <p>查看 <a href="README.md">工作区说明</a>和<a href="bootstrap/README.md">初始化步骤</a>。</p>
 </main>
