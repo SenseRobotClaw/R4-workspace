@@ -6,14 +6,14 @@
 
 | 你的情况 | 路径 | 工作区命令/说明 |
 | --- | --- | --- |
-| 只读 App，需要现场专项验收 | 只读快速验证 | `./r4 deploy --verify --serial SERIAL --app APP.ipk --sha256 SHA256` |
+| 观察或提示音 App，需要现场专项验收 | 快速真机验证 | `./r4 deploy --verify --serial SERIAL --app APP.ipk --sha256 SHA256` |
 | 运动 App，已有获批平台适配器和兼容清单 | 受控部署 | `./r4 deploy --adapter ADAPTER --target TARGET --app APP.ipk --sha256 SHA256 --apply` |
 | 运动 App，只有 USB ADB 开发机 | **当前无正式一键入口** | 按[开发机运行运动 App](run-motion-app.md)执行受控手工步骤；不要调用 verify_device.py 的内部函数 |
 | 安装后要在桌面保留、重启后还能打开 | Launcher 持久交付 | 见[登记、兼容包与重启验收](launcher-delivery.md)；当前无通用一键登记命令 |
 | 没有设备，只做开发或文档核对 | 本地检查/预览 | `./r4 check APP`、`./r4 preview APP`、`./r4 verify-docs APP` |
 | profiles 为空，或没有批准的签名发行配置 | 尚未配置正式平台部署 | 不猜适配器和版本，不把空清单当下载问题；开发机调试与正式发行分开处理 |
 
-套件目前的 platform-compat.json 中 profiles 为空，因此通用 deploy 不能自动推导一个可用正式目标。只读 --verify 不接受运动权限，不能通过改白名单或导入其内部函数将它变成运动运行入口。
+套件目前的 platform-compat.json 中 profiles 为空，因此通用 deploy 不能自动推导一个可用正式目标。快速真机验收 `--verify` 不接受运动权限，不能通过改白名单或导入其内部函数将它变成运动运行入口。
 
 从 `R4-Workspace` 根目录运行 `./r4 deploy`。提供指定设备、平台团队批准的设备适配器、App IPK 和已确认的 SHA-256。可以先不带 `--apply` 看计划。正常部署已有授权时，兼容设备可直接用 `--apply`。返回 `update-required` 时，确认计划后加 `--approve-update <approval>`；已变化的计划需要重新确认。现场签名包可以通过 `--bundle <本地 ZIP>` 提供。
 
@@ -48,7 +48,7 @@
 
 失败后可用 [部署日志](logs.md) 复查阶段并按会话导出设备诊断。
 
-## 一次性验证只读 App
+## 一次性快速真机验证
 
 指定 USB 设备和已校验的 IPK。从工作区运行：
 
@@ -57,9 +57,11 @@
   --app <App-IPK> --sha256 <IPK-SHA-256>
 ```
 
-入口适合先观察、检查目标格和报告结果的专项试点。它只接收声明只读权限的 IPK，使用独立 Device Local 会话。Launcher 正在运行时，先确认它位于桌面且无在途业务，再正常停止。设备报告可安装后上传并预检依赖。同版本仅在已安装文件摘要一致时复用，摘要不一致时停止。
+入口适合观察、检查目标格、播放提示音和报告结果的专项试点。IPK 声明的全部权限必须在以下范围内：`device.read`、`display.read`、`input.keys`、`vision.observe`、`audio.play`。工具使用独立 Device Local 会话。Launcher 正在运行时，先确认它位于桌面且无在途业务，再正常停止。设备报告可安装后上传并预检依赖。同版本仅在已安装文件摘要一致时复用，摘要不一致时停止。
 
-App 在任务结束时通过控制台发送一条 `R4_TASK_RESULT {"state":"blocked","code":"GRID_TRANSFER_UNAVAILABLE","timingsMs":{"total":7000}}`。工具只读取本次 App 版本和新 Runtime 会话的结果，收到后立即报告。运行状态空闲后停止验收会话，恢复原先的 Launcher 或停止状态。未知结果、超时或控制端改变时保留现场。默认等待结果最多 25 秒，按需使用 `--timeout` 调整。
+使用此入口前，确认目标版本会在任务结束时通过控制台发送一条 `R4_TASK_RESULT {"state":"blocked","code":"GRID_TRANSFER_UNAVAILABLE","timingsMs":{"total":7000}}`。工具只读取本次 App 版本和新 Runtime 会话的结果，收到后立即报告。运行状态空闲后停止验收会话，恢复原先的 Launcher 或停止状态。未知结果、超时或控制端改变时保留现场。默认等待结果最多 25 秒，按需使用 `--timeout` 调整。
+
+提示音是否可听由现场人员确认。App 的结果记录和 `audio.play` 的提交回执都不能证明扬声器实际出声。需要现场确认时，应在 App 发出任务结果前完成试听，以免验收会话提前收尾。
 
 每阶段耗时写到 `.r4/logs/`。分别输出到任务结果和到恢复完成的时间。诊断导出到 `output/diagnostics/`。此流程使用现有设备组件。需要更新平台、Launcher 登记或验证实际机械臂取放时，按对应交付流程执行。
 

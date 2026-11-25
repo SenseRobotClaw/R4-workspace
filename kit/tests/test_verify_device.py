@@ -24,6 +24,7 @@ class DeviceFixture:
         self.result_state = result_state
         self.preflight_failure = preflight_failure
         self.version = None
+        self.permissions = ["device.read"]
 
     def state(self):
         app_id = "example" if self.active in ("app", "app-stopped") else "web-launch"
@@ -31,7 +32,7 @@ class DeviceFixture:
         stopped = self.active.endswith("stopped")
         return {"state": "stopped" if stopped else "running", "appId": app_id,
                 "activeAppId": app_id, "appVersion": self.version, "sessionId": session,
-                "sdkBackend": "local", "permissions": ["device.read"], "display": {"rotation": 90}, "legacyControllers": [],
+                "sdkBackend": "local", "permissions": self.permissions if app_id == "example" else ["device.read"], "display": {"rotation": 90}, "legacyControllers": [],
                 "busy": False, "outcomeUnknown": False,
                 "resources": {"valid": True, "executing": [],
                               "summary": {"operationCount": 0, "canDeploy": stopped}}}
@@ -135,10 +136,20 @@ class VerifyDeviceTest(unittest.TestCase):
         self.assertEqual(fixture.active, "app")
         self.assertNotIn('"event": "task.result"', self.console.getvalue())
 
+    def test_audio_play_permission_allows_verification(self):
+        permissions = ["input.keys", "audio.play", "device.read"]
+        self.package, self.digest = self.make_package({**self.manifest, "permissions": permissions})
+        fixture = DeviceFixture(self.console)
+        fixture.permissions = permissions
+        self.run_fixture(fixture)
+        self.assertEqual(fixture.active, "launcher")
+        self.assertIn("push", fixture.calls)
+        self.assertIn('"event": "task.result"', self.console.getvalue())
+
     def test_motion_permission_rejected_before_device_commands(self):
         self.package, self.digest = self.make_package({**self.manifest, "permissions": ["arm.motion"]})
         fixture = DeviceFixture(self.console)
-        with self.assertRaisesRegex(ValueError, "只读 App"):
+        with self.assertRaisesRegex(ValueError, r"arm\.motion"):
             self.run_fixture(fixture)
         self.assertFalse(fixture.calls)
 

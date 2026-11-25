@@ -1,4 +1,4 @@
-"""Install a read-only App, obtain its task result, and restore the Launcher."""
+"""Install an App eligible for quick device verification, obtain its task result, and restore the Launcher."""
 
 import argparse
 from contextlib import contextmanager
@@ -22,7 +22,7 @@ RUNTIME = "/usr/bin/web-runtime"
 LAUNCHER = "/etc/init.d/start_web_runtime"
 RESULT_PREFIX = "R4_TASK_RESULT "
 END_STATES = {"verified", "missing", "blocked", "occupied", "unknown"}
-READ_ONLY_PERMISSIONS = {"device.read", "display.read", "input.keys", "vision.observe"}
+VERIFY_PERMISSIONS = {"device.read", "display.read", "input.keys", "vision.observe", "audio.play"}
 TIMING_KEYS = {"capabilities", "observe", "capture", "projection", "detection", "postprocess",
                "pages", "target", "total"}
 MAX_IPK = 72 * 1024 * 1024
@@ -85,9 +85,10 @@ def package_info(path, expected):
     version = manifest.get("version")
     require(isinstance(version, str) and APP_VERSION.fullmatch(version), "App 版本无效")
     permissions = manifest.get("permissions")
-    require(isinstance(permissions, list) and all(isinstance(item, str) and item in READ_ONLY_PERMISSIONS
-                                                  for item in permissions),
-            "快速真机验收只接收只读 App")
+    require(isinstance(permissions, list) and all(isinstance(item, str) for item in permissions),
+            "App 权限清单无效")
+    unsupported = sorted(set(permissions) - VERIFY_PERMISSIONS)
+    require(not unsupported, f"快速真机验收不支持以下权限：{', '.join(unsupported)}")
     return manifest, files
 
 
