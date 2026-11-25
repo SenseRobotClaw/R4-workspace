@@ -18,6 +18,22 @@
 
 工作区文档入口见 [R4 Workspace 文档](docs/README.md)。按开发目标选 Demo，见[参考 Demo 分类与首批任务](kit/docs/reference-demo-plan.md)。工作区更新和离线分发见[发布说明](bootstrap/README.md)。
 
+## 工作区目录
+
+| 目录 | 用途 |
+| --- | --- |
+| `apps/` | 放自己开发的 App。每个 App 可以独立管理 Git，工作区更新会保留这些项目。 |
+| [`kit/`](kit/README.md) | 平台开发套件。包括 SDK、[可运行示例](kit/examples/README.md)、新建模板、应用框架、[MuJoCo 仿真](kit/simulation/mujoco/README.md)以及检查和打包工具。创建自己的 App 时，从示例或模板生成到 `apps/`。 |
+| [`docs/`](docs/README.md) | 工作区级资料，包括客户快速上手、发布记录和设计文档。SDK 参考、开发指南和交付流程在 [`kit/docs/`](kit/docs/README.md)。 |
+| `output/` | 默认用于存放本地 IPK、验证结果及诊断导出。 |
+| [`.agents/skills/`](.agents/skills/README.md) | Coding Agent 的任务指引，覆盖环境准备、开发、调试、测试和交付。 |
+| [`bootstrap/`](bootstrap/README.md) | 维护工作区版本、验证更新及生成离线发布包。 |
+| [`packages/sdk/`](packages/sdk/README.md) | TypeScript 的 SDK 声明包，供编辑器提示和类型检查。 |
+| `.github/` | 仓库的持续集成、发布流程和贡献模板。 |
+| `.r4/` | 工具生成的本机数据，包括日志、平台包和缓存。 |
+
+`apps/`、`output/` 和 `.r4/` 由本地流程创建，首次获取工作区时可以尚未存在。
+
 ## 文档与重复运行检查
 
 App 修改后从工作区运行 `./r4 verify-docs apps/<app-id>`。该命令运行 App Node 测试并核对版本声明、打包脚本、当前验证摘要及本地 IPK；不证明新真机效果。见[文档事实源与升级清单](kit/docs/reference/app-validation.md)、[错误原文](kit/docs/reference/errors.md)、[按键](kit/docs/reference/keys.md)、[资源生命周期](kit/docs/reference/lifecycle.md)。
