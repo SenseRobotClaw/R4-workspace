@@ -4,14 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>语音播报</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main>
-    <h1>语音播报</h1>
-    <div id="actions"></div>
-    <p id="status" role="status">正在连接 Runtime</p>
-    <pre id="result"></pre>
+  <main class="shell">
+    <section class="speech-panel" aria-label="本次播报内容">
+      <p class="eyebrow">本次播报内容</p>
+      <div class="speech-content"><span class="voice-mark" aria-hidden="true">♪</span><p id="speech-text" class="speech-text"></p></div>
+      <p class="caption">按下 OK，听机器人读出这段话。</p>
+    </section>
+    <section class="control-panel" aria-label="播报操作与状态">
+      <header><h1>语音播报</h1><p class="lede">把文字读给你听。</p></header>
+      <div id="actions"></div>
+      <div class="readout"><p class="label">当前状态</p><p id="status" role="status" tabindex="0">正在连接 Runtime</p><p id="result" class="result"></p></div>
+    </section>
   </main>
+  <footer id="key-hint" class="key-hint" role="status">正在连接，请等待</footer>
   <script src="./sdk.js"></script>
   <script src="./app-lifecycle.js"></script>
   <script src="./app-shell.js"></script>

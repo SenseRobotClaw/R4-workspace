@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "speech-sample",
   "name": "语音播报",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {
@@ -11,7 +11,8 @@
   },
   "permissions": [
     "device.read",
-    "tts.speak"
+    "tts.speak",
+    "input.keys"
   ],
   "network": {
     "mode": "deny"

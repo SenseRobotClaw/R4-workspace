@@ -8,6 +8,7 @@
     "capability-probe.js",
     "sdk.js",
     "app-lifecycle.js",
-    "app-shell.js"
+    "app-shell.js",
+    "style.css"
   ]
 }
