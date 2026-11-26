@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "move-letter-block",
   "name": "移动字母块",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {

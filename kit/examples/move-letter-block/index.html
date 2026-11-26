@@ -8,15 +8,15 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main>
+  <main class="shell">
     <section class="board-panel" aria-label="13 路围棋棋盘">
-      <div class="board" id="board"></div>
+      <div class="board-wrap"><div class="board" id="board"></div></div>
     </section>
     <section class="actions">
       <p id="mode" class="mode">正在连接</p>
       <h1>移动字母块</h1>
       <p class="destination">目标交点 <strong id="destination"></strong></p>
-      <p id="status" role="status" aria-live="polite">正在准备棋盘</p>
+      <p id="status" tabindex="0" role="status" aria-live="polite">正在准备棋盘</p>
       <div id="scenarios" hidden>
         <label for="scenario">验收场景</label>
         <select id="scenario">
@@ -25,9 +25,9 @@
         </select>
       </div>
       <button id="run" type="button" disabled>开始移棋</button>
-      <p class="hint">OK 重来一次</p>
     </section>
   </main>
+  <footer id="key-hint" class="key-hint" role="status">正在准备，请等待 · 请移开手</footer>
   <script src="./sdk.js"></script>
   <script src="./app-lifecycle.js"></script>
   <script src="./board-task.js"></script>
