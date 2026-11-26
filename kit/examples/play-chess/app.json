@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "play-chess",
+  "name": "对弈游戏",
+  "version": "0.2.0-63",
+  "minRuntimeVersion": "0.3.0",
+  "entry": "index.html",
+  "display": {
+    "orientation": "landscape",
+    "fullscreen": true
+  },
+  "permissions": [
+    "device.read",
+    "input.keys",
+    "game.play",
+    "vision.observe",
+    "piece.placement",
+    "arm.motion",
+    "storage.read",
+    "storage.write",
+    "tts.speak"
+  ],
+  "network": {
+    "mode": "deny"
+  }
+}

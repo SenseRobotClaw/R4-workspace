@@ -1,0 +1,272 @@
+/* 1280×720 横屏离线界面；不依赖在线字体、GPU 动画或较新的 CSS API。 */
+* { box-sizing: border-box; }
+body { margin: 0; color: #203c31; background: #f5f3ec; font: 18px/1.5 sans-serif; }
+.image-asset-cache { position: fixed; left: -2px; top: -2px; width: 1px; height: 1px; overflow: hidden;
+  opacity: 0; pointer-events: none; }
+.image-asset-cache > img { position: static !important; width: 1px !important; height: 1px !important; max-width: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; border: 2px solid #ced8cd;
+  border-radius: 10px; background: #fffdf7; min-height: 48px; padding: 10px 20px; }
+button:focus { outline: 4px solid #b46c28; outline-offset: 3px; position: relative; z-index: 1; }
+button:disabled { opacity: .45; cursor: default; }
+button[aria-pressed="true"], .selected { border-color: #215d46; background: #e7efe6; }
+h1, h2, p { margin-top: 0; }
+h1 { font-size: 38px; line-height: 1.2; margin-bottom: 14px; }
+h2 { font-size: 22px; margin-bottom: 14px; }
+#app { display: flex; flex-direction: column; min-height: 100vh; height: 100vh; }
+header { height: 92px; flex: 0 0 auto; display: flex; align-items: center; padding: 16px 40px;
+  border-bottom: 1px solid #dce1d5; }
+.brand { display: flex; align-items: center; font-size: 22px; font-weight: bold; margin-right: auto; }
+.brand small { display: block; font-size: 13px; letter-spacing: 2px; font-weight: normal; color: #617368; }
+.brand-mark { background: #24553f; color: #fffdf7; border-radius: 12px; padding: 6px 13px;
+  font-size: 28px; margin-right: 14px; }
+.connection { border-radius: 20px; background: #e6eddf; padding: 6px 18px; font-size: 14px; margin-right: 20px; }
+.connection.mock { background: #f5dfb5; color: #754711; }
+.content { flex: 1; min-height: 0; overflow: auto; padding: 26px 40px; }
+.page-heading, .clock-heading { display: flex; align-items: center; justify-content: space-between; }
+.eyebrow { color: #6c7d6e; font-size: 14px; letter-spacing: 1px; margin-bottom: 8px; }
+.notice { background: #eeeee3; border-radius: 10px; padding: 14px 20px; font-size: 16px; }
+.notice p { margin-bottom: 4px; }
+.notice button { margin: 12px 12px 0 0; }
+.settings { margin-top: 22px; }
+.choices { display: flex; flex-wrap: wrap; margin: 0 0 24px; }
+.choice { min-width: 110px; margin: 0 12px 12px 0; }
+.muted, .setting-note { color: #65786b; font-size: 15px; }
+.setting-note { border-left: 3px solid #9cac94; padding-left: 16px; }
+.page-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
+.primary { background: #245b43; border-color: #245b43; color: white; min-width: 150px; }
+.quiet { background: transparent; }
+.danger { border-color: #c58e7a; color: #8c3c27; }
+/* 执方页标题及按键提示与围棋设置页一致；棋子保留圆形焦点。 */
+.is-side-screen .content { padding: 22px 40px; overflow: hidden; }
+.side-screen { height: 100%; display: flex; flex-direction: column; align-items: center; }
+.side-screen h1 { font-size: 32px; color: #754a21; text-align: center; }
+.side-options { width: 100%; max-width: 920px; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: space-around; margin: 0; }
+.side-key-hint { margin: 10px 0 0; font-size: 17px; color: #7a6a55; text-align: center; }
+button.side-choice, button.side-choice[aria-pressed="true"] { position: relative; width: 40%; max-width: 360px; min-height: 0;
+  padding: 0; border: 0; border-radius: 50%; background: transparent; }
+.side-choice::before { content: ''; display: block; padding-top: 100%; }
+.side-choice::after { content: ''; position: absolute; left: 3%; top: 3%; right: 3%; bottom: 3%;
+  border: 7px solid transparent; border-radius: 50%; pointer-events: none; }
+.side-choice:focus { outline: none; }
+.side-choice:focus::after { border-color: #1264ed; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #102c60; }
+.side-piece-window { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.clock-piece .side-piece-window { border-radius: 50%; }
+.side-piece-art { position: absolute; width: 200%; height: 400%; max-width: none; pointer-events: none; }
+.summary { text-align: center; color: #617568; }
+/* 参考中象棋钟：左蓝机器人、右橙红棋手，斜向分隔；仅突出身份与双方用时。 */
+.is-clock-screen .content { padding: 0; overflow: hidden; background: #0b1220; display: flex; align-items: center; }
+.players { width: 100%; height: 100%; display: flex; align-items: center; padding: 28px; }
+.player { position: relative; width: 50%; height: 88%; display: flex; flex-direction: column; justify-content: center;
+  padding: 30px 24px; color: #fff; opacity: .67; }
+.player.current { opacity: 1; }
+.player.current .time { text-shadow: 0 0 16px rgba(255,255,255,.18); }
+.player-top, .time { position: relative; z-index: 1; }
+.player-top { display: flex; align-items: center; justify-content: center; margin-bottom: 40px; }
+.player.robot .player-top, .player.robot .time { margin-right: 36px; }
+.player.human .player-top, .player.human .time { margin-left: 36px; }
+.player-top h2 { margin: 0 0 3px; font-size: 42px; }
+.clock-piece { position: relative; width: 94px; height: 94px; margin-right: 18px; flex-shrink: 0; }
+.side-label { font-size: 22px; color: #fff; }
+.time { text-align: center; font: bold 96px/1.2 monospace; letter-spacing: -3px; white-space: nowrap; }
+footer { display: flex; flex: 0 0 auto; justify-content: space-between; padding: 12px 40px;
+  border-top: 1px solid #dce1d5; color: #6f7d6c; font-size: 13px; }
+.overlay { position: fixed; z-index: 5; left: 0; top: 0; right: 0; bottom: 0; background: rgba(22,39,30,.60);
+  display: flex; align-items: center; justify-content: center; padding: 20px; }
+.dialog { background: #f8f6ef; border: 2px solid #d0d9c9; border-radius: 18px; padding: 26px 32px;
+  width: 620px; max-width: 100%; max-height: calc(100vh - 40px); overflow: auto; }
+.dialog h2 { font-size: 30px; }
+.dialog p { color: #60715f; font-size: 16px; }
+.dialog-actions { display: flex; justify-content: center; margin-top: 20px; }
+.dialog-actions button { margin: 0 8px; }
+.menu-list { display: flex; flex-direction: column; }
+.menu-list button { margin-bottom: 10px; text-align: left; }
+pre { white-space: pre-wrap; word-break: break-all; background: #edeedf; padding: 16px; max-height: 260px; overflow: auto; }
+.board-grid { display: grid; width: 100%; grid-gap: 1px; border: 2px solid #b7a481; background: #d2bf97; }
+.cell { display: flex; justify-content: center; align-items: center; min-height: 27px; height: 32px;
+  min-width: 0; padding: 0; border: 0; border-radius: 0; background: #eee0bc; font-size: 20px; }
+.cell.selected { outline: 3px solid #a04d23; }
+.piece { line-height: 1; }
+.piece.black { color: #1e2720; }
+.piece.white { color: #fbfbef; text-shadow: 1px 0 #333,-1px 0 #333,0 1px #333,0 -1px #333; }
+.piece.empty { color: #ac9468; }
+@media (max-width: 900px) {
+  header { padding: 12px 22px; } .content { padding: 22px; }
+  .time { font-size: 46px; }
+  .player { padding: 16px; } .player.current { padding: 15px; }
+  footer { padding: 10px 22px; font-size: 11px; }
+}
+@media (max-width: 600px) {
+  .connection { font-size: 11px; padding: 4px 8px; margin-right: 8px; }
+  .brand small { display: none; } header button { padding: 8px; font-size: 14px; }
+  h1 { font-size: 28px; } .time { font-size: 30px; } .avatar { display: none; }
+  .player-top { display: block; } .turn-tag { display: block; margin-top: 8px; }
+  .side-choice { padding: 18px; width: 45%; margin: 0 6px; }
+  .side-choice strong { font-size: 22px; } .clock-actions { flex-wrap: wrap; }
+  .clock-actions button { margin: 6px; } footer { display: block; }
+  footer span { display: block; } .progress li { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+.navigation-note { padding: 8px 40px; background: #eee5cd; color: #69512a; font-size: 15px; }
+.analysis-values { background: #e9eee2; border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+
+/* 五环首页：图片保持 2:1；五个真实按钮与图片圆环一一对齐。 */
+.is-games-screen .content { padding: 20px; display: flex; align-items: center; justify-content: center; }
+.games-home { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.games-home h1 { margin: 0 0 18px; font-size: 40px; letter-spacing: 6px; }
+.ring-shell { width: 100%; max-width: 1160px; display: flex; justify-content: center; }
+.ring-stage { position: relative; width: 100%; max-width: calc(200vh - 220px); }
+.ring-stage::before { content: ''; display: block; padding-top: 50%; }
+.ring-art { position: absolute; width: 100%; height: 100%; left: 0; top: 0; pointer-events: none; }
+.ring-choice { position: absolute; width: 29%; height: 58%; border: 0; border-radius: 50%;
+  background: transparent; padding: 0; min-height: 0; transform: translate(-50%, -50%); }
+.ring-choice::after { content: ''; position: absolute; left: 5%; top: 5%; right: 5%; bottom: 5%;
+  border: 10px solid transparent; border-radius: 50%; pointer-events: none; }
+.ring-choice:focus { position: absolute; outline: none; z-index: 2; }
+.ring-choice:focus::after { border-color: #1264ed; box-shadow: 0 0 0 4px #fff, 0 0 0 7px #102c60, 0 0 20px rgba(18,100,237,.55); }
+.ring-xiangqi { left: 20%; top: 31.5%; }
+.ring-go { left: 49.5%; top: 31.5%; }
+.ring-gomoku { left: 79.2%; top: 31.5%; }
+.ring-chess { left: 35.5%; top: 70.5%; }
+.ring-draughts { left: 63.4%; top: 70.5%; }
+@media (max-width: 800px) {
+  .games-home h1 { font-size: 32px; margin-bottom: 16px; }
+  .ring-choice::after { border-width: 8px; }
+}
+
+/* 五棋种共用门楼棋力界面；围棋保留独立路数页。 */
+.is-go-screen .content { padding: 22px 40px; overflow: hidden; }
+.go-screen { height: 100%; display: flex; flex-direction: column; text-align: center; }
+.go-screen h1 { font-size: 32px; color: #684621; margin: 0 0 10px; }
+.go-board-cards { display: flex; align-items: center; justify-content: center; flex: 1; min-height: 0; }
+.go-board-card { width: 30%; max-width: 360px; margin: 0 1.5%; padding: 8px 8px 18px;
+  background: #fffdf7; border: 2px solid #dac9ad; border-radius: 22px; }
+.go-board-card[aria-pressed="true"] { background: #fffdf7; border-color: #b47c35; }
+.go-board-card:focus { outline: 5px solid #1264ed; outline-offset: 5px; border-color: #fff; }
+.go-board-art { display: block; width: 100%; height: auto; border-radius: 14px; }
+.go-board-label { display: block; font-size: 38px; font-weight: bold; color: #66401e; margin-top: 6px; }
+.go-board-label small { font-size: 23px; margin-left: 6px; }
+.go-key-hint { margin: 10px 0 0; font-size: 17px; color: #7a6a55; }
+.go-level-viewport { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+.go-level-track { display: flex; width: 100%; height: 100%; transition: transform 240ms ease-out; }
+.go-level-scene { position: relative; flex: 0 0 100%; min-width: 0; height: 100%; }
+.go-gate-art { display: block; width: 100%; height: 100%; pointer-events: none; }
+.go-level-step { position: absolute; transform: translate(-50%,-50%); padding: 0; border: 3px solid transparent;
+  border-radius: 18px; background: transparent; color: #62401e; min-height: 0; }
+.go-level-step[aria-pressed="true"] { background: transparent; border-color: transparent; }
+.go-level-step:focus { position: absolute; outline: 5px solid #1264ed; outline-offset: 5px; background: rgba(18,100,237,.04); }
+.go-gate-0 { left: 19.4%; top: 64.5%; width: 19%; height: 29%; }
+.go-gate-1 { left: 49.3%; top: 52%; width: 25%; height: 38%; }
+.go-gate-2 { left: 80.6%; top: 40.5%; width: 31%; height: 47%; }
+.go-gate-number { position: absolute; top: 56%; left: 50%; transform: translate(-50%,-50%);
+  font-size: 24px; font-weight: bold; white-space: nowrap; }
+.go-gate-0 .go-gate-number { font-size: 20px; }
+.go-gate-1 .go-gate-number { top: 56%; }
+.go-gate-2 .go-gate-number { top: 59%; }
+/* 两座大门楼稍收高，给台基下方的名称预留空间。 */
+.go-scene-two .go-gate-art { height: 90%; }
+.go-scene-two .go-gate-0 { left: 30%; top: 47.7%; width: 31%; height: 49.5%; }
+.go-scene-two .go-gate-1 { left: 72%; top: 33.03%; width: 40%; height: 62.1%; }
+.go-scene-two .go-gate-0 .go-gate-number { top: 55%; }
+.go-scene-two .go-gate-1 .go-gate-number { top: 54%; }
+/* 名称在门楼焦点区域下方留出40px，放大时仍与门楼及台基分开。 */
+.go-gate-description { position: absolute; left: 50%; top: calc(100% + 40px); transform: translateX(-50%);
+  font-size: 24px; line-height: 1.3; font-weight: bold; white-space: nowrap; color: #765432; pointer-events: none; }
+.go-level-step:focus .go-gate-description { font-size: 32px; color: #164d9e; }
+.go-gate-1 .go-gate-description { top: calc(100% + 56px); }
+.go-gate-2 .go-gate-description { top: calc(100% + 72px); }
+.go-scene-two .go-gate-0 .go-gate-description { top: calc(100% + 88px); }
+.go-scene-two .go-gate-1 .go-gate-description { top: calc(100% + 112px); }
+
+/* 单档尾页只裁取一座门楼，居中放大；不绘制三门楼背景。 */
+.go-scene-single .go-gate-0 { left: 50%; top: 46%; width: 42%; height: 78%; }
+.single-gate-picture { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden;
+  pointer-events: none; border-radius: 12px; }
+.single-gate-art { position: absolute; width: 342.03%; height: 184.375%; max-width: none;
+  left: -118.84%; top: -51.5625%; pointer-events: none; }
+.go-scene-single .go-gate-number { top: 50%; font-size: 30px; }
+.go-page-indicator { height: 24px; color: #8c775b; font-size: 17px; }
+@media (max-width: 800px) {
+  .go-board-label { font-size: 28px; }
+  .go-gate-number { font-size: 17px; }
+  .go-gate-description { font-size: 18px; }
+  .go-level-step:focus .go-gate-description { font-size: 24px; }
+  .go-scene-single .go-gate-number { font-size: 24px; }
+}
+
+@media (max-width: 1000px) {
+  .players { padding: 18px; }
+  .player { padding: 20px 12px; }
+  .player .time { font-size: 62px; letter-spacing: -2px; }
+  .player-top h2 { font-size: 32px; }
+  .clock-piece { width: 74px; height: 74px; margin-right: 10px; }
+}
+@media (max-width: 600px) {
+  .players { padding: 10px; }
+  .player { padding: 14px 4px; }
+  .player .player-top { display: flex; margin-left: 0; margin-right: 0; margin-bottom: 28px; }
+  .player .time { font-size: 38px; letter-spacing: -1px; margin-left: 0; margin-right: 0; }
+  .player-top h2 { font-size: 23px; }
+  .clock-piece { width: 48px; height: 48px; margin-right: 6px; }
+  .side-label { font-size: 16px; }
+}
+
+/* 棋钟标题紧接双区；身份同行，计时始终处于各自区域中心。 */
+.clock-layout { width: 100%; height: 100%; display: flex; flex-direction: column; }
+.clock-titlebar { height: 112px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 38px; border-bottom: 1px solid #26364d; color: #f6f8ff; }
+.clock-game-icon { position: relative; display: block; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; }
+.clock-game-icon img { position: absolute; width: 344.827586%; height: 172.413793%; max-width: none; }
+.clock-level { font-size: 30px; font-weight: bold; }
+.clock-layout .players { position: relative; flex: 1; min-height: 0; height: auto; padding: 12px 28px 24px; align-items: stretch; }
+.clock-layout .player { height: 100%; }
+.player .player-top { position: absolute; top: 24px; left: 24px; right: 24px; margin: 0; justify-content: flex-start; }
+.player.robot .player-top, .player.human .player-top { margin: 0; }
+.player.human .player-top { flex-direction: row-reverse; }
+.player .clock-piece { position: relative; top: auto; left: auto; right: auto; width: 88px; height: 88px; margin: 0 18px 0 0; z-index: 1; }
+.player.human .clock-piece { margin: 0 0 0 18px; }
+.player-top h2 { white-space: nowrap; }
+.player .time { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); margin: 0; }
+.player.robot .time, .player.human .time { margin: 0; }
+.clock-versus { position: absolute; left: 48.3%; top: 50%; width: 76px; height: 134px; transform: translate(-50%,-50%); z-index: 3; pointer-events: none; }
+@media (max-width: 1000px) {
+  .clock-titlebar { height: 94px; padding: 12px 24px; }
+  .clock-game-icon { width: 68px; height: 68px; }
+  .clock-level { font-size: 24px; }
+  .clock-layout .players { padding: 10px 18px 18px; }
+  .player .player-top { top: 20px; left: 20px; right: 20px; }
+  .player .clock-piece { width: 66px; height: 66px; margin-right: 12px; }
+  .player.human .clock-piece { margin-left: 12px; margin-right: 0; }
+  .clock-versus { width: 58px; height: 104px; }
+}
+@media (max-width: 600px) {
+  .clock-titlebar { height: 80px; padding: 10px 16px; }
+  .clock-game-icon { width: 58px; height: 58px; }
+  .clock-level { font-size: 18px; }
+  .clock-layout .players { padding: 8px 10px 12px; }
+  .player .player-top { top: 14px; left: 12px; right: 12px; }
+  .player .clock-piece { width: 42px; height: 42px; margin-right: 6px; }
+  .player.human .clock-piece { margin-left: 6px; margin-right: 0; }
+  .player-top h2 { font-size: 20px; }
+  .clock-versus { width: 38px; height: 70px; }
+}
+
+/* 完整蓝红立体背景图；只作底图，所有动态文字和对战闪电保持 HTML/SVG 叠加。 */
+.clock-panels-art { position: absolute; left: 28px; top: 12px; width: calc(100% - 56px); height: calc(100% - 36px);
+  pointer-events: none; z-index: 0; }
+@media (max-width: 1000px) {
+  .clock-panels-art { left: 18px; top: 10px; width: calc(100% - 36px); height: calc(100% - 28px); }
+}
+@media (max-width: 600px) {
+  .clock-panels-art { left: 10px; top: 8px; width: calc(100% - 20px); height: calc(100% - 20px); }
+}
+
+/* 子菜单为独立全屏列表，上下键选择；Back 返回棋钟，Home 沿用桌面导航。 */
+.menu-screen { padding: 0; background: #0b1220; }
+.menu-screen .dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100vh; border: 0; border-radius: 0;
+  background: #0b1220; color: #fff; padding: 24px; }
+.menu-screen h2 { text-align: center; margin-bottom: 18px; color: #fff; }
+.menu-screen .menu-list { max-width: 620px; margin: 0 auto; }
+.menu-screen .menu-list button { color: #f6f8ff; background: #15243a; border-color: #40546f; min-height: 58px; font-size: 26px; margin-bottom: 9px; padding: 8px 24px; }
+.menu-screen .menu-list button:focus { outline-color: #70a7ff; background: #244470; }
+.menu-screen .menu-list button.danger { color: #ffbca2; }

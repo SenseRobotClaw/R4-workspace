@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "manifest": "app.json",
+  "include": [
+    "app.json",
+    "index.html",
+    "style.css",
+    "app.js",
+    "sdk.js",
+    "core.js",
+    "clock.js",
+    "chess-motion.js",
+    "assist-speech.js",
+    "device.js",
+    "controller.js",
+    "mock.js",
+    "view.js",
+    "assets/go-board-9-v1.png",
+    "assets/go-board-13-v1.png",
+    "assets/go-board-19-v1.png",
+    "assets/go-gates-v1.png",
+    "assets/go-gates-two-v1.png",
+    "assets/five-rings-v2.png",
+    "assets/side-pieces-v1.png",
+    "assets/side-pieces-clock-v1.png",
+    "assets/clock-panels-v1.png",
+    "app-lifecycle.js"
+  ],
+  "runtimeMinimum": "0.3.0-r127",
+  "plugins": {
+    "mcu-control": "0.3.0-r37",
+    "arm-control": "0.3.0-r26",
+    "vision-control": "0.3.0-r15",
+    "piece-placement": "0.3.0-r65",
+    "game-engine": "0.3.0-r23",
+    "app-storage": "0.3.0-r7",
+    "tts-control": "0.3.0-r34"
+  },
+  "sdk": {
+    "orderlyHome": false
+  },
+  "lifecycle": "explicit"
+}
