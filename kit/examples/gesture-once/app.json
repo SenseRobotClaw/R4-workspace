@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "gesture-once",
   "name": "单次手势识别",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {
