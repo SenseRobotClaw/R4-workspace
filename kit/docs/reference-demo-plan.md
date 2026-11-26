@@ -46,4 +46,3 @@
 | [单局俄罗斯方块](../examples/tetris/DEMO.md) | 浏览器交互与 Node 消行回归。 |
 | [单次手势](../examples/gesture-once/DEMO.md) | 浏览器测试图和 SDK 路由测试；真机待验。 |
 | [目标检测](../examples/detect-objects/DEMO.md) | 浏览器测试框及分页身份回归；真机待验。 |
-| [摆一个图案](../examples/place-one-pattern/DEMO.md) | PC 任务桩验证任务身份、执行失败和独立复核。 |

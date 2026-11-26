@@ -412,7 +412,7 @@ def execute(args, run_log=None):
 def create_arguments(parser, default):
     parser.add_argument("app", type=Path)
     parser.add_argument("--example", choices=("move-letter-block", "pomodoro", "word-game", "tetris", "gesture-once",
-                                              "detect-objects", "place-one-pattern", *CAPABILITY_EXAMPLES, *EXAMPLE_ALIASES))
+                                              "detect-objects", *CAPABILITY_EXAMPLES, *EXAMPLE_ALIASES))
     parser.add_argument("--template", choices=("js", "ts-vite", "app"), default=default)
     parser.add_argument("--name", help="App 在设备上显示的名称")
     parser.add_argument("--no-git", action="store_true", help="跳过独立 Git 仓库初始化")

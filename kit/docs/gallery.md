@@ -10,7 +10,6 @@
 | `tetris` | `./r4 dev apps/tetris` | [单局俄罗斯方块](../examples/tetris/DEMO.md)。验证即时输入和暂停。 |
 | `gesture-once` | `./r4 dev apps/gesture-once` | [单次手势](../examples/gesture-once/DEMO.md)。PC 使用标注测试图。 |
 | `detect-objects` | `./r4 dev apps/detect-objects` | [目标检测](../examples/detect-objects/DEMO.md)。PC 验证标签、检测框及缺结果。 |
-| `place-one-pattern` | `./r4 dev apps/place-one-pattern` | [摆一个图案](../examples/place-one-pattern/DEMO.md)。全程使用 PC 任务桩。 |
 | `speech-sample` | `./r4 mock apps/speech-sample` | [语音播报](assets/examples/speech-sample.png)。Mock 返回播报回执，听感需现场确认。 |
 
 真实字母识别和实体取放按[移动字母块复盘](case-studies/move-letter-block.md)验收。
