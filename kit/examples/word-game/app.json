@@ -1,11 +1,23 @@
 {
   "schemaVersion": 1,
   "id": "word-game",
-  "name": "字母拼词",
-  "version": "0.1.0",
+  "name": "看图拼词",
+  "version": "1.0.1",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
-  "display": {"orientation": "landscape", "fullscreen": true},
-  "permissions": ["input.keys"],
-  "network": {"mode": "deny"}
+  "display": {
+    "orientation": "landscape",
+    "fullscreen": true
+  },
+  "permissions": [
+    "device.read",
+    "display.read",
+    "input.keys",
+    "audio.play",
+    "vision.observe",
+    "audio.read"
+  ],
+  "network": {
+    "mode": "deny"
+  }
 }

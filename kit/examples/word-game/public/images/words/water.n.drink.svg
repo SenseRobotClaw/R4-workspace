@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="title">
+  <title id="title">水</title>
+  <metadata>{"word": "WATER", "senseId": "water.n.drink", "meaning": "水"}</metadata>
+  <rect x="1" y="1" width="238" height="178" rx="24" fill="#e4f2fc"/>
+  <g stroke="#354b4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M75 47h90l-10 102H85z" fill="#f6fbff"/>
+    <path d="M80 92q20 10 40 0t40 0l-5 57H85z" fill="#83c6e3"/>
+    <ellipse cx="120" cy="47" rx="45" ry="9" fill="#fff"/>
+    <path d="M120 60c-6 11-12 16-12 23a12 12 0 0 0 24 0c0-7-6-12-12-23z" fill="#83c6e3"/>
+      </g>
+</svg>

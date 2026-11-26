@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="title">
+  <title id="title">尺子</title>
+  <metadata>{"word": "RULER", "senseId": "ruler.n.measuring-tool", "meaning": "尺子"}</metadata>
+  <rect x="1" y="1" width="238" height="178" rx="24" fill="#e7f3df"/>
+  <g stroke="#354b4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-25 120 90)">
+      <rect x="35" y="69" width="170" height="43" rx="7" fill="#ebc76a"/>
+      <path d="M52 70v24m14-24v13m14-13v13m14-13v24m14-24v13m14-13v13m14-13v24m14-24v13m14-13v13m14-13v24" fill="none"/>
+      <circle cx="192" cy="94" r="4" fill="#fff1d5"/>
+    </g>
+      </g>
+</svg>

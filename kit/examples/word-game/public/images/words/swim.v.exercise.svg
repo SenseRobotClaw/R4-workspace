@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="title">
+  <title id="title">游泳</title>
+  <metadata>{"word": "SWIM", "senseId": "swim.v.exercise", "meaning": "游泳"}</metadata>
+  <rect x="1" y="1" width="238" height="178" rx="24" fill="#e1f3fb"/>
+  <g stroke="#354b4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 105q16-13 32 0t32 0 32 0 32 0 32 0 26 0v40H27z" fill="#86c9df"/>
+    <circle cx="156" cy="88" r="17" fill="#efbb96"/>
+    <path d="M142 86q-1-17 14-17 17 0 18 15z" fill="#f2ca64"/>
+    <path d="M144 88h18m-27 11-38-41-28 8m52 35-36-7-28 10" fill="none" stroke-width="8"/>
+    <path d="M34 123q14-10 28 0t28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#fff"/>
+      </g>
+</svg>

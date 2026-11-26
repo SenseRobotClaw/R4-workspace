@@ -1,0 +1,24 @@
+@font-face { font-family: 'Word Games CJK'; src: url('/fonts/NotoSansCJKsc-Regular.woff2') format('woff2'); font-display:swap; }
+@font-face { font-family: 'Word Games IPA'; src: url('/fonts/DejaVuSans.woff2') format('woff2'); font-display:swap; }
+:root { font-family:'Word Games CJK','Word Games IPA',sans-serif; color:#15314b; background:#eef7ff; --game-bg:#eef7ff; --game-ink:#15314b; --game-muted:#567994; --game-highlight:#ffd573; }
+* { box-sizing:border-box; }
+body { margin:0; }
+h1 { font-size:32px; margin:0; }
+h2 { font-size:24px; }
+button { font:inherit; min-height:44px; padding:8px 14px; background:white; border:2px solid #a6b7d8; border-radius:10px; color:inherit; cursor:pointer; }
+button:focus { outline:3px solid #1747b3; outline-offset:2px; }
+button:disabled { opacity:.5; cursor:default; }
+button[hidden] { display:none; }
+.shell { display:flex; flex-direction:column; width:100%; height:100vh; min-height:0; padding:calc(12px + var(--r4-safe-top, 0px)) calc(18px + var(--r4-safe-right, 0px)) calc(8px + var(--r4-safe-bottom, 0px)) calc(18px + var(--r4-safe-left, 0px)); overflow:hidden; }
+.shell header { flex:none; margin-bottom:12px; }
+.spelling-workspace { display:grid; grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); grid-gap:16px; flex:1; min-height:0; }
+.spelling-board-column { min-width:0; min-height:0; }
+.word-learning-card { display:flex; flex-direction:column; min-width:0; min-height:0; padding:20px; background:white; border:1px solid #dcebf6; border-radius:20px; overflow:auto; }
+.word-learning-card h2 { margin:0 0 12px; }
+.robot-game-actions { display:flex; flex-direction:column; }
+.robot-game-actions button + button { margin-top:10px; }
+.theme-actions nav { display:flex; flex-direction:column; }
+.theme-actions button { width:100%; margin-bottom:8px; min-height:42px; font-size:20px; }
+.theme-actions button[aria-pressed='true'] { border-color:#1747b3; background:#edf4ff; }
+.fixed-hint { flex:none; margin-top:10px; min-height:38px; padding:8px 4px 0; font-size:16px; border-top:1px solid #cedbea; }
+.picture-menu .lesson-card .picture-art { width:80%; max-height:260px; }

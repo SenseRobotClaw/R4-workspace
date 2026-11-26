@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="title"><title id="title">公共汽车</title><metadata>{&quot;word&quot;: &quot;BUS&quot;, &quot;senseId&quot;: &quot;bus.n.vehicle&quot;, &quot;meaning&quot;: &quot;公共汽车&quot;}</metadata><rect x="1" y="1" width="238" height="178" rx="24" fill="#fff3d8"/><g stroke="#354b4a" stroke-width="4">
+      <rect x="26" y="43" width="188" height="93" rx="14" fill="#e6b64d" />
+      <path d="M38 58h29v36H38zm42 0h29v36H80zm42 0h29v36h-29zm42 0h34v65h-34z" fill="#acd4d7" />
+      <circle cx="66" cy="139" r="18" fill="#354b4a" /><circle cx="177" cy="139" r="18" fill="#354b4a" />
+      <circle cx="66" cy="139" r="7" fill="#fff3d8" /><circle cx="177" cy="139" r="7" fill="#fff3d8" />
+    </g></svg>

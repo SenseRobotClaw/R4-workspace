@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="title">
+  <title id="title">跑步</title>
+  <metadata>{"word": "RUN", "senseId": "run.v.exercise", "meaning": "跑步"}</metadata>
+  <rect x="1" y="1" width="238" height="178" rx="24" fill="#e2f3e3"/>
+  <g stroke="#354b4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 145h184M36 104h26m-35 17h33" fill="none" stroke="#83a9a0"/>
+    <circle cx="145" cy="42" r="15" fill="#efbb96"/>
+    <path d="m122 67 22 10-20 34-25-13z" fill="#e68155"/>
+    <path d="m125 72-28 8-14-12m53 9 19 15 23-15m-61 29 29 17 24-6m-62-10-18 29-26 7" fill="none" stroke-width="8"/>
+      </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="title">
+  <title id="title">牛奶</title>
+  <metadata>{"word": "MILK", "senseId": "milk.n.drink", "meaning": "牛奶"}</metadata>
+  <rect x="1" y="1" width="238" height="178" rx="24" fill="#efe9fc"/>
+  <g stroke="#354b4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m78 60 20-28h50l19 28v89H78z" fill="#fffaf2"/>
+    <path d="M98 32v25l-20 3m20-3h50l19 3m-19-3V32m0 25v92" fill="none"/>
+    <path d="M78 95h70v37H78zm70 0h19v37h-19z" fill="#79a7c3"/>
+    <path d="M111 74c-9 15-18 23-18 33a18 18 0 0 0 36 0c0-10-9-18-18-33z" fill="#fff"/>
+      </g>
+</svg>

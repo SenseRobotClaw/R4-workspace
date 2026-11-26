@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "resources": [
+    {
+      "id": "cat.n.animal",
+      "word": "CAT",
+      "meaning": "猫",
+      "aliases": [],
+      "image": "./images/words/cat.n.animal.svg",
+      "audioKey": "en-US:cat",
+      "difficulty": 1,
+      "category": "animals",
+      "default": true
+    },
+    {
+      "id": "dog.n.animal",
+      "word": "DOG",
+      "meaning": "狗",
+      "aliases": [],
+      "image": "./images/words/dog.n.animal.svg",
+      "audioKey": "en-US:dog",
+      "difficulty": 1,
+      "category": "animals",
+      "default": true
+    },
+    {
+      "id": "bus.n.vehicle",
+      "word": "BUS",
+      "meaning": "公共汽车",
+      "aliases": [],
+      "image": "./images/words/bus.n.vehicle.svg",
+      "audioKey": "en-US:bus",
+      "difficulty": 1,
+      "category": "transport",
+      "default": true
+    },
+    {
+      "id": "duck.n.animal",
+      "word": "DUCK",
+      "meaning": "鸭子",
+      "aliases": [],
+      "image": "./images/words/duck.n.animal.svg",
+      "audioKey": "en-US:duck",
+      "difficulty": 1,
+      "category": "animals",
+      "default": true
+    },
+    {
+      "id": "apple.n.fruit",
+      "word": "APPLE",
+      "meaning": "苹果",
+      "aliases": [],
+      "image": "./images/words/apple.n.fruit.svg",
+      "audioKey": "en-US:apple",
+      "difficulty": 1,
+      "category": "fruit",
+      "default": true
+    },
+    {
+      "id": "pear.n.fruit",
+      "word": "PEAR",
+      "meaning": "梨",
+      "aliases": [
+        "梨子"
+      ],
+      "image": "./images/words/pear.n.fruit.svg",
+      "audioKey": "en-US:pear",
+      "difficulty": 1,
+      "category": "fruit",
+      "default": true
+    },
+    {
+      "id": "grape.n.fruit",
+      "word": "GRAPE",
+      "meaning": "葡萄",
+      "aliases": [],
+      "image": "./images/words/grape.n.fruit.svg",
+      "audioKey": "en-US:grape",
+      "difficulty": 1,
+      "category": "fruit",
+      "default": true
+    },
+    {
+      "id": "pen.n.writing-tool",
+      "word": "PEN",
+      "meaning": "钢笔",
+      "aliases": [],
+      "image": "./images/words/pen.n.writing-tool.svg",
+      "audioKey": "en-US:pen",
+      "difficulty": 1,
+      "category": "objects",
+      "default": true
+    },
+    {
+      "id": "car.n.vehicle",
+      "word": "CAR",
+      "meaning": "汽车",
+      "aliases": [],
+      "image": "./images/words/car.n.vehicle.svg",
+      "audioKey": "en-US:car",
+      "difficulty": 1,
+      "category": "transport",
+      "default": true
+    },
+    {
+      "id": "bike.n.bicycle",
+      "word": "BIKE",
+      "meaning": "自行车",
+      "aliases": [],
+      "image": "./images/words/bike.n.bicycle.svg",
+      "audioKey": "en-US:bike",
+      "difficulty": 1,
+      "category": "transport",
+      "default": true
+    },
+    {
+      "id": "run.v.exercise",
+      "word": "RUN",
+      "meaning": "跑步",
+      "aliases": [],
+      "image": "./images/words/run.v.exercise.svg",
+      "audioKey": "en-US:run",
+      "difficulty": 1,
+      "category": "sports",
+      "default": true
+    },
+    {
+      "id": "jump.v.exercise",
+      "word": "JUMP",
+      "meaning": "跳跃",
+      "aliases": [],
+      "image": "./images/words/jump.v.exercise.svg",
+      "audioKey": "en-US:jump",
+      "difficulty": 1,
+      "category": "sports",
+      "default": true
+    },
+    {
+      "id": "swim.v.exercise",
+      "word": "SWIM",
+      "meaning": "游泳",
+      "aliases": [],
+      "image": "./images/words/swim.v.exercise.svg",
+      "audioKey": "en-US:swim",
+      "difficulty": 1,
+      "category": "sports",
+      "default": true
+    },
+    {
+      "id": "pencil.n.writing-tool",
+      "word": "PENCIL",
+      "meaning": "铅笔",
+      "aliases": [],
+      "image": "./images/words/pencil.n.writing-tool.svg",
+      "audioKey": "en-US:pencil",
+      "difficulty": 1,
+      "category": "stationery",
+      "default": true
+    },
+    {
+      "id": "ruler.n.measuring-tool",
+      "word": "RULER",
+      "meaning": "尺子",
+      "aliases": [],
+      "image": "./images/words/ruler.n.measuring-tool.svg",
+      "audioKey": "en-US:ruler",
+      "difficulty": 1,
+      "category": "stationery",
+      "default": true
+    },
+    {
+      "id": "water.n.drink",
+      "word": "WATER",
+      "meaning": "水",
+      "aliases": [],
+      "image": "./images/words/water.n.drink.svg",
+      "audioKey": "en-US:water",
+      "difficulty": 1,
+      "category": "drinks",
+      "default": true
+    },
+    {
+      "id": "milk.n.drink",
+      "word": "MILK",
+      "meaning": "牛奶",
+      "aliases": [],
+      "image": "./images/words/milk.n.drink.svg",
+      "audioKey": "en-US:milk",
+      "difficulty": 1,
+      "category": "drinks",
+      "default": true
+    },
+    {
+      "id": "juice.n.drink",
+      "word": "JUICE",
+      "meaning": "果汁",
+      "aliases": [],
+      "image": "./images/words/juice.n.drink.svg",
+      "audioKey": "en-US:juice",
+      "difficulty": 1,
+      "category": "drinks",
+      "default": true
+    }
+  ]
+}

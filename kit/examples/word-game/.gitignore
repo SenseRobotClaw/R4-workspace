@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/sdk.js
+public/app-lifecycle.js
+src/generated/

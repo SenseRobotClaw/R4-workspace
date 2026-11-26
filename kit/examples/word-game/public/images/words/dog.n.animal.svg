@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="title"><title id="title">狗</title><metadata>{&quot;word&quot;: &quot;DOG&quot;, &quot;senseId&quot;: &quot;dog.n.animal&quot;, &quot;meaning&quot;: &quot;狗&quot;}</metadata><rect x="1" y="1" width="238" height="178" rx="24" fill="#fff3d8"/><g stroke="#664429" stroke-width="4" stroke-linejoin="round">
+      <ellipse cx="120" cy="93" rx="61" ry="64" fill="#dba46b" />
+      <path d="M70 43Q20 37 35 117q16 23 37-8zM170 43q50-6 35 74-16 23-37-8z" fill="#815332" />
+      <ellipse cx="120" cy="119" rx="35" ry="27" fill="#fff0cc" />
+      <path d="M91 83h1m56 0h1" stroke-width="10" stroke-linecap="round" />
+      <path d="M108 106h24l-12 13z" fill="#3e342c" /><path d="M120 120v10q-17 15-23 0m23 0q17 15 23 0" fill="none" />
+      <path d="M110 137q10 25 20 0" fill="#df8c8c" />
+    </g></svg>

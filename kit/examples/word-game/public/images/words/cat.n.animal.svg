@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="title"><title id="title">猫</title><metadata>{&quot;word&quot;: &quot;CAT&quot;, &quot;senseId&quot;: &quot;cat.n.animal&quot;, &quot;meaning&quot;: &quot;猫&quot;}</metadata><rect x="1" y="1" width="238" height="178" rx="24" fill="#fff3d8"/><g fill="#d89246" stroke="#664429" stroke-width="4" stroke-linejoin="round">
+      <path d="M66 65L58 24l44 24h36l44-24-8 41c30 68-1 89-54 89S36 133 66 65z" />
+      <path d="M78 51l-7-13 23 13m52 0 23-13-7 13" fill="#e8aaa0" />
+      <path d="M86 91h1m66 0h1" stroke-linecap="round" stroke-width="11" />
+      <path d="M112 108h16l-8 8z" fill="#a75c51" /><path d="M120 116v10m0-1q-10 12-20 0m20 0q10 12 20 0M80 111l-34-6m34 19-31 9m111-22 34-6m-34 19 31 9" fill="none" />
+    </g></svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="title">
+  <title id="title">果汁</title>
+  <metadata>{"word": "JUICE", "senseId": "juice.n.drink", "meaning": "果汁"}</metadata>
+  <rect x="1" y="1" width="238" height="178" rx="24" fill="#fff0d8"/>
+  <g stroke="#354b4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m129 86 17-53 24-9" fill="none" stroke="#7cab79" stroke-width="7"/>
+    <path d="M70 57h87l-11 93H82z" fill="#fffaf1"/>
+    <path d="M75 87q18 8 37 0t42 0l-8 63H82z" fill="#eea64d"/>
+    <ellipse cx="113.5" cy="57" rx="43.5" ry="8" fill="#fffaf1"/>
+    <path d="M150 140a28 28 0 1 1 44-35z" fill="#f1aa48"/>
+    <path d="m171 123-2-22m2 22 14-13m-14 13-14-12" fill="none" stroke="#fff2c9"/>
+      </g>
+</svg>

@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | 移动一枚字母块并复核落位 | [`move-letter-block`](move-letter-block/DEMO.md) | 在 `board-task.js` 修改目标交点。 | 浏览器验证落位和占用拒绝，再用 MuJoCo 检查仿真取放、回零和复核。 |
 | 开始、暂停和重置离线计时 | [`pomodoro`](pomodoro/) | 在 `app.js` 调整专注时长。 | 用 `dev` 预览，开始、暂停、继续并重置。 |
-| 选字母拼一个词并检查答案 | [`word-game`](word-game/DEMO.md) | 修改 `app.js` 的 `puzzle`。 | 用 `dev` 分别拼 CAT 和 TAC，核对正确、错误及重来。 |
+| 看图听音，用实体字母拼词 | [`word-game`](word-game/DEMO.md) | 修改 `src/domain/picture/lesson.ts` 的主题词表。 | 构建并运行主题流程测试；浏览器检查主题选择及设备缺失提示。 |
 | 读取并显示一张预览帧 | [`camera-single-frame`](camera-single-frame/DEMO.md) | 在 `style.css` 调整预览区域。 | 用 `preview` 分别打开 `?fixture=frame` 和 `?fixture=unavailable`。点击按钮确认测试图可见，缺能力时提示且无图。 |
 | 做一个实时方块游戏 | [`tetris`](tetris/DEMO.md) | 修改 `app.js` 的 `dropMs`。 | 检查移动、旋转、暂停、重开和消行规则。 |
 | 按 OK 识别一次手势 | [`gesture-once`](gesture-once/DEMO.md) | 修改 `observe.js` 的手势显示文字。 | 验证测试手势、无手势和观察不一致。 |
