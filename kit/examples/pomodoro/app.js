@@ -60,7 +60,7 @@
       idle: '← → 选时长 · OK 开始',
       running: 'OK 暂停 · Back 结束 · 时长已锁定',
       paused: 'OK 继续 · Back 结束 · 时长已锁定',
-      finished: 'OK 再来一次 · Back 返回'
+      finished: 'OK 再来一次 · Back 重置'
     }[current];
     if (keyHint.textContent !== hint) keyHint.textContent = hint;
     toggle.textContent = confirmation ? '结束本轮' : {
