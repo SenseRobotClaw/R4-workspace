@@ -10,6 +10,7 @@
 | 打包、Git、设备交付 | [deliver](.agents/skills/deliver/SKILL.md) |
 | PC 仿真验收 | [test-app 的 PC 仿真演示验收](.agents/skills/test-app/SKILL.md#pc-仿真演示验收) |
 | 复现失败 | [debug](.agents/skills/debug/SKILL.md) |
+| 只读查看机器人已有截图 | [screen-capture-analysis](.agents/skills/screen-capture-analysis/SKILL.md) |
 
 - 操作现有 App 前确认目标、App 自己的 Git 根目录和项目说明。新 App 默认建在 `apps/<app-id>/`。用 `./r4 app init` 建立计划和本地上下文，并按 [develop](.agents/skills/develop/SKILL.md) 验证。
 - App 迁移单独执行，保留用户源码、资源及 Git 工作树。按用户要求提交或推送。
