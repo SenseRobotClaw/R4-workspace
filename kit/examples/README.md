@@ -18,7 +18,7 @@
 | 显示一帧里的物体与检测框 | [`detect-objects`](detect-objects/DEMO.md) | 修改 `observe.js` 的检测阈值。 | 验证测试框、空结果和观察不一致。 |
 | 发送一次语音播报 | [`speech-sample`](speech-sample/) | 修改 `actions.js` 的 `text`。 | 用 `mock` 验证回执，再用 `mock --fail tts.speak:TIMEOUT` 验证超时提示。 |
 
-命令中的 `dev`、`preview`、`simulate`、`mock` 和 `test` 都接收 App 路径，例如 `./r4 test apps/<新-app-id>`。修改运行文件后重启预览。浏览器、测试桩和 MuJoCo 的结果按各自模式记录。真实相机帧、设备释放、实体按键和实际出声需单独验收。
+命令中的 `dev`、`preview`、`simulate`、`mock` 和 `test` 都接收 App 路径，例如 `./r4 test apps/<新-app-id>`。`word-game` 是 TypeScript + Preact + Vite 工程，创建后先在 App 目录执行 `npm ci`、`npm test` 和 `npm run build`；其余表中示例为原生 JavaScript。修改运行文件后重启预览。浏览器、测试桩和 MuJoCo 的结果按各自模式记录。真实相机帧、设备释放、实体按键和实际出声需单独验收。
 
 ## 规划中的 Demo
 
@@ -30,4 +30,4 @@
 
 可选的完整上游源码放在 `kit/examples/local/`，各自保留 Git 仓库。 完整拼词流程见 [Word Games 案例](../docs/case-studies/word-games.md)。
 
-完整截图、运行模式和未验证边界见[App 示例画廊](../docs/gallery.md)。相机单帧示例暂无画廊截图，验证步骤见其 Demo 指南。
+新版截图、当前清单版本、运行方式及实际验收边界见[App 示例画廊](../docs/gallery.md)。画廊分别标注浏览器测试图、真机截图与历史素材；截图不能替代真实声音或动作验收。

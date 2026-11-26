@@ -147,7 +147,7 @@ body { margin: 0; display: flex; flex-direction: column; }
 
 ## 参考实现
 
-布局可参考[番茄钟示例](../../examples/pomodoro/index.html)及其[样式](../../examples/pomodoro/style.css)，2:1 图片分栏可参考[相机单帧示例](../../examples/camera-single-frame/index.html)及其[样式](../../examples/camera-single-frame/style.css)。示例用于参考，具体布局要求以本页为准。
+布局可参考[番茄钟示例](../../examples/pomodoro/index.html)及其[样式](../../examples/pomodoro/style.css)，2:1 图片分栏可参考[相机单帧示例](../../examples/camera-single-frame/index.html)及其[样式](../../examples/camera-single-frame/style.css)。相机单帧页当前键位提示仍在右栏，仅作为 2:1 图像分栏参考；固定底行应按本页骨架实现。示例用于参考，具体布局要求以本页为准。当前截图和验收边界见[示例画廊](../gallery.md)。
 
 工作区内可直接使用[静态 App 模板](../../templates/static-app/web-app-template/index.html)。以下路径来自内部 `web-apps@7e6d854f`，仅作结构与交互参考，第三方可按本页和模板实现。内部参考中的字号不作为新 App 的默认值；新 App 按本页基线与实际可读性调整。
 

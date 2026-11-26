@@ -4,7 +4,7 @@
 
 初次参加试点的客户可从 [R4 Workspace 快速上手](quickstart.md)开始。
 
-第一次设计界面时，先读[机器人 WebUI 设计指南](../kit/docs/guides/ui.md)，核对布局、实体键和焦点验收。
+第一次设计界面时，先读[机器人 WebUI 设计指南](../kit/docs/guides/ui.md)，核对默认 2:1 布局、底部提示、实体键和焦点验收。当前示例截图与实际验收范围见[示例画廊](../kit/docs/gallery.md)，本轮变化见[发布说明](release-notes.md)。
 
 工作区更新见[发布说明](../bootstrap/README.md)。客户试点见[天使客户快速开始](quickstart.md)。现场交付与验收见[设备交付入口](../kit/docs/delivery/README.md)。
 

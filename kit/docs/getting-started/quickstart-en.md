@@ -8,7 +8,7 @@ uv sync --project kit --locked
 ./r4 dev apps/pomodoro
 ```
 
-Open the loopback URL printed by the command. See the [browser walkthrough](../assets/examples/pomodoro-demo.gif). Start the timer, pause it, resume it, reset it, then select the five-minute break. In another terminal from the workspace root, run:
+Open the loopback URL printed by the command. See the [historical browser walkthrough](../assets/examples/pomodoro-demo.gif) for the earlier UI, or the [current gallery](../gallery.md) for the updated layout. Start the timer, pause it, resume it, reset it, then select the five-minute break. In another terminal from the workspace root, run:
 
 ```sh
 ./r4 test apps/pomodoro

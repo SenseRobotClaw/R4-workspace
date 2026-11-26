@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "updatedDate": "2026-11-26",
+  "scope": "当前画廊使用的 9 张截图；截图只证明生成时的画面，不证明声音、动作或持续计时。真机照片复用本次会话已拉取的原 PNG，未触发新设备截图。",
+  "screenshots": [
+    {
+      "example": "pomodoro",
+      "file": "pomodoro.png",
+      "kind": "device-screen-capture",
+      "capturedAt": "2026-11-26T11:12:52.937+08:00",
+      "sourceFile": "screen-20261126T031252.937-000.png",
+      "scene": "到点状态，00:00 与“本段结束，休息一下”。",
+      "width": 1280,
+      "height": 720,
+      "sha256": "ae05cc9a527de579d42e4134de20aceb0e808e8041f34fc83ba002d59ab1ffe9"
+    },
+    {
+      "example": "speech-sample",
+      "file": "speech-sample.png",
+      "kind": "device-screen-capture",
+      "capturedAt": "2026-11-26T11:17:47.605+08:00",
+      "sourceFile": "screen-20261126T031747.605-000.png",
+      "scene": "播报完成回执，实际声音由现场确认。",
+      "width": 1280,
+      "height": 720,
+      "sha256": "ecc958d8c37dd9045ab09039289bbbbd1c7dbbc49c72d46c88302ec98761122d"
+    },
+    {
+      "example": "tetris",
+      "file": "tetris.png",
+      "kind": "device-screen-capture",
+      "capturedAt": "2026-11-26T11:30:41.693+08:00",
+      "sourceFile": "screen-20261126T033041.693-000.png",
+      "scene": "进行中，右栏显示已消行 4。",
+      "width": 1280,
+      "height": 720,
+      "sha256": "cf49060a68c7ec75fdde4a3d9583ba47cf8e33d1ec0e5a4b8e088f9a9c80ad3f"
+    },
+    {
+      "example": "gesture-once",
+      "file": "gesture-once.png",
+      "kind": "device-screen-capture",
+      "capturedAt": "2026-11-26T10:35:01.096+08:00",
+      "sourceFile": "screen-20261126T023501.096-000.png",
+      "scene": "真实手部标注画面，本帧结果为“其他”。",
+      "width": 1280,
+      "height": 720,
+      "sha256": "9ed56a45cb919bc36ba6746956b9324e3037dfe0f9f1b0ab76d7b026f97cc304"
+    },
+    {
+      "example": "move-letter-block",
+      "file": "move-letter-block.png",
+      "kind": "device-screen-capture",
+      "capturedAt": "2026-11-26T10:45:52.047+08:00",
+      "sourceFile": "screen-20261126T024552.047-000.png",
+      "scene": "观察进行中，不是成功落位截图。",
+      "width": 1280,
+      "height": 720,
+      "sha256": "780869314c0b907e60f0e5dc0835841920fe1867fdf9d450e795cd1f0258eec5"
+    },
+    {
+      "example": "word-game",
+      "file": "word-game.png",
+      "kind": "device-screen-capture",
+      "capturedAt": "2026-11-26T12:10:12.513+08:00",
+      "sourceFile": "screen-20261126T041012.513-000.png",
+      "scene": "水果学习关 GRAPE 答对反馈，3/3、8 分。",
+      "width": 1280,
+      "height": 720,
+      "sha256": "5e96d05a46ac7d8d969689024be4af13b7ceed1f95231489765aad0086b15e82"
+    },
+    {
+      "example": "play-chess",
+      "file": "play-chess.png",
+      "kind": "device-screen-capture",
+      "capturedAt": "2026-11-26T12:29:06.715+08:00",
+      "sourceFile": "screen-20261126T042906.715-000.png",
+      "scene": "围棋第 1 级双棋钟，双方用时 19 秒和 14 秒。",
+      "width": 1280,
+      "height": 720,
+      "sha256": "72a9c11acb34af62d95cbe33d2f23ed91f9b7384b1e38f64e00ae15395d50c5d"
+    },
+    {
+      "example": "camera-single-frame",
+      "file": "camera-single-frame-current.jpg",
+      "kind": "browser-fixture",
+      "capturedDate": "2026-11-26",
+      "previewPath": "camera-single-frame/?fixture=frame",
+      "scene": "PC FIXTURE，测试帧已显示，会话已关闭；键位提示在右栏。",
+      "sha256": "5fe44d1ee83f66799c2c9a1e0e2d47e6e210b5b8ab0b77a1768be3d93c2a5f11",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "example": "detect-objects",
+      "file": "detect-objects.jpg",
+      "kind": "browser-fixture",
+      "capturedDate": "2026-11-26",
+      "previewPath": "detect-objects/?fixture=normal",
+      "scene": "PC FIXTURE，合成棋子框和同帧目标列表。",
+      "sha256": "8a7a6cb1e4cc7859b2d3c1b929b3947882859c1c2700c520da7b1e98ffcecb80",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "historicalAssets": {
+    "camera-single-frame.png": "旧版浏览器测试图，保留供历史引用；当前画廊改用 camera-single-frame-current.jpg。",
+    "pomodoro-demo.gif": "旧版浏览器操作演示，布局不代表当前版本。",
+    "move-and-verify.png": "旧版素材，当前画廊改用 move-letter-block.png。"
+  }
+}
