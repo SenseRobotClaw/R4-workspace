@@ -14,6 +14,16 @@
 
 浏览器、MuJoCo 和机器人共用任务判定。浏览器用二维棋面检查界面及输入。MuJoCo 用套件象棋场景中的黑炮验证物理取放、释放与占用分支。围棋棋盘定位、真实字母识别和实体键由机器人验收。将目标维护在案例 App 的 `board-task.js`，由模拟、真机坐标换算和界面共同读取。修改目标后重跑正常和占用场景。
 
+## 从示例创建独立 App
+
+仅在主流程确为移动字母块时采用此起点：
+
+```sh
+./r4 app init apps/my-letter-block --template js --example move-letter-block --name "移动字母块"
+```
+
+先改新项目 `board-task.js` 的目标交点。浏览器验证正常落位和占用拒绝，再用 `./r4 simulate apps/my-letter-block` 核对仿真取放、回零和新观察。通过后用 `./r4 package apps/my-letter-block output/my-letter-block` 打包。真实字母识别和实物取放仍须机器人验收。
+
 ## 视觉异常先拍照，再改逻辑
 
 1. 获取当前观察的原图与全部候选页。用 `observationId` 核对图像和候选来自同一帧。记录候选数、边界框、置信度及 `observationIssues`。本示例关闭手掌检测。

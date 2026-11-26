@@ -13,19 +13,27 @@ description: 创建 R4 App、接入 SDK，并用浏览器或 MuJoCo 验证功能
 
 ## 创建独立 App
 
-从工作区根目录运行。机器人取放任务从套件内的「移动字母块」起步。已有用户 App 时优先在其独立仓库继续开发。
+从工作区根目录运行。机器人取放任务可从套件内的「移动字母块」起步。已有用户 App 时优先在其独立仓库继续开发。
 
 ```sh
-./r4 app init apps/my-letter-block --template js --example move-letter-block --name "移动字母块"
-./r4 test apps/my-letter-block
-./r4 dev apps/my-letter-block
+./r4 app init apps/my-app --template js --example <主示例名>
+./r4 test apps/my-app
+./r4 dev apps/my-app
 ```
 
 `app init` 生成 App、`plan.md` 和 Git 忽略的 `agents.local.md`。编码前在计划中写清目标、范围、完成判据和待确认项。已有 App 先读现有计划和项目说明。本地文件只记录非敏感上下文。
 
 简单游戏用原生 JS。多模块项目可用 `--template ts-vite` 创建空白工程，再在 App 目录运行 `npm ci` 和 `npm run build`。创建时默认初始化 App 自己的 Git 仓库。
 
-先改新项目 `board-task.js` 的目标交点。用浏览器检查正常落位和占用拒绝，再用 `./r4 simulate apps/my-letter-block` 核对仿真取放、回零和新观察。验收通过后用 `./r4 package apps/my-letter-block output/my-letter-block` 打包。见[示例指南](../../../kit/examples/move-letter-block/DEMO.md)。
+按所选示例的 DEMO.md 修改新 App。移动字母块的目标修改与占用验证见[开发案例](../../../kit/docs/case-studies/move-letter-block.md#从示例创建独立-app)。独立验收使用 [test-app](../test-app/SKILL.md)，打包与真机安装使用 [deliver](../deliver/SKILL.md)。
+
+## 按能力补齐开发流程
+
+- 纯页面或设备 UI：按[页面与按键](../../../kit/docs/guides/ui.md)实现焦点、状态和安全区。实际操作页面，实体键和设备权限按真机流程验收。
+- 相机、播报或存储：先读[能力索引](../../../kit/docs/sdk/README.md)，在计划中写明用户动作、资源所有者、完成证据与失败收尾。相机选 `camera-single-frame`，用 preview 验证测试图和能力不可用提示。语音选 `speech-sample`，用 `./r4 mock <app>` 和 `--fail METHOD:TIMEOUT` 验证回执及结果未知。私有记录按[音频与存储指南](../../../kit/docs/sdk/guides/audio-storage.md)接入。记录相机关闭、真实出声和私有数据的设备验收缺口。
+- 机械臂：实现或修改动作步骤时，先读[动作安全](../../../kit/docs/reference/motion-safety.md)及[生命周期](../../../kit/docs/reference/lifecycle.md)。每步核对设备公告、坐标系、状态和限制。资料不足时停止构造物理参数。修改编排器时运行 `node --test kit/tests/js/motion.test.cjs`；App 守卫按实际调用链验证。物理停止、急停、释放和真机复核仅在设备授权范围内执行。
+
+## 功能与异常验证
 
 按[从意图到验收](../../../kit/docs/reference/development-guide.md)记录失败分支、PC 验收证据和停止条件。设备操作以本次任务授权为准。
 

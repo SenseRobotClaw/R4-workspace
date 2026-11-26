@@ -83,19 +83,35 @@ class DocumentationLinksTest(unittest.TestCase):
         self.assertIn(workspace_index, {target for _, target in local_links(ROOT / "README.md")})
         self.assertIn(docs / "README.md", {target for _, target in local_links(workspace_index)})
 
+    def test_task_skill_index_matches_inventory(self):
+        skills = ROOT / ".agents/skills"
+        actual = {path.parent.name for path in skills.glob("*/SKILL.md")}
+        expected = {"setup", "develop", "test-app", "debug", "pc-debug",
+                    "screen-capture-analysis", "deliver", "deploy-platform-release"}
+        self.assertEqual(actual, expected)
+        indexed = {target.parent.name for _, target in local_links(skills / "README.md")
+                   if target.name == "SKILL.md"}
+        self.assertEqual(indexed, actual)
+
     def test_task_skill_commands_exist(self):
         cli = KIT / "tools/r4-app.py"
-        for name in ("create-ui-app", "create-camera-audio-app", "test-app", "publish-app", "motion-safety"):
+        for name in ("setup", "develop", "test-app", "debug", "pc-debug",
+                     "screen-capture-analysis", "deliver", "deploy-platform-release"):
             skill = ROOT / ".agents/skills" / name / "SKILL.md"
             text = skill.read_text(encoding="utf-8")
-            commands = set(re.findall(r"`\./r4 ([a-z-]+(?: init)?) [^`]+`", text))
-            if name == "motion-safety":
-                self.assertTrue((KIT / "tests/js/motion.test.cjs").is_file())
+            commands = set(re.findall(r"\./r4 (--help|[a-z][a-z-]*(?: init)?)\b", text))
+            if name in ("pc-debug", "screen-capture-analysis"):
+                # These workflows use ADB or a dedicated HTTP adapter.
                 continue
             self.assertTrue(commands, name)
             for command in sorted(commands):
                 with self.subTest(skill=name, command=command):
-                    result = subprocess.run([sys.executable, "-B", str(cli), *command.split(), "--help"],
+                    args = [str(cli), *command.split()]
+                    if command != "--help":
+                        args.append("--help")
+                    if command in ("deploy", "platform"):
+                        args = [str(KIT / "tools/deploy-app.py"), "--help"]
+                    result = subprocess.run([sys.executable, "-B", *args],
                                             capture_output=True, text=True, timeout=10)
                     self.assertEqual(result.returncode, 0, result.stderr)
 

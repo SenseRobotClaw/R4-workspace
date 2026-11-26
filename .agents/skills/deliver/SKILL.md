@@ -1,6 +1,6 @@
 ---
 name: deliver
-description: 检查、打包和部署 R4 App；需要桌面长期保留时处理 Launcher 登记、兼容包交付和重启验收；平台同步按独立授权执行。
+description: 检查、打包、私有目录签名发布和部署 R4 App；需要桌面长期保留时处理 Launcher 登记、兼容包交付和重启验收；平台同步按独立授权执行。
 ---
 
 # 交付 R4 App
@@ -23,6 +23,12 @@ description: 检查、打包和部署 R4 App；需要桌面长期保留时处理
 用户已授权交付时，Agent 自行完成包摘要、设备发现、版本核对和实际结果采集，不要求用户查序列号、哈希或执行技术命令。按[部署处理卡](../../../kit/docs/knowledge/deployment.md)判断下一步；目标设备确实无法确定时用实物名称澄清，缺少现场连接时再请用户接通。
 
 按[升级清单](../../../kit/docs/reference/app-validation.md)运行 `./r4 verify-docs <app>`：核对当前摘要、实际测试数、脚本 include 和包摘要；旧验收先归档，不改写成新版本通过。运动 App 只有 ADB 开发机时无正式一键入口，按[受控运行指南](../../../kit/docs/run-motion-app.md)执行；不能调用只读验收器内部函数或改权限白名单。
+
+## 私有签名目录发布（按需）
+
+先用 `./r4 test <app>` 检查组包和回归，再按[签名目录](../../../kit/docs/reference/app-catalog.md)运行 `./r4 publish <app> --catalog <目录> --key <密钥>`。仅使用任务批准的本地目录和已有密钥。
+
+按可信签名者配置运行 `./r4 install <id>@<版本> --dev`，核对摘要与 `file-simulation` 回执。该回执只证明文件模拟安装。要求机器人部署验证时，必须继续使用真机入口实际安装、启动并采集结果，不能用文件模拟安装替代。
 
 ## 安装并保留到桌面
 

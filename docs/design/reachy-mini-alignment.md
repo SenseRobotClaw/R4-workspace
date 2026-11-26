@@ -216,7 +216,7 @@ r4 publish apps/pomodoro --catalog <私有目录>
 文件：
 
 - `kit/framework/motion.js`：高层动作与安全辅助。
-- `.agents/skills/create-ui-app/`、`create-camera-audio-app/`、`test-app/`、`publish-app/`、`motion-safety/`。
+- `.agents/skills/`：setup、develop、test-app、debug、pc-debug、screen-capture-analysis、deliver、deploy-platform-release 八个入口；UI、设备能力和动作守卫归 develop，私有签名目录发布归 deliver。
 - `AGENTS.md`、`kit/AGENTS.md`：简短入口，指向 Skills 和文档地图。
 - `kit/docs/`、`docs/`：文档站、英文 Quickstart、贡献指南。
 - `.github/`：issue/PR 模板、release notes。
