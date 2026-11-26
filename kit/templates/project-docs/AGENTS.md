@@ -3,6 +3,8 @@
 ## 1. 任务与范围
 先读 README.md、app.json、r4.config.json 和[套件约定]({kit}/AGENTS.md)。只修改本 App，保留已有 Git 改动。用户讲目标，Agent 自行解决技术问题；设备授权按任务核对。
 
+界面设计遵循工作区 AGENTS.md 的默认布局和[统一 UI 设计指南]({kit}/docs/guides/ui.md)，通用规范不在本 App 重复维护。
+
 若有 plan.md 和 agents.local.md，先核对计划、验收方式及本地上下文。设备授权按任务单独核对。
 
 ## 2. 已知限制（开发前核对）
