@@ -8,7 +8,16 @@
   <link rel="icon" href="./favicon.svg">
 </head>
 <body>
-  <main><canvas id="board" width="200" height="400" aria-label="方块棋盘"></canvas><section><h1>单局俄罗斯方块</h1><p id="status" role="status"></p><p>消行 <strong id="lines">0</strong></p><button id="run">开始</button> <button id="reset">重开</button><p id="input-status"></p><p>← → 移动 · ↑ 旋转 · ↓ 下落<br>OK 开始或暂停 · Back 暂停</p></section></main>
+  <main class="shell">
+    <section class="game-panel" aria-label="俄罗斯方块游戏区"><canvas id="board" width="200" height="400" aria-label="方块棋盘"></canvas></section>
+    <section class="control-panel" aria-label="游戏操作与状态">
+      <header><p class="eyebrow">方向键操作 · 单局挑战</p><h1>俄罗斯方块</h1><p class="lede">移动、旋转，填满一行即可消除。</p></header>
+      <div class="readout"><p class="label">当前状态</p><p id="status" role="status"></p><p class="score">已消行 <strong id="lines">0</strong></p></div>
+      <div class="controls"><button id="run" type="button">开始</button><button id="reset" type="button">重开</button></div>
+      <p id="input-status" role="status"></p>
+    </section>
+  </main>
+  <footer id="key-hint" class="key-hint">OK / Enter 开始 · ← → 移动 · ↑ 旋转 · ↓ 下落</footer>
   <script src="./sdk.js"></script>
   <script src="./app-lifecycle.js"></script>
   <script src="./game.js"></script>

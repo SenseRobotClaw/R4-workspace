@@ -24,6 +24,13 @@
     piece.matrix.forEach((row, y) => row.forEach((filled, x) => {
       if (filled) cell(piece.x + x, piece.y + y, piece.type);
     }));
+    status.dataset.state = game.phase;
+    document.getElementById('key-hint').textContent = {
+      ready:'OK / Enter 开始 · ← → 移动 · ↑ 旋转 · ↓ 下落',
+      running:'← → 移动 · ↑ 旋转 · ↓ 下落 · OK / Back 暂停',
+      paused:'已暂停 · OK / Enter 继续 · 点击重开可开始新局',
+      gameover:'本局结束 · OK / Enter 再来一局'
+    }[game.phase];
     status.textContent = {ready:'准备开始', running:'进行中', paused:'已暂停', gameover:'本局结束'}[game.phase];
     toggle.textContent = {ready:'开始', running:'暂停', paused:'继续', gameover:'再来一局'}[game.phase];
     document.getElementById('lines').textContent = String(game.lines);
