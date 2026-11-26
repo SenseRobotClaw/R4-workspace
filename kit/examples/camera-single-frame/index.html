@@ -8,12 +8,20 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main>
-    <h1>相机单帧预览</h1>
-    <p id="status" role="status">准备中</p>
-    <img id="frame" alt="本次读取的相机预览帧" hidden>
-    <button id="read" type="button">读取一帧</button>
-    <p>OK / Enter 读取一帧</p>
+  <main class="shell">
+    <section class="preview-panel" aria-label="相机画面">
+      <div class="preview-stage">
+        <div class="empty-state" aria-hidden="true"><span class="camera-icon">◎</span><p>等待读取画面</p><small>按 OK 查看一帧</small></div>
+        <img id="frame" alt="本次读取的相机预览帧" hidden>
+      </div>
+    </section>
+    <section class="control-panel" aria-label="操作与提示">
+      <header><p class="eyebrow">CAMERA</p><h1>相机单帧预览</h1><p class="lede">按下 OK，查看此刻的画面。</p></header>
+      <button id="read" type="button">读取一帧</button>
+      <div class="readout"><p class="label">当前状态</p><p id="status" role="status">准备中</p></div>
+      <p class="key-hint"><kbd>OK</kbd> / Enter 读取一帧</p>
+      <p class="note">每次读取后自动关闭相机会话。<br>画面保留至下一次读取。</p>
+    </section>
   </main>
   <script src="./sdk.js"></script>
   <script src="./app-lifecycle.js"></script>
