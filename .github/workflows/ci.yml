@@ -71,6 +71,10 @@ jobs:
           ./r4 package apps/preview-smoke output/preview-smoke
           ./r4 verify-docs apps/preview-smoke > output/preview-smoke-docs.json
           python3 -c 'import json; r=json.load(open("output/preview-smoke-docs.json")); assert r["status"] == "passed" and r["validation"] == "not-recorded" and r["appId"] == "preview-smoke"'
+      - name: Install MuJoCo headless graphics dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libegl1 libegl-mesa0
       - name: Run documented MuJoCo headless preview
         env:
           MUJOCO_GL: egl
