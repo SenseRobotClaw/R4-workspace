@@ -10,8 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "kit/docs"
 LINK = re.compile(r"(\[[^\]\n]+\]\()([^\s)]+)(\))")
 FENCE = re.compile(r"(?ms)^(`{3,}|~{3,}).*?^\1\s*$")
-SOURCE_ROOTS = (ROOT / "kit", ROOT / ".agents/skills", ROOT / "materials", ROOT / "packages")
-SOURCE_TYPES = {".md", ".html", ".js", ".ts", ".py", ".json"}
+SOURCE_ROOTS = (ROOT / "kit", ROOT / ".agents/skills", ROOT / "materials", ROOT / "packages",
+                ROOT / ".github/workflows", ROOT / "bootstrap")
+SOURCE_TYPES = {".md", ".html", ".css", ".js", ".ts", ".py", ".json", ".yml", ".yaml"}
 sources = {}
 
 
@@ -30,7 +31,7 @@ def on_files(files, config):
                     or not source.is_file()):
                 continue
             relative = source.relative_to(ROOT)
-            if any(part.startswith(".") and part != ".agents" for part in relative.parts):
+            if any(part.startswith(".") and part not in {".agents", ".github"} for part in relative.parts):
                 continue
             uri = f"_workspace/{relative.as_posix().removeprefix('.')}.txt"
             files.append(File.generated(config, uri, abs_src_path=str(source)))

@@ -74,7 +74,7 @@ class StandaloneProjectTest(unittest.TestCase):
             self.assertFalse((app / "sdk.js").exists())
             self.assertFalse((app / ".git").exists())
 
-    def test_app_init_and_host_tests_with_zero_device_permissions(self):
+    def test_app_init_and_host_tests_with_pomodoro_permissions(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             result = self.run_cli(root, "app", "init", "pomodoro", "--no-git")
@@ -83,13 +83,14 @@ class StandaloneProjectTest(unittest.TestCase):
             self.assertTrue((app / "plan.md").is_file())
             self.assertTrue((app / "agents.local.md").is_file())
             self.assertIn("agents.local.md", (app / ".gitignore").read_text().splitlines())
-            self.assertEqual(json.loads((app / "app.json").read_text())["permissions"], [])
+            self.assertEqual(json.loads((app / "app.json").read_text())["permissions"],
+                             ["input.keys", "audio.play", "device.read"])
 
             result = self.run_cli(root, "test", "pomodoro")
             self.assertEqual(result.returncode, 0, result.stderr)
             evidence = json.loads(result.stdout)
             self.assertEqual(evidence["mode"], "host")
-            self.assertEqual(evidence["tests"], 1)
+            self.assertEqual(evidence["tests"], 9)
             self.assertFalse(evidence["deviceVerified"])
 
             (app / "timer.js").unlink()

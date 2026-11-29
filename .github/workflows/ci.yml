@@ -64,7 +64,7 @@ jobs:
           preview=$!
           trap 'kill "$preview" 2>/dev/null || true' EXIT
           curl --fail --silent --retry 20 --retry-connrefused http://127.0.0.1:8000/index.html > output/preview.html
-          curl --fail --silent http://127.0.0.1:8000/favicon.png >/dev/null
+          curl --fail --silent http://127.0.0.1:8000/favicon.svg >/dev/null
           grep -q '番茄钟' output/preview.html
           ./r4 test apps/preview-smoke
           ./r4 check apps/preview-smoke

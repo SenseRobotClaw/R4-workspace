@@ -10,6 +10,7 @@ export default [{
     globals: {
       window: 'readonly', document: 'readonly', module: 'readonly',
       R4AppShell: 'readonly', PomodoroTimer: 'readonly',
+      AppLifecycle: 'readonly', PomodoroControls: 'readonly', console: 'readonly',
     },
   },
   rules: {'no-undef': 'error', 'no-unused-vars': 'error'},

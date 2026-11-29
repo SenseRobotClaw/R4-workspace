@@ -87,7 +87,7 @@ async function main() {
     await withApp(browser, root, 'speech-sample', 'mock', {args: ['--fail', 'tts.speak:TIMEOUT']}, async (page) => {
       const action = page.getByRole('button', {name: '播报示例'});
       await action.click();
-      await page.getByRole('status').filter({hasText: /Mock.*结果未知/}).waitFor();
+      await page.locator('#status').filter({hasText: /Mock.*结果未知/}).waitFor();
       assert(await action.isDisabled());
     });
   } finally {

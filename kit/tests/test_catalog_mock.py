@@ -117,14 +117,15 @@ class CatalogTest(unittest.TestCase):
             self.assertNotEqual(repeated.returncode, 0)
             self.assertIn("拒绝覆盖", repeated.stderr)
             self.assertEqual(bundle.read_bytes(), original)
-            args = ("install", "timer@0.1.0", "--dev", "--catalog", "catalog", "--allowed-signers",
+            identifier = f"{manifest['appId']}@{manifest['version']}"
+            args = ("install", identifier, "--dev", "--catalog", "catalog", "--allowed-signers",
                     str(trust), "--signer", "fixture", "--target")
             blocked = root / "blocked"
             blocked.mkdir()
             (blocked / "device-state.json").write_text('{"running": false, "busy": true, "outcomeUnknown": false}')
             rejected = cli(*args, "blocked")
             self.assertIn("忙碌", rejected.stderr)
-            self.assertFalse((blocked / "timer@0.1.0").exists())
+            self.assertFalse((blocked / identifier).exists())
             target = root / "target"
             target.mkdir()
             lock = target / ".r4-install.lock"
@@ -133,14 +134,14 @@ class CatalogTest(unittest.TestCase):
             self.assertNotEqual(locked.returncode, 0)
             self.assertIn("rmdir", locked.stderr)
             self.assertTrue(lock.is_dir())
-            self.assertFalse((target / "timer@0.1.0").exists())
+            self.assertFalse((target / identifier).exists())
             lock.rmdir()
             result = cli(*args, "target")
             self.assertEqual(result.returncode, 0, result.stderr)
             receipt = json.loads(result.stdout)
             self.assertEqual(receipt["mode"], "file-simulation")
             self.assertFalse(receipt["deviceVerified"])
-            ipk = root / "target/timer@0.1.0/app.ipk"
+            ipk = target / identifier / "app.ipk"
             self.assertEqual(receipt["sha256"], hashlib.sha256(ipk.read_bytes()).hexdigest())
             self.assertNotEqual(cli(*args, "target").returncode, 0)
             with ZipFile(bundle) as archive:
