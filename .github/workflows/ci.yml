@@ -34,7 +34,8 @@ jobs:
       - run: npx --yes eslint@10.15.0 kit/framework/{app-shell,motion}.js kit/examples/speech-sample/capability-probe.js kit/examples/pomodoro/*.js
       - run: uv run --no-project --with-requirements docs/requirements.txt mkdocs build --strict --site-dir /tmp/r4-docs-site
   app-smoke:
-    runs-on: ubuntu-latest
+    # Playwright 1.57 supports Ubuntu 24.04, not the moving latest image.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
