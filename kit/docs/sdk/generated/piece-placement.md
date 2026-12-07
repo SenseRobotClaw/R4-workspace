@@ -6,10 +6,10 @@
 
 | 方法 | capability | 版本 | 权限 | 资源 |
 | --- | --- | --- | --- | --- |
-| `piecePlacement.getProfiles` | `piecePlacement.profiles` | `1.5` | `piece.placement` | `piece-placement` |
+| `piecePlacement.getProfiles` | `piecePlacement.profiles` | `1.6` | `piece.placement` | `piece-placement` |
 | `piecePlacement.getActiveJob` | `piecePlacement.activeJob` | `1.2` | `piece.placement` | `piece-placement` |
-| `piecePlacement.submit` | `piecePlacement.submit` | `1.5` | `piece.placement` | `piece-placement` |
-| `piecePlacement.start` | `piecePlacement.start` | `1.5` | `piece.placement` | `piece-placement` |
+| `piecePlacement.submit` | `piecePlacement.submit` | `1.6` | `piece.placement` | `piece-placement` |
+| `piecePlacement.start` | `piecePlacement.start` | `1.6` | `piece.placement` | `piece-placement` |
 | `piecePlacement.plan` | `piecePlacement.plan` | `1.5` | `piece.placement` | `piece-placement` |
 | `piecePlacement.advance` | `piecePlacement.advance` | `1.14` | `piece.placement` | `piece-placement` |
 | `piecePlacement.getStatus` | `piecePlacement.status` | `1.11` | `piece.placement` | `piece-placement` |
@@ -21,7 +21,7 @@
 {
   "id": "piece-placement",
   "package": "sdk-plugin-piece-placement",
-  "packageVersion": "0.3.0-r69",
+  "packageVersion": "0.3.0-r71",
   "minimumServiceVersion": "0.3.0-r78",
   "methods": [
     {
@@ -29,7 +29,7 @@
       "operation": "read",
       "executionDomain": "piece-placement",
       "capability": "piecePlacement.profiles",
-      "contractVersion": "1.5",
+      "contractVersion": "1.6",
       "permission": "piece.placement",
       "resource": "piece-placement",
       "policy": "native.v1",
@@ -52,7 +52,7 @@
       "name": "piecePlacement.submit",
       "executionDomain": "piece-placement",
       "capability": "piecePlacement.submit",
-      "contractVersion": "1.5",
+      "contractVersion": "1.6",
       "permission": "piece.placement",
       "resource": "piece-placement",
       "policy": "native.v1",
@@ -61,6 +61,13 @@
       "operation": "execute",
       "scopeLifecycle": "owned",
       "options": {
+        "executionModes": [
+          "default",
+          "sequential"
+        ],
+        "sequentialGameTypes": [
+          "chinese-chess"
+        ],
         "readyPose": "joint-zero",
         "asyncControl": true,
         "previousJobPolicy": "reject-active-until-cancelled",
@@ -77,13 +84,20 @@
       "operation": "execute",
       "executionDomain": "piece-placement",
       "capability": "piecePlacement.start",
-      "contractVersion": "1.5",
+      "contractVersion": "1.6",
       "permission": "piece.placement",
       "resource": "piece-placement",
       "policy": "native.v1",
       "visibility": "web",
       "access": "hardware",
       "options": {
+        "executionModes": [
+          "default",
+          "sequential"
+        ],
+        "sequentialGameTypes": [
+          "chinese-chess"
+        ],
         "scenarios": [
           "opening",
           "ending",
@@ -203,6 +217,14 @@
       }
     }
   ],
-  "events": []
+  "events": [
+    {
+      "topic": "piece.placement.job",
+      "role": "event.pieceplacement.publisher",
+      "delivery": "scoped",
+      "subscriptionPermission": "piece.placement",
+      "payload": "object.v1"
+    }
+  ]
 }
 ```

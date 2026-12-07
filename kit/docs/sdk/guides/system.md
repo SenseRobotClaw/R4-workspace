@@ -2,7 +2,7 @@
 
 **验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收实际设备设置与 Launcher 会话。
 
-**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.3.0）。**主参考**：`web-apps@7e6d854f` 的 `web-system-setting/app.js`；Launcher 变体为 `web-launch/launcher-api.js`。
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.14.0）。**主参考**：`web-apps@7e6d854f` 的 `web-system-setting/app.js`；Launcher 变体为 `web-launch/launcher-api.js`。
 
 **适用**：设备状态页、音量/亮度/网络设置、UI 模式切换，或需要理解 Launcher 的目录与返回行为。**不适用**：普通子 App 不需要声明 Launcher 的系统权限；子 App 只声明自己实际调用的能力。
 

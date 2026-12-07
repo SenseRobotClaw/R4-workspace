@@ -2,7 +2,7 @@
 
 **验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收画面、拍照和会话释放。
 
-**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.3.0）。**主参考**：`web-apps@7e6d854f` 的 `web-camera/app.js`；托管链路变体为 `placement-game/app.js`。
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.14.0）。**主参考**：`web-apps@7e6d854f` 的 `web-camera/app.js`；托管链路变体为 `placement-game/app.js`。
 
 **适用**：需要取景、拍照、切换镜头，或按已公告 Profile 采集双目帧。**不适用**：普通视觉识别不需要直接操作相机；先按 `vision.observe*` 或 `visionControl.*` 选择能力。
 

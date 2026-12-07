@@ -12,17 +12,30 @@ export interface PluginMethods {
   "arm.sudokuSupplyTransfer": {params: JsonObject; result: JsonObject};
   "arm.transferPiece": {params: JsonObject; result: JsonObject};
   "asr.cancel": {params: JsonObject; result: JsonObject};
-  "asr.recognize": {params: JsonObject; result: JsonObject};
+  "asr.recognize": {params: {"language": "zh-CN"; "asr_provider"?: "azure" | "sensetime"; "recordingUri": string; "timeoutMs"?: number}; result: JsonObject};
   "asr.stream.cancel": {params: JsonObject; result: JsonObject};
   "asr.stream.finish": {params: JsonObject; result: JsonObject};
+  "asr.stream.poll": {params: {"streamId": string; "recordingId": string}; result: JsonObject};
   "asr.stream.read": {params: JsonObject; result: JsonObject};
-  "asr.stream.start": {params: JsonObject; result: JsonObject};
+  "asr.stream.start": {params: {"language": "zh-CN"; "asr_provider"?: "azure" | "sensetime"; "maxDurationMs"?: number}; result: JsonObject};
   "asr.stream.write": {params: JsonObject; result: JsonObject};
+  "asr.transcription.cancel": {params: {"taskId": string}; result: {"schemaVersion": number; "createdAtMs"?: number; "durationMs": number; "processedMs": number; "submittedAudioMs": number; "resultCount": number; "currentStartMs"?: number; "failureKind"?: number; "taskId": string; "requestId": string; "recordingId": string; "asr_provider": "azure" | "sensetime"; "state": "queued" | "waiting" | "running" | "finishing" | "completed" | "cancelled" | "failed" | "interrupted"; "inFlight": boolean; "reason"?: string; "pendingState"?: string; "nativeCode"?: number}};
+  "asr.transcription.delete": {params: {"taskId": string}; result: {"deleted": boolean}};
+  "asr.transcription.get": {params: ({"taskId": string; "requestId"?: never} | {"taskId"?: never; "requestId": string}); result: {"schemaVersion": number; "createdAtMs"?: number; "durationMs": number; "processedMs": number; "submittedAudioMs": number; "resultCount": number; "currentStartMs"?: number; "failureKind"?: number; "taskId": string; "requestId": string; "recordingId": string; "asr_provider": "azure" | "sensetime"; "state": "queued" | "waiting" | "running" | "finishing" | "completed" | "cancelled" | "failed" | "interrupted"; "inFlight": boolean; "reason"?: string; "pendingState"?: string; "nativeCode"?: number}};
+  "asr.transcription.list": {params: {"offset"?: number}; result: {"tasks": Array<{"schemaVersion": number; "createdAtMs"?: number; "durationMs": number; "processedMs": number; "submittedAudioMs": number; "resultCount": number; "currentStartMs"?: number; "failureKind"?: number; "taskId": string; "requestId": string; "recordingId": string; "asr_provider": "azure" | "sensetime"; "state": "queued" | "waiting" | "running" | "finishing" | "completed" | "cancelled" | "failed" | "interrupted"; "inFlight": boolean; "reason"?: string; "pendingState"?: string; "nativeCode"?: number}>; "nextOffset": (number | null)}};
+  "asr.transcription.read": {params: {"taskId": string; "offset"?: number}; result: {"taskId": string; "segments": Array<{"index": number; "startMs": number; "endMs": number; "overlapMs": number; "text": string; "noSpeech": boolean; "submitted": boolean}>; "nextOffset": (number | null); "state": string}};
+  "asr.transcription.start": {params: {"requestId": string; "recordingId": string; "asr_provider"?: "azure" | "sensetime"}; result: {"schemaVersion": number; "createdAtMs"?: number; "durationMs": number; "processedMs": number; "submittedAudioMs": number; "resultCount": number; "currentStartMs"?: number; "failureKind"?: number; "taskId": string; "requestId": string; "recordingId": string; "asr_provider": "azure" | "sensetime"; "state": "queued" | "waiting" | "running" | "finishing" | "completed" | "cancelled" | "failed" | "interrupted"; "inFlight": boolean; "reason"?: string; "pendingState"?: string; "nativeCode"?: number}};
   "audio.cancelRecording": {params: JsonObject; result: JsonObject};
   "audio.createRecordingSegment": {params: JsonObject; result: JsonObject};
+  "audio.getPlayback": {params: {"playbackId": string}; result: {"playbackId": string; "runtimeEpoch": string; "state": "submitted" | "playing" | "completed" | "stopped" | "failed" | "outcome-unknown"; "nativeCode": number; "outcomeUnknown": boolean; "time": {"submittedAtMs": number; "sampledAtMs": number; "submissionElapsedMs": number; "durationMs": number; "nativeAcceptedAtMs": (number | null); "finishedAtMs": (number | null); "estimatedPositionMs": (number | null); "actualPositionMs": null; "actualStartAtMs": null; "errorBoundMs": null; "unit": "ms"; "clock": "service-monotonic"; "basis": "submission"; "positionKind": "estimate-from-submission"}}};
   "audio.getStatus": {params: JsonObject; result: JsonObject};
   "audio.getVolume": {params: JsonObject; result: JsonObject};
-  "audio.play": {params: JsonObject; result: JsonObject};
+  "audio.longRecording.delete": {params: {"recordingId": string}; result: {"deleted": boolean}};
+  "audio.longRecording.get": {params: ({"recordingId": string; "requestId"?: never} | {"recordingId"?: never; "requestId": string}); result: {"maxDurationMs": number; "durationMs": number; "bytes": number; "partCount": number; "capturedMs"?: number; "writtenMs"?: number; "queueBytes"?: number; "queueHighWaterBytes"?: number; "recordingId": string; "requestId": string; "state": "starting" | "recording" | "stopping" | "saving" | "completed" | "interrupted" | "failed"; "stopConfirmed": boolean; "reason"?: string; "collectionId"?: string; "indexResourceId"?: string; "format": {"sampleRate": number; "channels": number; "bitsPerSample": number}}};
+  "audio.longRecording.list": {params: {"offset"?: number}; result: {"recordings": Array<{"maxDurationMs": number; "durationMs": number; "bytes": number; "partCount": number; "capturedMs"?: number; "writtenMs"?: number; "queueBytes"?: number; "queueHighWaterBytes"?: number; "recordingId": string; "requestId": string; "state": "starting" | "recording" | "stopping" | "saving" | "completed" | "interrupted" | "failed"; "stopConfirmed": boolean; "reason"?: string; "collectionId"?: string; "indexResourceId"?: string; "format": {"sampleRate": number; "channels": number; "bitsPerSample": number}}>; "nextOffset": (number | null)}};
+  "audio.longRecording.start": {params: {"requestId": string; "maxDurationMs"?: number}; result: {"maxDurationMs": number; "durationMs": number; "bytes": number; "partCount": number; "capturedMs"?: number; "writtenMs"?: number; "queueBytes"?: number; "queueHighWaterBytes"?: number; "recordingId": string; "requestId": string; "state": "starting" | "recording" | "stopping" | "saving" | "completed" | "interrupted" | "failed"; "stopConfirmed": boolean; "reason"?: string; "collectionId"?: string; "indexResourceId"?: string; "format": {"sampleRate": number; "channels": number; "bitsPerSample": number}}};
+  "audio.longRecording.stop": {params: {"recordingId": string}; result: {"maxDurationMs": number; "durationMs": number; "bytes": number; "partCount": number; "capturedMs"?: number; "writtenMs"?: number; "queueBytes"?: number; "queueHighWaterBytes"?: number; "recordingId": string; "requestId": string; "state": "starting" | "recording" | "stopping" | "saving" | "completed" | "interrupted" | "failed"; "stopConfirmed": boolean; "reason"?: string; "collectionId"?: string; "indexResourceId"?: string; "format": {"sampleRate": number; "channels": number; "bitsPerSample": number}}};
+  "audio.play": {params: {"uri": string; "volume"?: number}; result: {"playbackId": string; "state": "playing" | "idle"}};
   "audio.readRecordingFrames": {params: JsonObject; result: JsonObject};
   "audio.setVolume": {params: JsonObject; result: JsonObject};
   "audio.startRecording": {params: JsonObject; result: JsonObject};
@@ -112,6 +125,30 @@ export interface PluginMethods {
   "piecePlacement.resume": {params: JsonObject; result: JsonObject};
   "piecePlacement.start": {params: JsonObject; result: JsonObject};
   "piecePlacement.submit": {params: JsonObject; result: JsonObject};
+  "resources.beginImport": {params: {"requestId": string; "manifestSha256": string; "fileCount": number; "totalBytes": number}; result: {"importId": string; "state": "staging" | "committing" | "failed" | "cancelled" | "committed"; "collectionId": (string | null); "collectionAvailable": boolean; "fileCount": number; "totalBytes": number; "failure": (string | null); "files": Array<{"name": string; "receivedBytes": number; "complete": boolean}>; "nextCursor": (string | null)}};
+  "resources.cancelImport": {params: {"importId": string}; result: {"importId": string; "state": "staging" | "committing" | "failed" | "cancelled" | "committed"; "collectionId": (string | null); "collectionAvailable": boolean; "fileCount": number; "totalBytes": number; "failure": (string | null); "files": Array<{"name": string; "receivedBytes": number; "complete": boolean}>; "nextCursor": (string | null)}};
+  "resources.capacity": {params: {}; result: {"quotaBytes": number; "usedBytes": number; "availableBytes": number; "maxFileBytes": number; "maxCollectionBytes": number; "maxFiles": number}};
+  "resources.commitImport": {params: {"importId": string}; result: {"importId": string; "state": "staging" | "committing" | "failed" | "cancelled" | "committed"; "collectionId": (string | null); "collectionAvailable": boolean; "fileCount": number; "totalBytes": number; "failure": (string | null); "files": Array<{"name": string; "receivedBytes": number; "complete": boolean}>; "nextCursor": (string | null)}};
+  "resources.deleteCollection": {params: {"collectionId": string}; result: {"deleted": boolean}};
+  "resources.deleteImport": {params: {"importId": string}; result: {"deleted": boolean}};
+  "resources.deleteResource": {params: {"resourceId": string}; result: {"deleted": boolean}};
+  "resources.getCollection": {params: {"collectionId": string; "cursor"?: string; "limit"?: number}; result: {"collectionId": string; "items": Array<{"name": string; "mimeType": "audio/wav" | "application/json" | "text/plain"; "sha256": string; "size": number}>; "nextCursor": (string | null)}};
+  "resources.getImport": {params: ({"importId": string; "cursor"?: string; "limit"?: number; "requestId"?: never} | {"importId"?: never; "cursor"?: string; "limit"?: number; "requestId": string}); result: {"importId": string; "state": "staging" | "committing" | "failed" | "cancelled" | "committed"; "collectionId": (string | null); "collectionAvailable": boolean; "fileCount": number; "totalBytes": number; "failure": (string | null); "files": Array<{"name": string; "receivedBytes": number; "complete": boolean}>; "nextCursor": (string | null)}};
+  "resources.getResource": {params: {"collectionId": string; "resourceId": string}; result: {"name": string; "mimeType": "audio/wav" | "application/json" | "text/plain"; "sha256": string; "size": number; "resourceId": string; "collectionId": string; "uri": string; "durationMs": number}};
+  "resources.listCollections": {params: {"cursor"?: string; "limit"?: number}; result: {"items": Array<{"collectionId": string; "size": number}>; "nextCursor": (string | null)}};
+  "resources.listResources": {params: {"cursor"?: string; "limit"?: number}; result: {"items": Array<{"resourceId": string; "size": number}>; "nextCursor": (string | null)}};
+  "resources.readText": {params: {"collectionId": string; "resourceId": string; "offsetBytes": number; "maxBytes": number}; result: {"text": string; "offsetBytes": number; "nextOffsetBytes": number; "hasMore": boolean}};
+  "resources.writeChunk": {params: {"importId": string; "name": string; "mimeType": "audio/wav" | "application/json" | "text/plain"; "sha256": string; "size": number; "offsetBytes": number; "dataBase64": string}; result: {"importId": string; "nextOffsetBytes": number; "complete": boolean}};
+  "speaker.enroll": {params: JsonObject; result: JsonObject};
+  "speaker.identify": {params: JsonObject; result: JsonObject};
+  "speaker.list": {params: JsonObject; result: JsonObject};
+  "speaker.remove": {params: JsonObject; result: JsonObject};
+  "speaker.status": {params: JsonObject; result: JsonObject};
+  "speaker.stream.cancel": {params: JsonObject; result: JsonObject};
+  "speaker.stream.finish": {params: JsonObject; result: JsonObject};
+  "speaker.stream.start": {params: JsonObject; result: JsonObject};
+  "speaker.stream.write": {params: JsonObject; result: JsonObject};
+  "speaker.verify": {params: JsonObject; result: JsonObject};
   "storage.appendEvent": {params: JsonObject; result: JsonObject};
   "storage.closeSession": {params: JsonObject; result: JsonObject};
   "storage.createSession": {params: JsonObject; result: JsonObject};
@@ -134,20 +171,23 @@ export interface PluginMethods {
   "system.getStatus": {params: JsonObject; result: JsonObject};
   "system.getTime": {params: JsonObject; result: JsonObject};
   "system.getVersions": {params: JsonObject; result: JsonObject};
+  "system.getVoiceInteraction": {params: JsonObject; result: JsonObject};
   "system.scanWifi": {params: JsonObject; result: JsonObject};
+  "system.setVoiceInteraction": {params: JsonObject; result: JsonObject};
   "system.switchUiMode": {params: JsonObject; result: JsonObject};
-  "tts.speak": {params: JsonObject; result: JsonObject};
+  "tts.speak": {params: {"language": "zh-CN"; "text": string; "volume"?: 0.5; "tts_provider"?: "azure" | "aliyun" | "sensetime"; "voice_id"?: string}; result: JsonObject};
   "tts.stop": {params: JsonObject; result: JsonObject};
   "tts.stream.cancel": {params: JsonObject; result: JsonObject};
   "tts.stream.finish": {params: JsonObject; result: JsonObject};
   "tts.stream.read": {params: JsonObject; result: JsonObject};
-  "tts.stream.start": {params: JsonObject; result: JsonObject};
+  "tts.stream.start": {params: {"language": "zh-CN"; "tts_provider"?: "azure" | "aliyun" | "sensetime"; "voice_id"?: string}; result: JsonObject};
   "tts.stream.write": {params: JsonObject; result: JsonObject};
   "vad.feed": {params: JsonObject; result: JsonObject};
   "vad.finish": {params: JsonObject; result: JsonObject};
   "vad.poll": {params: JsonObject; result: JsonObject};
   "vad.start": {params: JsonObject; result: JsonObject};
   "vision.checkSudokuHand": {params: JsonObject; result: JsonObject};
+  "vision.detectGestureLabels": {params: JsonObject; result: JsonObject};
   "vision.detectObjects": {params: JsonObject; result: JsonObject};
   "vision.getObservationPage": {params: JsonObject; result: JsonObject};
   "vision.getObservationPreview": {params: JsonObject; result: JsonObject};
@@ -163,6 +203,7 @@ export interface PluginMethods {
   "vision.observeSudoku": {params: JsonObject; result: JsonObject};
   "vision.observeSudokuSupply": {params: JsonObject; result: JsonObject};
   "vision.recognizeGestures": {params: JsonObject; result: JsonObject};
+  "vision.releaseGestureCamera": {params: JsonObject; result: JsonObject};
   "vision.releaseModel": {params: JsonObject; result: JsonObject};
   "visionChess.boardClassify": {params: JsonObject; result: JsonObject};
   "visionChess.boardLocate": {params: JsonObject; result: JsonObject};
@@ -217,16 +258,33 @@ export interface ContractSdk {
     "stream": {
       "cancel": (params?: PluginMethods["asr.stream.cancel"]["params"]) => Promise<PluginMethods["asr.stream.cancel"]["result"]>;
       "finish": (params?: PluginMethods["asr.stream.finish"]["params"]) => Promise<PluginMethods["asr.stream.finish"]["result"]>;
+      "poll": (params?: PluginMethods["asr.stream.poll"]["params"]) => Promise<PluginMethods["asr.stream.poll"]["result"]>;
       "read": (params?: PluginMethods["asr.stream.read"]["params"]) => Promise<PluginMethods["asr.stream.read"]["result"]>;
       "start": (params?: PluginMethods["asr.stream.start"]["params"]) => Promise<PluginMethods["asr.stream.start"]["result"]>;
       "write": (params?: PluginMethods["asr.stream.write"]["params"]) => Promise<PluginMethods["asr.stream.write"]["result"]>;
+    };
+    "transcription": {
+      "cancel": (params?: PluginMethods["asr.transcription.cancel"]["params"]) => Promise<PluginMethods["asr.transcription.cancel"]["result"]>;
+      "delete": (params?: PluginMethods["asr.transcription.delete"]["params"]) => Promise<PluginMethods["asr.transcription.delete"]["result"]>;
+      "get": (params?: PluginMethods["asr.transcription.get"]["params"]) => Promise<PluginMethods["asr.transcription.get"]["result"]>;
+      "list": (params?: PluginMethods["asr.transcription.list"]["params"]) => Promise<PluginMethods["asr.transcription.list"]["result"]>;
+      "read": (params?: PluginMethods["asr.transcription.read"]["params"]) => Promise<PluginMethods["asr.transcription.read"]["result"]>;
+      "start": (params?: PluginMethods["asr.transcription.start"]["params"]) => Promise<PluginMethods["asr.transcription.start"]["result"]>;
     };
   };
   "audio": {
     "cancelRecording": (params?: PluginMethods["audio.cancelRecording"]["params"]) => Promise<PluginMethods["audio.cancelRecording"]["result"]>;
     "createRecordingSegment": (params?: PluginMethods["audio.createRecordingSegment"]["params"]) => Promise<PluginMethods["audio.createRecordingSegment"]["result"]>;
+    "getPlayback": (params?: PluginMethods["audio.getPlayback"]["params"]) => Promise<PluginMethods["audio.getPlayback"]["result"]>;
     "getStatus": (params?: PluginMethods["audio.getStatus"]["params"]) => Promise<PluginMethods["audio.getStatus"]["result"]>;
     "getVolume": (params?: PluginMethods["audio.getVolume"]["params"]) => Promise<PluginMethods["audio.getVolume"]["result"]>;
+    "longRecording": {
+      "delete": (params?: PluginMethods["audio.longRecording.delete"]["params"]) => Promise<PluginMethods["audio.longRecording.delete"]["result"]>;
+      "get": (params?: PluginMethods["audio.longRecording.get"]["params"]) => Promise<PluginMethods["audio.longRecording.get"]["result"]>;
+      "list": (params?: PluginMethods["audio.longRecording.list"]["params"]) => Promise<PluginMethods["audio.longRecording.list"]["result"]>;
+      "start": (params?: PluginMethods["audio.longRecording.start"]["params"]) => Promise<PluginMethods["audio.longRecording.start"]["result"]>;
+      "stop": (params?: PluginMethods["audio.longRecording.stop"]["params"]) => Promise<PluginMethods["audio.longRecording.stop"]["result"]>;
+    };
     "play": (params?: PluginMethods["audio.play"]["params"]) => Promise<PluginMethods["audio.play"]["result"]>;
     "readRecordingFrames": (params?: PluginMethods["audio.readRecordingFrames"]["params"]) => Promise<PluginMethods["audio.readRecordingFrames"]["result"]>;
     "setVolume": (params?: PluginMethods["audio.setVolume"]["params"]) => Promise<PluginMethods["audio.setVolume"]["result"]>;
@@ -330,6 +388,36 @@ export interface ContractSdk {
     "start": (params?: PluginMethods["piecePlacement.start"]["params"]) => Promise<PluginMethods["piecePlacement.start"]["result"]>;
     "submit": (params?: PluginMethods["piecePlacement.submit"]["params"]) => Promise<PluginMethods["piecePlacement.submit"]["result"]>;
   };
+  "resources": {
+    "beginImport": (params?: PluginMethods["resources.beginImport"]["params"]) => Promise<PluginMethods["resources.beginImport"]["result"]>;
+    "cancelImport": (params?: PluginMethods["resources.cancelImport"]["params"]) => Promise<PluginMethods["resources.cancelImport"]["result"]>;
+    "capacity": (params?: PluginMethods["resources.capacity"]["params"]) => Promise<PluginMethods["resources.capacity"]["result"]>;
+    "commitImport": (params?: PluginMethods["resources.commitImport"]["params"]) => Promise<PluginMethods["resources.commitImport"]["result"]>;
+    "deleteCollection": (params?: PluginMethods["resources.deleteCollection"]["params"]) => Promise<PluginMethods["resources.deleteCollection"]["result"]>;
+    "deleteImport": (params?: PluginMethods["resources.deleteImport"]["params"]) => Promise<PluginMethods["resources.deleteImport"]["result"]>;
+    "deleteResource": (params?: PluginMethods["resources.deleteResource"]["params"]) => Promise<PluginMethods["resources.deleteResource"]["result"]>;
+    "getCollection": (params?: PluginMethods["resources.getCollection"]["params"]) => Promise<PluginMethods["resources.getCollection"]["result"]>;
+    "getImport": (params?: PluginMethods["resources.getImport"]["params"]) => Promise<PluginMethods["resources.getImport"]["result"]>;
+    "getResource": (params?: PluginMethods["resources.getResource"]["params"]) => Promise<PluginMethods["resources.getResource"]["result"]>;
+    "listCollections": (params?: PluginMethods["resources.listCollections"]["params"]) => Promise<PluginMethods["resources.listCollections"]["result"]>;
+    "listResources": (params?: PluginMethods["resources.listResources"]["params"]) => Promise<PluginMethods["resources.listResources"]["result"]>;
+    "readText": (params?: PluginMethods["resources.readText"]["params"]) => Promise<PluginMethods["resources.readText"]["result"]>;
+    "writeChunk": (params?: PluginMethods["resources.writeChunk"]["params"]) => Promise<PluginMethods["resources.writeChunk"]["result"]>;
+  };
+  "speaker": {
+    "enroll": (params?: PluginMethods["speaker.enroll"]["params"]) => Promise<PluginMethods["speaker.enroll"]["result"]>;
+    "identify": (params?: PluginMethods["speaker.identify"]["params"]) => Promise<PluginMethods["speaker.identify"]["result"]>;
+    "list": (params?: PluginMethods["speaker.list"]["params"]) => Promise<PluginMethods["speaker.list"]["result"]>;
+    "remove": (params?: PluginMethods["speaker.remove"]["params"]) => Promise<PluginMethods["speaker.remove"]["result"]>;
+    "status": (params?: PluginMethods["speaker.status"]["params"]) => Promise<PluginMethods["speaker.status"]["result"]>;
+    "stream": {
+      "cancel": (params?: PluginMethods["speaker.stream.cancel"]["params"]) => Promise<PluginMethods["speaker.stream.cancel"]["result"]>;
+      "finish": (params?: PluginMethods["speaker.stream.finish"]["params"]) => Promise<PluginMethods["speaker.stream.finish"]["result"]>;
+      "start": (params?: PluginMethods["speaker.stream.start"]["params"]) => Promise<PluginMethods["speaker.stream.start"]["result"]>;
+      "write": (params?: PluginMethods["speaker.stream.write"]["params"]) => Promise<PluginMethods["speaker.stream.write"]["result"]>;
+    };
+    "verify": (params?: PluginMethods["speaker.verify"]["params"]) => Promise<PluginMethods["speaker.verify"]["result"]>;
+  };
   "storage": {
     "appendEvent": (params?: PluginMethods["storage.appendEvent"]["params"]) => Promise<PluginMethods["storage.appendEvent"]["result"]>;
     "closeSession": (params?: PluginMethods["storage.closeSession"]["params"]) => Promise<PluginMethods["storage.closeSession"]["result"]>;
@@ -355,7 +443,9 @@ export interface ContractSdk {
     "getStatus": (params?: PluginMethods["system.getStatus"]["params"]) => Promise<PluginMethods["system.getStatus"]["result"]>;
     "getTime": (params?: PluginMethods["system.getTime"]["params"]) => Promise<PluginMethods["system.getTime"]["result"]>;
     "getVersions": (params?: PluginMethods["system.getVersions"]["params"]) => Promise<PluginMethods["system.getVersions"]["result"]>;
+    "getVoiceInteraction": (params?: PluginMethods["system.getVoiceInteraction"]["params"]) => Promise<PluginMethods["system.getVoiceInteraction"]["result"]>;
     "scanWifi": (params?: PluginMethods["system.scanWifi"]["params"]) => Promise<PluginMethods["system.scanWifi"]["result"]>;
+    "setVoiceInteraction": (params?: PluginMethods["system.setVoiceInteraction"]["params"]) => Promise<PluginMethods["system.setVoiceInteraction"]["result"]>;
     "switchUiMode": (params?: PluginMethods["system.switchUiMode"]["params"]) => Promise<PluginMethods["system.switchUiMode"]["result"]>;
   };
   "tts": {
@@ -377,6 +467,7 @@ export interface ContractSdk {
   };
   "vision": {
     "checkSudokuHand": (params?: PluginMethods["vision.checkSudokuHand"]["params"]) => Promise<PluginMethods["vision.checkSudokuHand"]["result"]>;
+    "detectGestureLabels": (params?: PluginMethods["vision.detectGestureLabels"]["params"]) => Promise<PluginMethods["vision.detectGestureLabels"]["result"]>;
     "detectObjects": (params?: PluginMethods["vision.detectObjects"]["params"]) => Promise<PluginMethods["vision.detectObjects"]["result"]>;
     "getObservationPage": (params?: PluginMethods["vision.getObservationPage"]["params"]) => Promise<PluginMethods["vision.getObservationPage"]["result"]>;
     "getObservationPreview": (params?: PluginMethods["vision.getObservationPreview"]["params"]) => Promise<PluginMethods["vision.getObservationPreview"]["result"]>;
@@ -392,6 +483,7 @@ export interface ContractSdk {
     "observeSudoku": (params?: PluginMethods["vision.observeSudoku"]["params"]) => Promise<PluginMethods["vision.observeSudoku"]["result"]>;
     "observeSudokuSupply": (params?: PluginMethods["vision.observeSudokuSupply"]["params"]) => Promise<PluginMethods["vision.observeSudokuSupply"]["result"]>;
     "recognizeGestures": (params?: PluginMethods["vision.recognizeGestures"]["params"]) => Promise<PluginMethods["vision.recognizeGestures"]["result"]>;
+    "releaseGestureCamera": (params?: PluginMethods["vision.releaseGestureCamera"]["params"]) => Promise<PluginMethods["vision.releaseGestureCamera"]["result"]>;
     "releaseModel": (params?: PluginMethods["vision.releaseModel"]["params"]) => Promise<PluginMethods["vision.releaseModel"]["result"]>;
   };
   "visionChess": {

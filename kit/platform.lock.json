@@ -3,107 +3,117 @@
   "kind": "contract-release",
   "release": null,
   "contract": {
-    "version": "1.3.0",
+    "version": "1.14.0",
     "status": "released",
-    "sha256": "bda3cd42beb4c8cd84cb78a3f8e4e42b2682e6349b0a8fed5c132b1e8d659684",
-    "packageSha256": "84c483a0c0670991451405f2d56cc4469cf2f51746e6a0634d17408b81df4ae7"
+    "sha256": "2b545f5cadbc7fed81f501d4de189fcd8fcbea24e126c12d501067a8ce4a8136",
+    "packageSha256": "914861ed4ae7db2652b4404bf4a1c6d2c87eb5c658049a326f20e321e76131a0"
   },
   "implementation": {
     "runtimeMinimum": "0.3.0-r127",
-    "runtimeVersion": "0.3.0-r138",
-    "serviceVersion": "0.3.0-r79",
+    "runtimeVersion": "0.3.0-r161",
+    "serviceVersion": "0.3.0-r97",
     "plugins": {
       "app-storage": {
         "package": "sdk-plugin-app-storage",
-        "packageVersion": "0.3.0-r10",
+        "packageVersion": "0.3.0-r11",
         "minimumServiceVersion": "0.3.0-r70"
       },
       "arm-control": {
         "package": "sdk-plugin-arm-control",
-        "packageVersion": "0.3.0-r30",
+        "packageVersion": "0.3.0-r31",
         "minimumServiceVersion": "0.3.0-r78"
       },
       "asr-control": {
         "package": "sdk-plugin-asr-control",
-        "packageVersion": "0.3.0-r42",
-        "minimumServiceVersion": "0.3.0-r69"
+        "packageVersion": "0.3.0-r53",
+        "minimumServiceVersion": "0.3.0-r94"
       },
       "audio-control": {
         "package": "sdk-plugin-audio-control",
-        "packageVersion": "0.3.0-r43",
-        "minimumServiceVersion": "0.3.0-r78"
+        "packageVersion": "0.3.0-r59",
+        "minimumServiceVersion": "0.3.0-r94"
       },
       "camera-control": {
         "package": "sdk-plugin-camera-control",
-        "packageVersion": "0.3.0-r22",
+        "packageVersion": "0.3.0-r29",
         "minimumServiceVersion": "0.3.0-r69"
       },
       "game-engine": {
         "package": "sdk-plugin-game-engine",
-        "packageVersion": "0.3.0-r30",
+        "packageVersion": "0.3.0-r31",
         "minimumServiceVersion": "0.3.0-r69"
       },
       "mcu-control": {
         "package": "sdk-plugin-mcu-control",
-        "packageVersion": "0.3.0-r41",
+        "packageVersion": "0.3.0-r43",
         "minimumServiceVersion": "0.3.0-r78"
       },
       "piece-placement": {
         "package": "sdk-plugin-piece-placement",
-        "packageVersion": "0.3.0-r69",
+        "packageVersion": "0.3.0-r71",
         "minimumServiceVersion": "0.3.0-r78"
+      },
+      "resource-store": {
+        "package": "sdk-plugin-resource-store",
+        "packageVersion": "0.3.0-r9",
+        "minimumServiceVersion": "0.3.0-r88"
       },
       "screen-capture": {
         "package": "sdk-plugin-screen-capture",
-        "packageVersion": "0.3.0-r15",
+        "packageVersion": "0.3.0-r16",
         "minimumServiceVersion": "0.3.0-r69"
       },
       "system-setting": {
         "package": "sdk-plugin-system-setting",
-        "packageVersion": "0.3.0-r31",
+        "packageVersion": "0.3.0-r32",
         "minimumServiceVersion": "0.3.0-r72"
       },
       "tts-control": {
         "package": "sdk-plugin-tts-control",
-        "packageVersion": "0.3.0-r41",
-        "minimumServiceVersion": "0.3.0-r69"
+        "packageVersion": "0.3.0-r52",
+        "minimumServiceVersion": "0.3.0-r87"
       },
       "vad-control": {
         "package": "sdk-plugin-vad-control",
-        "packageVersion": "0.3.0-r9",
+        "packageVersion": "0.3.0-r10",
         "minimumServiceVersion": "0.3.0-r69"
       },
       "vision-chess": {
         "package": "sdk-plugin-vision-chess",
-        "packageVersion": "0.3.0-r37",
+        "packageVersion": "0.3.0-r41",
         "minimumServiceVersion": "0.3.0-r69"
       },
       "vision-control": {
         "package": "sdk-plugin-vision-control",
-        "packageVersion": "0.3.0-r16",
+        "packageVersion": "0.3.0-r17",
         "minimumServiceVersion": "0.3.0-r69"
       },
       "vision-observe": {
         "package": "sdk-plugin-vision-observe",
-        "packageVersion": "0.3.0-r120",
+        "packageVersion": "0.3.0-r188",
         "minimumServiceVersion": "0.3.0-r69"
       },
       "voice-assistant": {
         "package": "sdk-plugin-voice-assistant",
-        "packageVersion": "0.3.0-r40",
-        "minimumServiceVersion": "0.3.0-r78"
+        "packageVersion": "0.3.0-r57",
+        "minimumServiceVersion": "0.3.0-r84"
       },
       "wake-control": {
         "package": "sdk-plugin-wake-control",
-        "packageVersion": "0.3.0-r9",
+        "packageVersion": "0.3.0-r10",
         "minimumServiceVersion": "0.3.0-r69"
+      },
+      "speaker-control": {
+        "package": "sdk-plugin-speaker-control",
+        "packageVersion": "0.3.0-r7",
+        "minimumServiceVersion": "0.3.0-r93"
       }
     },
     "sources": {
-      "web-runtime": "d597b490993720ea056af42631d43d527579890d",
-      "web-plugins": "815dc0ad4db851f31f19fffb65bdbc5f014d256a"
+      "web-runtime": "60aa412300e06c69109fcb281db1098fa0b83626",
+      "web-plugins": "f1cd0e92716ef5d8ab2b01daa86315703855a842"
     },
-    "sourceState": "release 2026.11.18 exact committed sources"
+    "sourceState": "2026.12.4 tested eight-MR mainline; Service r97 release metadata only; App MR91 not included."
   },
   "previousRelease": {
     "schemaVersion": 1,
@@ -123,8 +133,8 @@
     }
   },
   "contractRelease": {
-    "tag": "contract-v1.3.0",
-    "commit": "12fbfcf4f5760ad9e76deb4d122453fd5b105d42",
-    "implementationSha256": "ee036cce7e2cc502c29e4525e45472f4afda6d3a42efe22255e79e8af00793de"
+    "tag": "contract-v1.14.0",
+    "commit": "7b42c6c19efe4f9012d072731b39c10df615afcc",
+    "implementationSha256": "a2d037932da551b4e3950b679e3cac2964a9a63d1b9908b71448cd8c1ccbc5cd"
   }
 }

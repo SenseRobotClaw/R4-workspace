@@ -6,13 +6,13 @@
 
 | 方法 | capability | 版本 | 权限 | 资源 |
 | --- | --- | --- | --- | --- |
-| `vision.observeLetters` | `vision.observeLetters` | `2.3` | `vision.observe` | `camera` |
-| `vision.getObservationPage` | `vision.observationPage` | `1.0` | `vision.observe` | `vision-observation` |
+| `vision.observeLetters` | `vision.observeLetters` | `2.4` | `vision.observe` | `camera` |
+| `vision.getObservationPage` | `vision.observationPage` | `1.1` | `vision.observe` | `vision-observation` |
 | `vision.getSudokuGamePage` | `vision.sudokuGamePage` | `1.1` | `vision.observe` | `vision-observation` |
 | `vision.checkSudokuHand` | `vision.sudokuHandCheck` | `1.2` | `vision.observe` | `camera` |
-| `vision.getObservationPreview` | `vision.observationPreview` | `1.1` | `vision.observe` | `vision-observation-preview` |
-| `vision.recognizeGestures` | `vision.recognizeGestures` | `1.2` | `vision.observe` | `camera` |
-| `vision.detectObjects` | `vision.detectObjects` | `2.1` | `vision.observe` | `camera` |
+| `vision.getObservationPreview` | `vision.observationPreview` | `1.3` | `vision.observe` | `vision-observation-preview` |
+| `vision.recognizeGestures` | `vision.recognizeGestures` | `1.6` | `vision.observe` | `camera` |
+| `vision.detectObjects` | `vision.detectObjects` | `2.2` | `vision.observe` | `camera` |
 | `vision.observeSudoku` | `vision.observeSudoku` | `1.0` | `vision.observe` | `camera` |
 | `vision.getSudokuPoint` | `vision.sudokuCalibrationPoint` | `1.0` | `vision.observe` | `vision-observation` |
 | `vision.getSudokuPaper` | `vision.sudokuPaperPreview` | `1.0` | `vision.observe` | `vision-observation-preview` |
@@ -21,14 +21,16 @@
 | `vision.getSudokuOpeningMove` | `vision.sudokuOpeningMove` | `1.11` | `vision.observe` | `vision-observation` |
 | `vision.observeSudokuSupply` | `vision.observeSudokuSupply` | `1.9` | `vision.observe` | `camera` |
 | `vision.getSudokuSupplyTarget` | `vision.sudokuSupplyTarget` | `1.1` | `vision.observe` | `vision-observation` |
-| `vision.observePrintedSudoku` | `vision.printedSudoku` | `1.8` | `vision.observe` | `camera` |
+| `vision.observePrintedSudoku` | `vision.printedSudoku` | `1.10` | `vision.observe` | `camera` |
 | `vision.releaseModel` | `vision.releaseModel` | `1.0` | `vision.observe` | `vision-model` |
+| `vision.releaseGestureCamera` | `vision.releaseGestureCamera` | `1.0` | `vision.observe` | `camera` |
+| `vision.detectGestureLabels` | `vision.detectGestureLabels` | `1.0` | `vision.observe` | `camera` |
 
 ```json
 {
   "id": "vision-observe",
   "package": "sdk-plugin-vision-observe",
-  "packageVersion": "0.3.0-r120",
+  "packageVersion": "0.3.0-r188",
   "minimumServiceVersion": "0.3.0-r69",
   "methods": [
     {
@@ -36,7 +38,7 @@
       "operation": "execute",
       "executionDomain": "camera",
       "capability": "vision.observeLetters",
-      "contractVersion": "2.3",
+      "contractVersion": "2.4",
       "permission": "vision.observe",
       "resource": "camera",
       "policy": "native.v1",
@@ -46,6 +48,11 @@
         "camera-control"
       ],
       "options": {
+        "modelIds": [
+          "default",
+          "v1.8-offline-fp16"
+        ],
+        "defaultModelId": "default",
         "cameras": [
           "board-left"
         ],
@@ -89,7 +96,7 @@
       "operation": "read",
       "executionDomain": "vision-observation",
       "capability": "vision.observationPage",
-      "contractVersion": "1.0",
+      "contractVersion": "1.1",
       "permission": "vision.observe",
       "resource": "vision-observation",
       "policy": "native.v1",
@@ -144,7 +151,7 @@
       "operation": "read",
       "executionDomain": "vision-observation-preview",
       "capability": "vision.observationPreview",
-      "contractVersion": "1.1",
+      "contractVersion": "1.3",
       "permission": "vision.observe",
       "resource": "vision-observation-preview",
       "policy": "output.v1",
@@ -163,8 +170,20 @@
       "options": {
         "modes": [
           "annotated",
-          "input"
-        ]
+          "input",
+          "input-jpeg"
+        ],
+        "maxDimension": {
+          "minimum": 320,
+          "maximum": 1920,
+          "default": "source-size",
+          "rounding": "floor",
+          "upscale": false,
+          "modes": [
+            "annotated",
+            "input-jpeg"
+          ]
+        }
       }
     },
     {
@@ -172,7 +191,7 @@
       "operation": "execute",
       "executionDomain": "camera",
       "capability": "vision.recognizeGestures",
-      "contractVersion": "1.2",
+      "contractVersion": "1.6",
       "permission": "vision.observe",
       "resource": "camera",
       "policy": "native.v1",
@@ -180,7 +199,8 @@
       "access": "hardware",
       "options": {
         "cameras": [
-          "board-left"
+          "board-left",
+          "face-front"
         ],
         "coordinateFrame": "projected-pixel",
         "maxHands": 4,
@@ -200,7 +220,64 @@
         ],
         "experimental": true,
         "visualizationAvailable": true,
-        "previewMethod": "vision.getObservationPreview"
+        "previewMethod": "vision.getObservationPreview",
+        "coordinateFrames": {
+          "board-left": "projected-pixel",
+          "face-front": "camera-pixel"
+        },
+        "releaseMethod": "vision.releaseGestureCamera",
+        "switchPolicy": "release-before-open",
+        "inputPreviewAvailable": true,
+        "inputPreviewMode": "input-jpeg",
+        "classifiers": [
+          "rps",
+          "17",
+          "chinese-number"
+        ],
+        "defaultClassifier": "rps",
+        "gesturesByClassifier": {
+          "rps": [
+            "Rock",
+            "Paper",
+            "Scissors",
+            "Other"
+          ],
+          "17": [
+            "call",
+            "rock",
+            "four",
+            "thumb_up",
+            "ok",
+            "one",
+            "paper",
+            "scissors",
+            "rock_horns",
+            "stop",
+            "three",
+            "three2",
+            "two_up",
+            "grabbing",
+            "pinkie",
+            "mid_finger",
+            "thumb_down",
+            "other"
+          ],
+          "chinese-number": [
+            "one",
+            "two",
+            "three1",
+            "three2",
+            "three3",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine",
+            "ten",
+            "other"
+          ]
+        }
       }
     },
     {
@@ -208,13 +285,18 @@
       "operation": "execute",
       "executionDomain": "camera",
       "capability": "vision.detectObjects",
-      "contractVersion": "2.1",
+      "contractVersion": "2.2",
       "permission": "vision.observe",
       "resource": "camera",
       "policy": "native.v1",
       "visibility": "web",
       "access": "hardware",
       "options": {
+        "modelIds": [
+          "default",
+          "v1.8-offline-fp16"
+        ],
+        "defaultModelId": "default",
         "cameras": [
           "board-left"
         ],
@@ -228,7 +310,7 @@
           "default": 0.75
         },
         "modelScoreFloor": 0.05,
-        "nmsIou": 0.6,
+        "nmsIou": 0.5,
         "pageMethod": "vision.getObservationPage",
         "pageSize": 4,
         "previewMethod": "vision.getObservationPreview",
@@ -575,7 +657,7 @@
       "operation": "execute",
       "executionDomain": "camera",
       "capability": "vision.printedSudoku",
-      "contractVersion": "1.8",
+      "contractVersion": "1.10",
       "permission": "vision.observe",
       "resource": "camera",
       "policy": "native.v1",
@@ -592,6 +674,7 @@
         "printedDigitsImmutable": true,
         "motionEligible": false,
         "timingProfile": "paper-stages-v1",
+        "cleanupGridReference": "cleanupGridObservationId",
         "digitProjectionByMode": {
           "free-plane-v1": {
             "profile": "survival-remap",
@@ -604,6 +687,21 @@
           }
         },
         "gridEvidencePolicy": "printed-line-evidence-v4",
+        "freePlaneAutoSizeOpening": {
+          "locator": "printed-game-zone-lines-v1",
+          "inputRect": [
+            300,
+            0,
+            1046,
+            1084
+          ],
+          "gridExtentMm": [
+            108,
+            162,
+            243
+          ],
+          "ocrSource": "same-game-zone"
+        },
         "minimumMeasuredIntersections": 6,
         "minimumLinesPerAxis": 2,
         "minimumAxisSpanCells": 3,
@@ -648,7 +746,8 @@
           "board",
           "discard-left"
         ],
-        "ocrScoreThreshold": 0.7,
+        "ocrScoreThreshold": 0.6,
+        "givenReview": "same-frame-mismatch-v1",
         "paperNineFitModel": "weighted-plane-affine-v1",
         "calibrationSourceByMode": {
           "fixed-origin-v1": "plugin-bundled",
@@ -677,6 +776,81 @@
           "palm",
           "gestures"
         ]
+      }
+    },
+    {
+      "name": "vision.releaseGestureCamera",
+      "operation": "control",
+      "executionDomain": "camera",
+      "capability": "vision.releaseGestureCamera",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "scope": "current-instance",
+        "idempotent": true
+      }
+    },
+    {
+      "name": "vision.detectGestureLabels",
+      "operation": "execute",
+      "executionDomain": "camera",
+      "capability": "vision.detectGestureLabels",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "options": {
+        "cameras": [
+          "face-front"
+        ],
+        "coordinateFrames": {
+          "face-front": "camera-pixel"
+        },
+        "maxDetections": 4,
+        "labels": [
+          "grabbing",
+          "grip",
+          "holy",
+          "point",
+          "call",
+          "three3",
+          "timeout",
+          "xsign",
+          "hand_heart",
+          "hand_heart2",
+          "little_finger",
+          "middle_finger",
+          "take_picture",
+          "dislike",
+          "fist",
+          "four",
+          "like",
+          "mute",
+          "ok",
+          "one",
+          "palm",
+          "peace",
+          "peace_inverted",
+          "rock",
+          "stop",
+          "stop_inverted",
+          "three",
+          "three2",
+          "two_up",
+          "two_up_inverted",
+          "three_gun",
+          "thumb_index",
+          "thumb_index2"
+        ],
+        "previewMethod": "vision.getObservationPreview",
+        "inputPreviewMode": "input-jpeg",
+        "releaseMethod": "vision.releaseGestureCamera"
       }
     }
   ],

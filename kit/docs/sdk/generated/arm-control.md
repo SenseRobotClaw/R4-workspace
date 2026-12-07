@@ -20,7 +20,7 @@
 {
   "id": "arm-control",
   "package": "sdk-plugin-arm-control",
-  "packageVersion": "0.3.0-r30",
+  "packageVersion": "0.3.0-r31",
   "minimumServiceVersion": "0.3.0-r78",
   "methods": [
     {
