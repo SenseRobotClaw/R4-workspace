@@ -13,13 +13,13 @@
 | 看图听音，用实体字母拼词 | [`word-game`](word-game/DEMO.md) | 修改 `src/domain/picture/lesson.ts` 的主题词表。 | 构建并运行主题流程测试；浏览器检查主题选择及设备缺失提示。 |
 | 在真实棋盘进行人机对弈 | [`play-chess`](play-chess/DEMO.md) | 从 `core.js` 的棋种配置和 `view.js` 的设置页开始。 | 用 `?mock=1` 验证设置、棋钟、落子提交与退出；Mock 不证明真实规则或动作。 |
 | 读取并显示一张预览帧 | [`camera-single-frame`](camera-single-frame/DEMO.md) | 在 `style.css` 调整预览区域。 | 用 `preview` 分别打开 `?fixture=frame` 和 `?fixture=unavailable`。点击按钮确认测试图可见，缺能力时提示且无图。 |
-| 做一个实时方块游戏 | [`tetris`](tetris/DEMO.md) | 修改 `app.js` 的 `dropMs`。 | 检查移动、旋转、暂停、重开和消行规则。 |
+| 用手势或人体姿态控制方块 | [`web-tetris-gesture`](web-tetris-gesture/DEMO.md) | 在 `src/gesture-control.ts` 调整动作去重。 | 构建后运行主机回归。浏览器检查布局、焦点和相机不可用提示。 |
 | 连续识别手势 | [`gesture-demo`](gesture-demo/DEMO.md) | 修改 `gesture.js` 的手势显示文字。 | 预览加 `?demo=1` 查看演示结果，用 Node 回归核对连帧、分类器与镜头切换。 |
 | 观察人体骨架和动作 | [`pose-demo`](pose-demo/DEMO.md) | 在 `arm-actions.js` 调整动作判定。 | 用浏览器查看合成骨架，用 Node 回归验证姿态结果、手臂动作和浅蹲。 |
 | 显示一帧里的物体与检测框 | [`detect-objects`](detect-objects/DEMO.md) | 修改 `observe.js` 的检测阈值。 | 验证测试框、空结果和观察不一致。 |
 | 发送一次语音播报 | [`speech-sample`](speech-sample/) | 修改 `actions.js` 的 `text`。 | 用 `mock` 验证回执，再用 `mock --fail tts.speak:TIMEOUT` 验证超时提示。 |
 
-命令中的 `dev`、`preview`、`simulate`、`mock` 和 `test` 都接收 App 路径，例如 `./r4 test apps/<新-app-id>`。`word-game` 是 TypeScript + Preact + Vite 工程，创建后先在 App 目录执行 `npm ci`、`npm test` 和 `npm run build`；其余表中示例为原生 JavaScript。修改运行文件后重启预览。浏览器、测试桩和 MuJoCo 的结果按各自模式记录。真实相机帧、设备释放、实体按键和实际出声需单独验收。
+命令中的 `dev`、`preview`、`simulate`、`mock` 和 `test` 都接收 App 路径，例如 `./r4 test apps/<新-app-id>`。`word-game` 和 `web-tetris-gesture` 使用 TypeScript。创建后先在 App 目录执行 `npm ci` 和 `npm run build`，再按对应指南运行测试。其余表中示例为原生 JavaScript。修改运行文件后重启预览。浏览器、测试桩和 MuJoCo 的结果按各自模式记录。真实相机帧、设备释放、实体按键和实际出声需单独验收。
 
 ## 规划中的 Demo
 

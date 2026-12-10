@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const {test} = require('node:test');
-const Game = require('../game.js');
+const Game = require('../tetris.js');
 
 test('rotates a piece, pauses gravity and clears a complete row', () => {
   const game = new Game(10, 20, () => 0);

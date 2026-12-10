@@ -1,0 +1,12 @@
+{
+    "name": "web-tetris-gesture",
+    "private": true,
+    "scripts": {
+        "typecheck": "tsc -p tsconfig.json --noEmit",
+        "build": "node build.cjs",
+        "test": "npm run build && node --test tests/*.test.js"
+    },
+    "devDependencies": {
+        "typescript": "5.9.3"
+    }
+}

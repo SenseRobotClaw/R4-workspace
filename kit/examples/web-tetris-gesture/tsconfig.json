@@ -1,0 +1,14 @@
+{
+    "compilerOptions": {
+        "strict": true,
+        "noEmitOnError": true,
+        "target": "ES2018",
+        "module": "none",
+        "lib": ["ES2018", "DOM"],
+        "types": [],
+        "rootDir": "src",
+        "outDir": "dist"
+    },
+    "include": ["src/**/*.ts"],
+    "exclude": ["src/generated"]
+}

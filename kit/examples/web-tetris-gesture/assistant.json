@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "appId": "web-tetris-gesture",
+  "description": "经典俄罗斯方块游戏，可选择手势或人体姿态控制方块移动、旋转和落底。"
+}

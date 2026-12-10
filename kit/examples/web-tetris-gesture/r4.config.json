@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "manifest": "app.json",
+  "build": {
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "output": "dist"
+  },
+  "include": [
+    "app.json",
+    "assistant.json",
+    "index.html",
+    "style.css",
+    "tetris.js",
+    "game.js",
+    "face-stream.js",
+    "gesture-rules.js",
+    "gesture.js",
+    "gesture-control.js",
+    "arm-actions.js",
+    "squat.js",
+    "pose.js",
+    "pose-skeleton.js",
+    "pose-control.js",
+    "app-lifecycle.js",
+    "sdk.js"
+  ],
+  "runtimeMinimum": "0.3.0-r127",
+  "plugins": {
+    "mcu-control": "0.3.0-r37",
+    "vision-observe": "0.3.0-r193",
+    "camera-control": "0.3.0-r28"
+  },
+  "lifecycle": "explicit"
+}

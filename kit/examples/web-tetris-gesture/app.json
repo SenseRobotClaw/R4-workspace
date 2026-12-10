@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "tetris",
-  "name": "单局俄罗斯方块",
-  "version": "0.1.1",
+  "id": "web-tetris-gesture",
+  "name": "俄罗斯方块",
+  "version": "1.0.0-62",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {
@@ -10,7 +10,9 @@
     "fullscreen": true
   },
   "permissions": [
-    "input.keys"
+    "input.keys",
+    "device.read",
+    "vision.observe"
   ],
   "network": {
     "mode": "deny"

@@ -11,7 +11,7 @@
 ./r4 test apps/<新-app-id>
 ```
 
-原生 JavaScript 示例可直接运行 `./r4 dev apps/<新-app-id>`。`word-game` 是 TypeScript + Preact + Vite 工程，复制后先在 App 目录执行 `npm ci`、`npm test`、`npm run build`，再从工作区根目录预览、检查或打包。完整命令见[看图拼词说明](../examples/word-game/DEMO.md)。`app init` 会同步 SDK 和生命周期文件；`node_modules`、构建产物及生成的 SDK 文件不作为示例源码提交。
+原生 JavaScript 示例可直接运行 `./r4 dev apps/<新-app-id>`。`word-game` 是 TypeScript + Preact + Vite 工程，复制后先在 App 目录执行 `npm ci`、`npm test`、`npm run build`，再从工作区根目录预览、检查或打包。手势俄罗斯方块也需安装依赖并构建。完整命令见[看图拼词说明](../examples/word-game/DEMO.md)和[手势俄罗斯方块说明](../examples/web-tetris-gesture/DEMO.md)。`app init` 会同步 SDK 和生命周期文件；`node_modules`、构建产物及生成的 SDK 文件不作为示例源码提交。
 
 ## 当前示例和实际验收范围
 
@@ -26,7 +26,7 @@
 | [移动字母块](../examples/move-letter-block/DEMO.md) · `0.1.1` | `./r4 dev apps/<id>`；仿真另用 `./r4 simulate apps/<id>` | 现场确认字母块到达中央，机械臂已归位，布局清晰。 | 下方截图为观察进行中；只验证本次十三路棋盘单块流程，不代表任意棋盘、目标或恢复分支。 |
 | [番茄钟](../examples/pomodoro/) · `0.1.7` | `./r4 dev apps/<id>` | 现场确认 1 分钟测试的布局、按键、到点文字和声音正常。 | 未测试全部时长、长时间运行或每种异常声音状态。 |
 | [语音播报](../examples/speech-sample/) · `0.1.1` | `./r4 mock apps/<id>`；Mock 不会证明扬声器出声 | 现场确认布局、实体 OK 和“你好，我是 R4。”播报正常。 | 截图只显示 SDK 完成回执；实际出声依据现场确认。 |
-| [俄罗斯方块](../examples/tetris/DEMO.md) · `0.1.1` | `./r4 dev apps/<id>` | 现场确认布局、实体键和游戏正常。 | 未进行长时间稳定性测试；单帧截图不证明输入响应或持续游戏。 |
+| [手势俄罗斯方块](../examples/web-tetris-gesture/DEMO.md) · `1.0.0-62` | 安装依赖并构建后运行 `./r4 dev apps/<id>` | 主机回归覆盖方块规则、视觉控制和相机会话。 | 真实手势、人体姿态和实体按键需在机器人上验收。 |
 | [看图拼词](../examples/word-game/DEMO.md) · `1.0.1` | 先安装依赖并构建，再 `./r4 dev apps/<id>` | 8 项主机测试通过；水果关 APPLE、PEAR、GRAPE 的发音、拼读、识别及进入练习经现场确认。修复了迁移遗漏的 `audio.read` 权限。 | 其余五个主题未逐关实物验收；当前只保留 6 主题、18 词、18 图和 36 段词音/拼读，不包含自由拼字或今日复习。 |
 | [对弈游戏](../examples/play-chess/DEMO.md) · `0.2.0-63` | `./r4 dev apps/<id>`，浏览器加 `?mock=1` | 128 项主机回归和 4 项框架动作守卫测试通过；浏览器 Mock 流程通过。十三路围棋第 1 级、人执黑完成两个真实回合，播报、棋钟及 Home 返回正常。 | 其他四种棋类、其他规格/等级、完整终局和全部特殊走法未逐项真机验收；未执行机器人重启验收。 |
 
@@ -72,12 +72,6 @@
 
 ![语音播报真机截图：你好我是R4及播报完成回执](assets/examples/speech-sample.png)
 
-### 俄罗斯方块 · 真机截图
-
-游戏进行中，右侧显示消行数、暂停和重开按钮，底部显示方向键与暂停说明。
-
-![俄罗斯方块真机截图：左侧棋盘，右侧已消行4与操作栏](assets/examples/tetris.png)
-
 ### 看图拼词 · 真机截图
 
 水果关的 GRAPE 答对反馈，显示学习进度 `3/3`、`8` 分。该帧仍显示学习答案，练习阶段隐藏完整英文的行为依据流程验收。
@@ -92,7 +86,7 @@
 
 ## 历史素材与使用边界
 
-旧版[番茄钟操作动画](assets/examples/pomodoro-demo.gif)、[相机测试截图](assets/examples/camera-single-frame.png)和[移动复核素材](assets/examples/move-and-verify.png)保留供历史引用，不代表本页新版 UI。需要当前布局时使用上面的截图。
+旧版[实体键俄罗斯方块真机截图](assets/examples/tetris.png)、[番茄钟操作动画](assets/examples/pomodoro-demo.gif)、[相机测试截图](assets/examples/camera-single-frame.png)和[移动复核素材](assets/examples/move-and-verify.png)保留供历史引用，不代表本页新版 UI。需要当前布局时使用上面的截图。
 
 本次验收不构成所有示例的 Launcher 登记、Home 返回和重启保留保证。只有对弈游戏完成了本次从已有桌面卡片进入及 Home 返回的验收；其他示例的设备专项验证不能替代持久桌面交付。真实字母识别与实体取放的进一步验收见[移动字母块复盘](case-studies/move-letter-block.md)。
 

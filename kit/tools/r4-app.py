@@ -146,7 +146,7 @@ def create(args):
             raise ValueError(f"App 目录已存在: {destination}。请选择新的目录")
         project.rename(destination)
     print(destination)
-    if args.template == "ts-vite":
+    if project_config(destination).get("build"):
         print("下一步：在 App 目录执行 npm ci 和 npm run build")
     dev_command = "dev" if args.command == "app" else "preview"
     print(f"从工作区运行 ./r4 {dev_command} {destination}")
@@ -411,7 +411,7 @@ def execute(args, run_log=None):
 
 def create_arguments(parser, default):
     parser.add_argument("app", type=Path)
-    parser.add_argument("--example", choices=("move-letter-block", "pomodoro", "word-game", "play-chess", "tetris", "gesture-demo",
+    parser.add_argument("--example", choices=("move-letter-block", "pomodoro", "word-game", "play-chess", "web-tetris-gesture", "gesture-demo",
                                               "detect-objects", "pose-demo", *CAPABILITY_EXAMPLES, *EXAMPLE_ALIASES))
     parser.add_argument("--template", choices=("js", "ts-vite", "app"), default=default)
     parser.add_argument("--name", help="App 在设备上显示的名称")

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>俄罗斯方块</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header"><h1>俄罗斯方块</h1></header>
+  <main class="layout">
+    <section class="game-area" aria-label="游戏">
+      <div class="board-space" id="board-space">
+        <canvas id="board" aria-label="俄罗斯方块棋盘"></canvas>
+        <div id="overlay" class="overlay">
+          <strong id="overlay-title">俄罗斯方块</strong>
+          <span id="overlay-hint">选择「手势-开始」或「人体姿态-开始」</span>
+        </div>
+      </div>
+    </section>
+    <aside class="game-panel" aria-label="控制与游戏状态">
+      <div class="gesture-result">
+        <div class="gesture-frame">
+          <figure id="pose-result">
+            <figcaption><strong id="skeleton-title">手部关键点</strong><span id="pose-skeleton-count">—</span></figcaption>
+            <div class="pose-skeleton-view">
+              <canvas id="pose-skeleton" width="360" height="142" aria-labelledby="skeleton-title" hidden></canvas>
+              <p id="pose-skeleton-empty">等待手势结果</p>
+            </div>
+          </figure>
+        </div>
+        <p class="gesture-status" id="gesture-status" role="status">正在连接手势相机</p>
+      </div>
+      <div class="game-details">
+        <div class="game-summary">
+          <section class="dashboard" aria-label="游戏状态">
+            <div><span>分数</span><strong id="score">000000</strong></div>
+            <div><span>最高</span><strong id="best">000000</strong></div>
+            <div><span>消行</span><strong id="lines">000</strong></div>
+            <div><span>关卡</span><strong id="level">1</strong></div>
+          </section>
+          <section class="next-block">
+            <span>下一块</span>
+            <canvas id="next" width="100" height="64" aria-label="下一个方块"></canvas>
+          </section>
+        </div>
+        <div class="game-toolbar">
+          <div class="game-status"><span id="state">准备</span><span id="speed">900 ms</span></div>
+        </div>
+        <div class="input-modes" role="group" aria-label="游戏控制">
+          <button type="button" id="mode-gesture" data-selected="true">手势-开始</button>
+          <button type="button" id="mode-pose" data-selected="false">人体姿态-开始</button>
+          <button type="button" id="reset">重新开始</button>
+        </div>
+      </div>
+      <ul id="gesture-guide" class="gesture-guide" aria-label="手势操作">
+        <li><canvas data-pose="left" width="96" height="96" aria-hidden="true"></canvas><span>你的左侧张掌 · <b>左移</b></span></li>
+        <li><canvas data-pose="right" width="96" height="96" aria-hidden="true"></canvas><span>你的右侧张掌 · <b>右移</b></span></li>
+        <li><canvas data-pose="peace" width="96" height="96" role="img" aria-label="剪刀"></canvas><span>顺时针旋转</span></li>
+        <li><canvas data-pose="ok" width="96" height="96" role="img" aria-label="OK 手势"></canvas><span>直接落底</span></li>
+      </ul>
+      <ul id="pose-guide" class="gesture-guide" aria-label="人体姿态操作" hidden>
+        <li><canvas data-body="left" width="96" height="96" aria-hidden="true"></canvas><span>左臂平伸 · <b>左移</b></span></li>
+        <li><canvas data-body="right" width="96" height="96" aria-hidden="true"></canvas><span>右臂平伸 · <b>右移</b></span></li>
+        <li><canvas data-body="rotate" width="96" height="96" aria-hidden="true"></canvas><span>双臂举 V · <b>旋转</b></span></li>
+        <li><canvas data-body="drop" width="96" height="96" aria-hidden="true"></canvas><span>抱拳或浅蹲 · <b>落底</b></span></li>
+      </ul>
+    </aside>
+  </main>
+  <script src="app-lifecycle.js" data-lifecycle="explicit"></script>
+  <script src="sdk.js"></script>
+  <script src="tetris.js"></script>
+  <script src="face-stream.js"></script>
+  <script src="gesture-rules.js"></script>
+  <script src="gesture.js"></script>
+  <script src="gesture-control.js"></script>
+  <script src="arm-actions.js"></script>
+  <script src="squat.js"></script>
+  <script src="pose.js"></script>
+  <script src="pose-skeleton.js"></script>
+  <script src="pose-control.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -43,7 +43,7 @@
 
 | 示例 | 验收范围 |
 | --- | --- |
-| [单局俄罗斯方块](../examples/tetris/DEMO.md) | 浏览器交互与 Node 消行回归。 |
+| [手势俄罗斯方块](../examples/web-tetris-gesture/DEMO.md) | 浏览器界面及相机缺失提示。Node 回归覆盖手势、人体姿态、相机会话和消行。 |
 | [连续手势识别](../examples/gesture-demo/DEMO.md#真机验收) | 1.0.0-47 已在 R4 验证前置与棋盘连续识别、同帧骨骼对齐、实体键切换与 Home 返回。 |
 | [人体姿态识别](../examples/pose-demo/DEMO.md#真机验收) | 浏览器合成骨架与动作规则回归；0.3.21 已验证 Face 连续识别、骨架对齐、手臂动作、浅蹲和实体 Home。 |
 | [目标检测](../examples/detect-objects/DEMO.md) | 浏览器测试框及分页身份回归；真机待验。 |
