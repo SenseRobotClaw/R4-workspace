@@ -4,7 +4,9 @@ workflow:
     - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 
 stages:
+  - setup
   - validate
+  - code_scan
 
 variables:
   GIT_LFS_SKIP_SMUDGE: "true"
@@ -21,8 +23,27 @@ default:
     - unset GIT_LFS_SKIP_SMUDGE
     - git lfs install --skip-repo
 
+set_variables:
+  stage: setup
+  image: registry.sensetime.com/security/curl:latest
+  before_script: []
+  script:
+    - |
+      echo "获取最新扫描镜像的 digest"
+      IMAGE_DIGEST=$(curl --fail --silent --show-error --location --max-time 30 https://soc.sensetime.com/doc/files/codescan-version-map.txt)
+      if [ "${#IMAGE_DIGEST}" -ne 71 ] || ! printf '%s\n' "$IMAGE_DIGEST" | grep -Eq '^sha256:[0-9a-f]{64}$'; then
+        echo "扫描镜像 digest 格式无效" >&2
+        exit 1
+      fi
+      printf 'IMAGE_DIGEST=%s\n' "$IMAGE_DIGEST" > "$CI_PROJECT_DIR/variables.env"
+      echo "digest 值：$IMAGE_DIGEST"
+  artifacts:
+    reports:
+      dotenv: variables.env
+
 test:
   stage: validate
+  needs: []
   script:
     - uv run --no-project --python 3.12 python -m unittest discover -s bootstrap
     - uv run --project kit --locked --extra simulation python -m unittest discover -s kit/tests
@@ -30,6 +51,7 @@ test:
 
 lint-and-docs:
   stage: validate
+  needs: []
   script:
     - uvx ruff@0.14.10 check kit/tools/{catalog,mock_device,sdk_http,typegen}.py docs/site-source-links.py
     - uvx --python 3.12 mypy@1.19.1 --config-file kit/pyproject.toml kit/tools/typegen.py
@@ -38,6 +60,7 @@ lint-and-docs:
 
 app-smoke:
   stage: validate
+  needs: []
   script:
     - ./r4 typegen --check
     - ./r4 app init apps/pomodoro-smoke --no-git
@@ -90,3 +113,17 @@ app-smoke:
       (cd "$browser_dir" && npm install --no-audit --no-fund playwright@1.57.0)
       "$browser_dir/node_modules/.bin/playwright" install --with-deps chromium
       PLAYWRIGHT_MODULE="$browser_dir/node_modules/playwright" node kit/tests/browser_smoke.cjs
+
+job_code_scan2:
+  stage: code_scan
+  image: registry.sensetime.com/security/codeaudit:latest@${IMAGE_DIGEST}
+  before_script: []
+  needs:
+    - job: set_variables
+      artifacts: true
+  script:
+    - echo "image digest 值：$IMAGE_DIGEST"
+    - sonar_full_scan.sh
+  timeout: 3h
+  tags:
+    - k8s
