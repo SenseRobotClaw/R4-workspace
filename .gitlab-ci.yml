@@ -1,0 +1,92 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+stages:
+  - validate
+
+variables:
+  GIT_LFS_SKIP_SMUDGE: "true"
+  UV_PYTHON: "3.12"
+
+default:
+  image: node:22-bookworm
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends git-lfs openssh-client
+    - |
+      curl --fail --silent --show-error --location https://astral.sh/uv/0.13.7/install.sh --output /tmp/r4-uv-install.sh
+      UV_UNMANAGED_INSTALL=/usr/local/bin sh /tmp/r4-uv-install.sh
+    # Hydrate the local LFS fixtures created by bootstrap tests, not the workspace archives.
+    - unset GIT_LFS_SKIP_SMUDGE
+    - git lfs install --skip-repo
+
+test:
+  stage: validate
+  script:
+    - uv run --no-project --python 3.12 python -m unittest discover -s bootstrap
+    - uv run --project kit --locked --extra simulation python -m unittest discover -s kit/tests
+    - node --test kit/tests/js/*.test.cjs
+
+lint-and-docs:
+  stage: validate
+  script:
+    - uvx ruff@0.14.10 check kit/tools/{catalog,mock_device,sdk_http,typegen}.py docs/site-source-links.py
+    - uvx --python 3.12 mypy@1.19.1 --config-file kit/pyproject.toml kit/tools/typegen.py
+    - npx --yes eslint@10.15.0 kit/framework/{app-shell,motion}.js kit/examples/speech-sample/capability-probe.js kit/examples/pomodoro/*.js
+    - uv run --no-project --with-requirements docs/requirements.txt mkdocs build --strict --site-dir /tmp/r4-docs-site
+
+app-smoke:
+  stage: validate
+  script:
+    - ./r4 typegen --check
+    - ./r4 app init apps/pomodoro-smoke --no-git
+    - ./r4 test apps/pomodoro-smoke
+    - ./r4 package apps/pomodoro-smoke output/pomodoro-smoke
+    - ./r4 create apps/js-smoke --no-git
+    - ./r4 test apps/js-smoke
+    - |
+      for example in move-letter-block camera-single-frame speech-sample; do
+        ./r4 create "apps/$example" --example "$example" --no-git
+        ./r4 test "apps/$example"
+        ./r4 test "kit/examples/$example"
+      done
+    - |
+      ./r4 create apps/preview-smoke --example pomodoro
+      ./r4 preview apps/preview-smoke --port 8000 &
+      preview=$!
+      trap 'kill "$preview" 2>/dev/null || true' EXIT
+      curl --fail --silent --retry 20 --retry-connrefused http://127.0.0.1:8000/index.html > output/preview.html
+      curl --fail --silent http://127.0.0.1:8000/favicon.svg >/dev/null
+      grep -q '番茄钟' output/preview.html
+      ./r4 test apps/preview-smoke
+      ./r4 check apps/preview-smoke
+      ./r4 package apps/preview-smoke output/preview-smoke
+      ./r4 verify-docs apps/preview-smoke > output/preview-smoke-docs.json
+      uv run --no-project python -c 'import json; r=json.load(open("output/preview-smoke-docs.json")); assert r["status"] == "passed" and r["validation"] == "not-recorded" and r["appId"] == "preview-smoke"'
+      kill "$preview"
+      trap - EXIT
+    - |
+      apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libopengl0
+      uv sync --project kit --locked --extra simulation
+      MUJOCO_GL=egl ./r4 simulate apps/move-letter-block --port 8001 > output/simulation.log 2>&1 &
+      simulation=$!
+      trap 'kill "$simulation" 2>/dev/null || true' EXIT
+      if ! curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:8001/index.html > output/simulation.html; then
+        cat output/simulation.log
+        exit 1
+      fi
+      kill "$simulation"
+      trap - EXIT
+    - |
+      ./r4 create apps/ts-smoke --template ts-vite
+      (cd apps/ts-smoke && npm ci && npm audit --audit-level=high && npm run build)
+      ./r4 test apps/ts-smoke
+      ./r4 check apps/ts-smoke
+      echo '// verify stale build rejection' >> apps/ts-smoke/src/main.ts
+      if ./r4 check apps/ts-smoke; then exit 1; fi
+    - |
+      browser_dir=$(mktemp -d)
+      (cd "$browser_dir" && npm install --no-audit --no-fund playwright@1.57.0)
+      "$browser_dir/node_modules/.bin/playwright" install --with-deps chromium
+      PLAYWRIGHT_MODULE="$browser_dir/node_modules/playwright" node kit/tests/browser_smoke.cjs
