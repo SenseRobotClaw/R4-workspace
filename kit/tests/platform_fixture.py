@@ -9,9 +9,9 @@ import sys
 import tarfile
 
 KIT = Path(__file__).resolve().parents[1]
+CONTRACT_VERSION = json.loads((KIT / 'platform.lock.json').read_text(encoding='utf-8'))['contract']['version']
 EXPORTER = KIT.parents[1] / 'web-packages/tools/export_workspace_release.py'
 SIGNER = 'fixture@example.invalid'
-SDK_CONTRACT = json.loads((KIT / 'platform.lock.json').read_bytes())['contract']['version']
 
 
 def command(*args, ok=True):
@@ -62,14 +62,14 @@ class ReleaseFixture:
     def release(self, version, package_version):
         root = self.repo / 'releases' / version
         (root / 'packages').mkdir(parents=True)
-        contract = self.repo / 'contracts' / SDK_CONTRACT
+        contract = self.repo / 'contracts' / CONTRACT_VERSION
         (contract / 'conformance').mkdir(parents=True, exist_ok=True)
         suite = b'# frozen fixture, not executed during installation\n'
         (contract / 'conformance/verify.py').write_bytes(suite)
-        contract_data = {'version': SDK_CONTRACT, 'files': {'conformance/verify.py': digest(suite)},
+        contract_data = {'version': CONTRACT_VERSION, 'files': {'conformance/verify.py': digest(suite)},
                          'testSuiteSha256': digest(suite)}
         (contract / 'contract.json').write_text(json.dumps(contract_data))
-        binding = {'version': SDK_CONTRACT, 'sha256': digest((contract / 'contract.json').read_bytes()),
+        binding = {'version': CONTRACT_VERSION, 'sha256': digest((contract / 'contract.json').read_bytes()),
                    'testSuiteSha256': digest(suite)}
         components = []
         for role, identifier, name, payload in [
@@ -97,7 +97,7 @@ class ReleaseFixture:
                     for name, letter in [('web-runtime', 'a'), ('web-plugins', 'b'), ('web-apps', 'c')]},
                     'contract': binding, 'contracts': {'primary': binding, 'compatible': []}, 'components': components,
                     'capabilityCatalog': {'file': 'capability-catalog.json', 'size': len(catalog), 'sha256': digest(catalog)}}
-        report = json.dumps({'schemaVersion': 1, 'contracts': [{'version': SDK_CONTRACT, 'valid': True}]}).encode()
+        report = json.dumps({'schemaVersion': 1, 'contracts': [{'version': CONTRACT_VERSION, 'valid': True}]}).encode()
         (root / 'contract-validation.json').write_bytes(report)
         manifest['contractValidation'] = {'file': 'contract-validation.json', 'size': len(report), 'sha256': digest(report)}
         (root / 'manifest.json').write_text(json.dumps(manifest))

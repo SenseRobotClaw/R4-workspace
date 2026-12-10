@@ -4,17 +4,17 @@
 
 ## 检查与安装
 
-将 `release_version` 设为发行索引中的版本后，从工作区根目录运行。`--target` 是明确的 ADB 序列号，Agent 可先通过 `adb devices -l` 发现设备。
+从工作区根目录运行。`--target` 是明确的 ADB 序列号，Agent 可先通过 `adb devices -l` 发现设备。
 
 ```sh
-./r4 platform --release "$release_version" \
+./r4 platform --release 2026.12.9.1 \
   --adapter kit/tools/adb-platform-adapter.py --target <ADB序列号>
 ```
 
 默认只读检查。先校验本地包，再核对设备和升级路径，输出 `ready` 或 `update-required`。用户确认本次平台更新和安全停机后，使用计划中的 `approval`：
 
 ```sh
-./r4 platform --release "$release_version" \
+./r4 platform --release 2026.12.9.1 \
   --adapter kit/tools/adb-platform-adapter.py --target <ADB序列号> \
   --apply --approve-update <approval>
 ```
@@ -50,13 +50,17 @@ packages/*.ipk
 
 ## 随附发行
 
-当前工作区锁定 SDK 契约 1.17.0。可用归档及其来源、契约和 SHA-256 见[随附发行索引](../../packages/releases/index.json)。选择与当前 SDK 契约匹配的归档。
+当前推荐 `2026.12.9.1`，绑定 SDK 契约 `1.17.0`，与当前工作区匹配；来源为签名 Tag `v2026.12.9.1`（`cb44642fed2ad9bc5b05c857b58c1183b40be715`）。包含 Runtime `0.3.0-r173`、Service `0.3.0-r110`，并完整保留原发行的 App IPK、SDK 和冻结契约。
 
-历史归档 `2026.11.18` 绑定 SDK 契约 1.3.0，应与锁定 1.3.0 的工作区配套使用。该归档未声明旧组件组合的升级路径。新导出如需允许从旧版本升级，维护者须在首次交付前通过 `--upgrade-from` 明确列出审核过的来源。
+新增归档大小为 153,505,775 字节（约 146.4 MiB），以普通 Git 二进制文件存储，首次提交增加约同等大小的归档数据；该文件在 `.gitattributes` 中明确关闭 LFS 过滤。SHA-256：`b3e61972a62ab951d216d3626cca740a013568ce9f95d14d464102f0d8d024ae`。精确来源和摘要见 `packages/releases/index.json`。
+
+本次导出没有声明旧组件组合的 `upgradeFrom` 路径：可验证归档、检查已安装同版的设备；其他来源会返回“无已批准的更新路径”。本地导出与回归不构成真机升级认证。维护者应在首次导出前用 `--upgrade-from` 明确已审核的来源；已交付的同版本归档不可覆盖。需要单次维护时遵循本文的明确授权流程。
+
+旧版 `2026.11.18` 归档和索引继续保留供历史工作区使用，其 SDK 契约为 `1.3.0`，与当前 `1.17.0` 工作区不匹配。
 
 ## 维护者导出
 
-在 web-packages 使用 `tools/export_workspace_release.py`，说明见该仓库的 `docs/workspace-export.md`。发行压缩包通过 Git LFS 存储，索引和受信配置随普通 Git 提交。Git 检出后需先安装 Git LFS 并运行 `git lfs pull`，确保工作区文件为完整 tar.gz。归档工具从所选签名 Tag 读取内容，并按该版本的 LFS 指针校验、嵌入完整压缩包；本地未提交文件不会进入工作区发布物。离线 ZIP 接收者无需 Git LFS，详见工作区 bootstrap/README.md。
+在 web-packages 使用 `tools/export_workspace_release.py`，说明见该仓库的 `docs/workspace-export.md`。`2026.12.9.1` 压缩包以普通 Git 文件存储，直接随仓库获取；旧版归档仍沿用原有 LFS 指针。需要旧版归档时，需在支持 LFS 的来源安装 Git LFS 并运行 `git lfs pull`。归档工具从所选签名 Tag 读取普通文件；对于 LFS 指针，则从本地缓存校验并嵌入完整压缩包；本地未提交文件不会进入工作区发布物。离线 ZIP 接收者无需 Git LFS，详见工作区 bootstrap/README.md。
 
 回归：`python -m unittest discover -s kit/tests -p 'test_*platform*.py' -v`。包括真实临时签名 Tag/IPK 导出、离线计划/应用、旧 ZIP 兼容、拒绝篡改、越界归档和适配器失败边界；测试不连接真实设备。源码开发检出可运行全部测试，纯工作区分发中需要相邻 web-packages 的导出测试会跳过。
 

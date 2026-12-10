@@ -12,7 +12,7 @@ from zipfile import ZipFile
 
 
 KIT = Path(__file__).resolve().parents[1]
-SDK_CONTRACT = json.loads((KIT / "platform.lock.json").read_bytes())["contract"]["version"]
+CONTRACT_VERSION = json.loads((KIT / "platform.lock.json").read_text(encoding="utf-8"))["contract"]["version"]
 OLD = {"sdk-service": "0.3.0-r70", "sdk-plugin-piece-placement": "0.3.0-r60", "web-runtime": "0.3.0-r127"}
 NEW = {"sdk-service": "0.3.0-r79", "sdk-plugin-piece-placement": "0.3.0-r69", "web-runtime": "0.3.0-r138"}
 
@@ -77,7 +77,7 @@ class DeployPlatformTest(unittest.TestCase):
                   "url": None, "sha256": sha(self.bundle) if self.bundle.exists() else "0" * 64,
                   "signature": {"signer": "r4-test", "allowedSigners": "allowed-signers"}}
         self.config.write_text(json.dumps({
-            "schemaVersion": 1, "sdkContractVersion": SDK_CONTRACT, "profiles": [
+            "schemaVersion": 1, "sdkContractVersion": CONTRACT_VERSION, "profiles": [
                 {"model": "R4-test", "architecture": "test-a53",
                  "compatible": [{"id": update["id"], "packages": NEW}], "update": update}
             ],
@@ -90,7 +90,7 @@ class DeployPlatformTest(unittest.TestCase):
         files = {name + ".ipk": f"fixture {name} {version}\n".encode() for name, version in NEW.items()}
         manifest = self.root / "manifest.json"
         manifest.write_text(json.dumps({
-            "schemaVersion": 1, "release": "2030.1.2", "sdkContractVersion": SDK_CONTRACT,
+            "schemaVersion": 1, "release": "2030.1.2", "sdkContractVersion": CONTRACT_VERSION,
             "model": "R4-test", "architecture": "test-a53", "packages": [
                 {"name": name, "version": version, "file": name + ".ipk",
                  "sha256": hashlib.sha256(files[name + ".ipk"]).hexdigest()}

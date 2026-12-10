@@ -6,7 +6,7 @@
 
 ## Git LFS 发行包
 
-Git 检出版本通过 Git LFS 管理 `packages/releases/*.tar.gz`，保留原路径与完整压缩包内容。首次使用 Git 版工作区，安装 [Git LFS](https://git-lfs.com/) 后执行：
+平台发行 `2026.12.9.1` 以普通 Git 文件管理，克隆后即可获得完整压缩包。旧版归档仍通过 Git LFS 管理，具体规则见 `.gitattributes`。需要旧版归档时，从支持 LFS 的来源获取；安装 [Git LFS](https://git-lfs.com/) 后执行：
 
 ```sh
 git lfs install --local

@@ -12,7 +12,7 @@
 
 本工作区可以生成 App 安装包。第三方真机部署还需要 R4 团队提供适配器、正式设备兼容清单及签名发行配置。当前套件未配置正式设备发行组合。安装后需要在 Launcher 显示卡片或在重启后保留时，还需获准的应用登记入口。具体条件见[部署与平台兼容检查](kit/docs/platform-deployment.md)和 [Launcher 持久交付](kit/docs/launcher-delivery.md)。
 
-Git 检出版本先按 [Git LFS 说明](bootstrap/README.md#git-lfs-发行包)拉取完整压缩包；工作区离线 ZIP 已包含完整文件。本地 `packages/releases/` 已提供签名 `.tar.gz` 平台发行，可通过 `./r4 platform --release <版本>` 检查及部署。见[离线平台发行部署](kit/docs/offline-platform-release.md)。此入口使用配套 ADB 平台适配器，仍须匹配 SDK、型号和批准的升级来源；不代表通用 App 部署或 Launcher 登记已配置。
+`2026.12.9.1` 归档随 Git 仓库直接获取；旧版归档按 [Git LFS 说明](bootstrap/README.md#git-lfs-发行包)拉取完整压缩包；工作区离线 ZIP 已包含完整文件。本地 `packages/releases/` 已提供签名 `.tar.gz` 平台发行，可通过 `./r4 platform --release <版本>` 检查及部署。见[离线平台发行部署](kit/docs/offline-platform-release.md)。此入口使用配套 ADB 平台适配器，仍须匹配 SDK、型号和批准的升级来源；不代表通用 App 部署或 Launcher 登记已配置。
 
 ## 5 分钟快速开始
 
