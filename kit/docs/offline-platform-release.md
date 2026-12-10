@@ -52,7 +52,7 @@ packages/*.ipk
 
 当前推荐 `2026.12.9.1`，绑定 SDK 契约 `1.17.0`，与当前工作区匹配；来源为签名 Tag `v2026.12.9.1`（`cb44642fed2ad9bc5b05c857b58c1183b40be715`）。包含 Runtime `0.3.0-r173`、Service `0.3.0-r110`，并完整保留原发行的 App IPK、SDK 和冻结契约。
 
-新增归档大小为 153,505,775 字节（约 146.4 MiB），以普通 Git 二进制文件存储，首次提交增加约同等大小的归档数据；该文件在 `.gitattributes` 中明确关闭 LFS 过滤。SHA-256：`b3e61972a62ab951d216d3626cca740a013568ce9f95d14d464102f0d8d024ae`。精确来源和摘要见 `packages/releases/index.json`。
+归档大小为 153,505,775 字节（约 146.4 MiB）。GitHub 通过 Git LFS 交付，内部 GitLab 使用普通 Git 文件。下载方式见[Git LFS 发行包](../../bootstrap/README.md#git-lfs-发行包)。SHA-256 为 `b3e61972a62ab951d216d3626cca740a013568ce9f95d14d464102f0d8d024ae`。精确来源和摘要见 `packages/releases/index.json`。
 
 本次导出没有声明旧组件组合的 `upgradeFrom` 路径：可验证归档、检查已安装同版的设备；其他来源会返回“无已批准的更新路径”。本地导出与回归不构成真机升级认证。维护者应在首次导出前用 `--upgrade-from` 明确已审核的来源；已交付的同版本归档不可覆盖。需要单次维护时遵循本文的明确授权流程。
 
@@ -60,7 +60,7 @@ packages/*.ipk
 
 ## 维护者导出
 
-在 web-packages 使用 `tools/export_workspace_release.py`，说明见该仓库的 `docs/workspace-export.md`。`2026.12.9.1` 压缩包以普通 Git 文件存储，直接随仓库获取；旧版归档仍沿用原有 LFS 指针。需要旧版归档时，需在支持 LFS 的来源安装 Git LFS 并运行 `git lfs pull`。归档工具从所选签名 Tag 读取普通文件；对于 LFS 指针，则从本地缓存校验并嵌入完整压缩包；本地未提交文件不会进入工作区发布物。离线 ZIP 接收者无需 Git LFS，详见工作区 bootstrap/README.md。
+在 web-packages 使用 `tools/export_workspace_release.py`，说明见该仓库的 `docs/workspace-export.md`。工作区归档工具从所选签名 Tag 读取普通文件。遇到 LFS 指针时，工具校验本地缓存并嵌入完整压缩包。发布物使用签名 Tag 中的内容。离线 ZIP 接收者可以直接使用嵌入的压缩包。见[工作区发布步骤](../../bootstrap/README.md#发布工作区)。
 
 回归：`python -m unittest discover -s kit/tests -p 'test_*platform*.py' -v`。包括真实临时签名 Tag/IPK 导出、离线计划/应用、旧 ZIP 兼容、拒绝篡改、越界归档和适配器失败边界；测试不连接真实设备。源码开发检出可运行全部测试，纯工作区分发中需要相邻 web-packages 的导出测试会跳过。
 

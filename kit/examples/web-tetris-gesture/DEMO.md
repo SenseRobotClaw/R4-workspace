@@ -8,8 +8,7 @@
 
 ```sh
 ./r4 app init apps/my-tetris --template js --example web-tetris-gesture --name 俄罗斯方块
-npm --prefix apps/my-tetris ci
-npm --prefix apps/my-tetris run build
+(cd apps/my-tetris && npm ci && npm run build)
 ./r4 test apps/my-tetris
 ./r4 verify-docs apps/my-tetris
 ./r4 package apps/my-tetris output/my-tetris

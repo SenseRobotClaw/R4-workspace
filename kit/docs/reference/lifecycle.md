@@ -10,6 +10,8 @@
 | visionControl.classify / locate | 所属视觉 session | 按有效会话协议调用；本 Demo 的一次准备各调用一次 | 保留失败阶段并释放已创建会话；不循环定位 |
 | visionControl.release | 指定视觉 session 的所有权 | 只释放自己持有的会话 | 未确认释放时停止后续配置；不代表所有相机消费者已关闭 |
 | vision.observeLetters | camera；消费者保留同一页面调用域中的配置 | 是，同配置复用；每次重新观察和分页 | 成功后配置保留。失败是否清理按具体回执与资源账本确认，不用错误推断全局释放 |
+| vision.recognizeGestures / vision.observePose | camera；当前实例的视觉相机消费者 | 每轮识别及预览结束后可串行观察 | 识别或预览失败时停止下一轮并收尾 |
+| vision.releaseGestureCamera | 释放当前实例的手势或姿态相机消费者 | 能力公告声明幂等 | 以 `released: true` 确认释放。回执未确认时暂停切换和重新采集 |
 | vision.getObservationPage / getObservationPreview | 当前观察快照 | 在快照有效期内可读取 | 过期只说明该快照不可用；不能自行重拍来冒充旧观察 |
 | arm.home | arm；单次调用 | 上一次完成且状态允许时可再次调用 | completed:true 是回执；超时或断线保留未知，不自动重放 |
 | mcu.moveTcp / servo / cap | 单次动作；吸取开启是持续物理效果 | 串行、状态允许且业务阶段正确时可调用 | API 调用返回不自动撤销物理效果；持牌或泵开启后失败不得假定已清理 |
@@ -27,6 +29,15 @@ flowchart LR
 ```
 
 同页重跑复用的是已经核对的棋盘准备结果，不是来源点、观察 ID 或旧计划。棋盘、几何或设备代次改变时，须结束当前页面并确认资源收尾，再在新页面重新准备；不能仅将 preparedBoard 变量清空。
+
+## 连续手势与人体姿态
+
+1. 采集期间只保留一轮在途操作。识别、同帧预览请求及图片处理收尾后，再调度下一帧。
+2. 停止、切换镜头或输入源、页面退到后台、Home 返回时，取消下一轮调度，并使当前采集代次失效。等待在途操作结束。旧代次的结果不再更新页面或触发动作。
+3. 如果当前实例持有相机，调用能力公告指定的 `vision.releaseGestureCamera({})`。手势和姿态共用此接口，释放范围为当前实例。没有收到 `released: true` 时提示释放未确认，暂停重开相机、切换和正常返回流程。
+4. 释放确认后才打开目标镜头。页面回到前台后可由用户重新开始。通过 Home 退场时，请求 `sdk.navigation.showLauncher()` 并核对回执和实际页面。返回失败时显示原因，并提示使用设备导航。
+
+前置相机和棋盘相机的可用组合见[手势能力卡](../sdk/guides/vision-detection.md)。Pose 的模型、帧和预览选项见[人体姿态能力卡](../sdk/guides/pose.md)。
 
 ## 页面、显示与媒体
 

@@ -4,6 +4,14 @@
 
 本地开发、浏览器预览、MuJoCo 仿真和 IPK 打包无需访问内部 GitLab，也无需另行获取 `web-apps`、`web-packages` 或其他内部源码仓库。案例若提及参考应用的源码路径，仅用于标识经验来源；开发时以本工作区附带的示例、SDK 参考和验收步骤为准。
 
+## v0.1.1 · 视觉交互更新
+
+- 新增连续手势识别和人体姿态示例。手势示例支持前置和棋盘相机。人体姿态对外接入使用 `rtmo-s`，可查看同帧骨架和动作事件。
+- 新增手势俄罗斯方块示例，可用手势、人体姿态或按键控制。原 `tetris` 创建入口更新为 `web-tetris-gesture`。
+- 工作区同步 SDK 契约 `1.17.0` 和平台发行 `2026.12.9.1`，并补充相机生命周期、真机验收及 Git LFS 下载说明。
+
+见[发布说明](docs/release-notes.md#v011--视觉交互更新)和[示例索引](kit/examples/README.md)。
+
 ## 开发路径
 
 **先在 PC 上开发、仿真和打包，再部署到机器人验证。** 在 PC 上用 [PC 仿真（MuJoCo）](kit/simulation/mujoco/README.md) 调试已实现的 SDK 能力。纯页面或规则游戏可直接用浏览器预览。仿真未提供的相机、音频和其他外设能力，按实际设备公告安排真机验证。
@@ -12,7 +20,7 @@
 
 本工作区可以生成 App 安装包。第三方真机部署还需要 R4 团队提供适配器、正式设备兼容清单及签名发行配置。当前套件未配置正式设备发行组合。安装后需要在 Launcher 显示卡片或在重启后保留时，还需获准的应用登记入口。具体条件见[部署与平台兼容检查](kit/docs/platform-deployment.md)和 [Launcher 持久交付](kit/docs/launcher-delivery.md)。
 
-`2026.12.9.1` 归档随 Git 仓库直接获取；旧版归档按 [Git LFS 说明](bootstrap/README.md#git-lfs-发行包)拉取完整压缩包；工作区离线 ZIP 已包含完整文件。本地 `packages/releases/` 已提供签名 `.tar.gz` 平台发行，可通过 `./r4 platform --release <版本>` 检查及部署。见[离线平台发行部署](kit/docs/offline-platform-release.md)。此入口使用配套 ADB 平台适配器，仍须匹配 SDK、型号和批准的升级来源；不代表通用 App 部署或 Launcher 登记已配置。
+从 GitHub 获取 `2026.12.9.1` 等平台归档时，按 [Git LFS 说明](bootstrap/README.md#git-lfs-发行包)拉取完整压缩包。工作区离线 ZIP 已包含完整文件。本地 `packages/releases/` 提供签名 `.tar.gz` 平台发行，可通过 `./r4 platform --release <版本>` 检查及部署。见[离线平台发行部署](kit/docs/offline-platform-release.md)。此入口使用配套 ADB 平台适配器，仍须匹配 SDK、型号和批准的升级来源；不代表通用 App 部署或 Launcher 登记已配置。
 
 ## 5 分钟快速开始
 

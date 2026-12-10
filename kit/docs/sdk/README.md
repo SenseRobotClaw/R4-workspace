@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 相机预览、拍照、托管帧 | [相机](guides/camera.md) | 能力卡、设备公告 |
 | 手势与目标检测 | [视觉检测](guides/vision-detection.md) | [vision-observe](generated/vision-observe.md) |
+| 人体姿态与动作输入 | [人体姿态](guides/pose.md) | `rtmo-s`、设备能力公告 |
 | 录音、VAD、ASR、TTS | [语音](guides/speech.md) | 能力卡、设备公告 |
 | 离线音频与存储 | [音频与存储](guides/audio-storage.md) | 能力卡、设备公告 |
 | 系统状态、设置、Launcher | [系统与 Launcher](guides/system.md) | 能力卡、设备公告 |

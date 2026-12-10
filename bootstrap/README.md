@@ -6,12 +6,20 @@
 
 ## Git LFS 发行包
 
-平台发行 `2026.12.9.1` 以普通 Git 文件管理，克隆后即可获得完整压缩包。旧版归档仍通过 Git LFS 管理，具体规则见 `.gitattributes`。需要旧版归档时，从支持 LFS 的来源获取；安装 [Git LFS](https://git-lfs.com/) 后执行：
+GitHub 工作区通过 Git LFS 存储平台归档，包括 `2026.12.9.1`。Git 检出可能只有指针，必须获取完整压缩包。内部 GitLab 的 `2026.12.9.1` 归档随普通 Git 文件交付。使用 GitHub 时，安装 [Git LFS](https://git-lfs.com/)，在工作区运行以下命令。示例中的 `origin` 指向 GitHub 工作区。
 
 ```sh
 git lfs install --local
-git lfs pull
+git lfs pull origin
 ```
+
+如果 LFS 下载报 404，先核对 `git remote -v` 和 `git lfs env` 的 `Endpoint`。若全局 `lfs.url` 将 GitHub 下载指向内部服务器，可为本次拉取指定 GitHub 端点。
+
+```sh
+git -c lfs.url=https://github.com/SenseRobotClaw/R4-workspace.git/info/lfs lfs pull origin
+```
+
+这个命令使用当前已检出版本。若 `git pull` 因 LFS 下载失败而中断，先检查分支、暂存区和工作树，再恢复更新。若正确端点仍缺少对象，请发行维护者补传原对象或提供离线 ZIP。使用前按 `packages/releases/index.json` 核对归档 SHA-256。
 
 CI checkout 同样启用 LFS。离线工作区 ZIP 由维护者打包时嵌入完整 tar.gz，接收者无需 Git LFS。GitHub 自动生成的源码 ZIP 不作为工作区离线交付物；请使用工作区发布流程生成的 ZIP。
 
