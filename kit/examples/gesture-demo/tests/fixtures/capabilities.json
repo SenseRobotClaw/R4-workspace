@@ -1,0 +1,96 @@
+{
+  "capabilities": [
+    {
+      "name": "vision.observeLetters",
+      "version": "2.0",
+      "permission": "vision.observe",
+      "available": true,
+      "actions": [
+        "vision.observeLetters"
+      ],
+      "options": {
+        "cameras": [
+          "board-left"
+        ],
+        "recognitionScope": "game-zones",
+        "coordinateFrame": "projected-normalized",
+        "handDetectionAvailable": true,
+        "handScope": "game-zone",
+        "regions": [
+          "word-game",
+          "wait-game",
+          "discard-left",
+          "discard-right",
+          "boundary",
+          "outside"
+        ],
+        "pageMethod": "vision.getObservationPage",
+        "pageSize": 4,
+        "previewMethod": "vision.getObservationPreview",
+        "previewModes": [
+          "annotated",
+          "input"
+        ],
+        "experimental": true
+      }
+    },
+    {
+      "name": "vision.observationPage",
+      "version": "1.0",
+      "permission": "vision.observe",
+      "available": true,
+      "actions": [
+        "vision.getObservationPage"
+      ],
+      "options": {}
+    },
+    {
+      "name": "vision.observationPreview",
+      "version": "1.1",
+      "permission": "vision.observe",
+      "available": true,
+      "actions": [
+        "vision.getObservationPreview"
+      ],
+      "options": {
+        "modes": [
+          "annotated",
+          "input"
+        ]
+      }
+    },
+    {
+      "name": "vision.recognizeGestures",
+      "version": "1.2",
+      "permission": "vision.observe",
+      "available": true,
+      "actions": [
+        "vision.recognizeGestures"
+      ],
+      "options": {
+        "cameras": [
+          "board-left"
+        ],
+        "coordinateFrame": "projected-pixel",
+        "maxHands": 4,
+        "landmarkCount": 21,
+        "gestures": [
+          "Rock",
+          "Paper",
+          "Scissors",
+          "Other"
+        ],
+        "fingerOrder": [
+          "thumb",
+          "index",
+          "middle",
+          "ring",
+          "pinky"
+        ],
+        "experimental": true,
+        "visualizationAvailable": true,
+        "previewMethod": "vision.getObservationPreview"
+      }
+    }
+  ]
+}

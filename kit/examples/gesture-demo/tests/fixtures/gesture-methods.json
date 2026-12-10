@@ -1,0 +1,191 @@
+{
+  "vision.recognizeGestures": {
+    "name": "vision.recognizeGestures",
+    "capability": "vision.recognizeGestures",
+    "permission": "vision.observe",
+    "contractVersion": "1.7",
+    "options": {
+      "cameras": [
+        "board-left",
+        "face-front"
+      ],
+      "coordinateFrame": "projected-pixel",
+      "maxHands": 4,
+      "landmarkCount": 21,
+      "gestures": [
+        "Rock",
+        "Paper",
+        "Scissors",
+        "Other"
+      ],
+      "fingerOrder": [
+        "thumb",
+        "index",
+        "middle",
+        "ring",
+        "pinky"
+      ],
+      "experimental": true,
+      "visualizationAvailable": true,
+      "previewMethod": "vision.getObservationPreview",
+      "coordinateFrames": {
+        "board-left": "projected-pixel",
+        "face-front": "camera-pixel"
+      },
+      "releaseMethod": "vision.releaseGestureCamera",
+      "switchPolicy": "release-before-open",
+      "inputPreviewAvailable": true,
+      "inputPreviewMode": "input-jpeg",
+      "classifiers": [
+        "rps",
+        "17",
+        "chinese-number"
+      ],
+      "defaultClassifier": "rps",
+      "gesturesByClassifier": {
+        "rps": [
+          "Rock",
+          "Paper",
+          "Scissors",
+          "Other"
+        ],
+        "17": [
+          "call",
+          "rock",
+          "four",
+          "thumb_up",
+          "ok",
+          "one",
+          "paper",
+          "scissors",
+          "rock_horns",
+          "stop",
+          "three",
+          "three2",
+          "two_up",
+          "grabbing",
+          "pinkie",
+          "mid_finger",
+          "thumb_down",
+          "other"
+        ],
+        "chinese-number": [
+          "one",
+          "two",
+          "three1",
+          "three2",
+          "three3",
+          "four",
+          "five",
+          "six",
+          "seven",
+          "eight",
+          "nine",
+          "ten",
+          "other"
+        ]
+      },
+      "imageSources": {
+        "board-left": [
+          "projected",
+          "raw"
+        ],
+        "face-front": [
+          "raw"
+        ]
+      },
+      "defaultImageSources": {
+        "board-left": "projected",
+        "face-front": "raw"
+      },
+      "coordinateFramesByImageSource": {
+        "projected": "projected-pixel",
+        "raw": "camera-pixel"
+      },
+      "discoveryVersion": "1.6",
+      "pagedDiscovery": true,
+      "discoveryOptions": {
+        "cameras": [
+          "board-left",
+          "face-front"
+        ],
+        "coordinateFrame": "projected-pixel",
+        "maxHands": 4,
+        "landmarkCount": 21,
+        "gestures": [
+          "Rock",
+          "Paper",
+          "Scissors",
+          "Other"
+        ],
+        "fingerOrder": [
+          "thumb",
+          "index",
+          "middle",
+          "ring",
+          "pinky"
+        ],
+        "experimental": true,
+        "visualizationAvailable": true,
+        "previewMethod": "vision.getObservationPreview",
+        "coordinateFrames": {
+          "board-left": "projected-pixel",
+          "face-front": "camera-pixel"
+        },
+        "releaseMethod": "vision.releaseGestureCamera",
+        "switchPolicy": "release-before-open",
+        "inputPreviewAvailable": true,
+        "inputPreviewMode": "input-jpeg",
+        "classifiers": [
+          "rps",
+          "17",
+          "chinese-number"
+        ],
+        "defaultClassifier": "rps",
+        "gesturesByClassifier": {
+          "rps": [
+            "Rock",
+            "Paper",
+            "Scissors",
+            "Other"
+          ],
+          "17": [
+            "call",
+            "rock",
+            "four",
+            "thumb_up",
+            "ok",
+            "one",
+            "paper",
+            "scissors",
+            "rock_horns",
+            "stop",
+            "three",
+            "three2",
+            "two_up",
+            "grabbing",
+            "pinkie",
+            "mid_finger",
+            "thumb_down",
+            "other"
+          ],
+          "chinese-number": [
+            "one",
+            "two",
+            "three1",
+            "three2",
+            "three3",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine",
+            "ten",
+            "other"
+          ]
+        }
+      }
+    }
+  }
+}

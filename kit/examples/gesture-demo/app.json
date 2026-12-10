@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "gesture-once",
-  "name": "单次手势识别",
-  "version": "0.1.1",
+  "id": "gesture-demo",
+  "name": "手势识别",
+  "version": "1.0.0-47",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {
@@ -10,8 +10,8 @@
     "fullscreen": true
   },
   "permissions": [
-    "input.keys",
     "device.read",
+    "input.keys",
     "vision.observe"
   ],
   "network": {
