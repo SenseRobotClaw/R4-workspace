@@ -54,7 +54,7 @@
 {
   "id": "mcu-control",
   "package": "sdk-plugin-mcu-control",
-  "packageVersion": "0.3.0-r41",
+  "packageVersion": "0.3.0-r44",
   "minimumServiceVersion": "0.3.0-r78",
   "methods": [
     {

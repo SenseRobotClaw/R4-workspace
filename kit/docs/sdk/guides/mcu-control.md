@@ -1,6 +1,6 @@
 # mcu-control 接入
 
-**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.3.0）。
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.17.0）。
 
 **验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收各阶段实际动作与最终位置。
 

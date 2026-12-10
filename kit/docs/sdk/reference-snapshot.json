@@ -1,19 +1,19 @@
 {
   "contract": {
-    "version": "1.3.0",
+    "version": "1.17.0",
     "status": "released",
-    "sha256": "bda3cd42beb4c8cd84cb78a3f8e4e42b2682e6349b0a8fed5c132b1e8d659684",
-    "packageSha256": "84c483a0c0670991451405f2d56cc4469cf2f51746e6a0634d17408b81df4ae7"
+    "sha256": "33700d2067cb313917a936ca65fba2543dac27c62f6c1a6e5d760f2c0b0be6f4",
+    "packageSha256": "b9acb97ed5c69292e319ef271cf12fdaef6e40befb2d90370be6b855fb1ef7d3"
   },
   "sourceRepository": "web-apps",
-  "sourceCommit": "d115161755dfef828097fd3a97f76ac11d595dc7",
+  "sourceCommit": "172a5b0592d86b9a0f38dc521be25aaff83fef50",
   "sourceDirectory": "docs/plugins-api/generated",
   "sha256": {
-    "generated/arm-control.md": "a75cdf4c05e035d59d92396a2e4a190d140449077cd8ccb14a509087b38d5ab1",
-    "generated/vision-observe.md": "0906ba1342c669593a4283d1bf39831257ec0659e1b705b53381a41fe6d18322",
-    "generated/vision-control.md": "0ba226457387600b5d1639362f9f450ca34b6f5a582ae37629207f51ac904de5",
-    "generated/piece-placement.md": "e2d2a7dd5d1e5529d8349373d25226d427c67c992e08e4cbb09ec2b83307fbc8",
+    "generated/arm-control.md": "de13fe1688492c0db655c75f18fab247ca90628d0c6b5a0188fad88f6f78f5e8",
+    "generated/vision-observe.md": "9c1495335c7150e8715fa592e9de69923c50bb90e24eb4938904f455ea3cf2ce",
+    "generated/vision-control.md": "e3b8ee650f9c782159385baadd87ab64057269dd8c315a15d5217bbcafe2eca1",
+    "generated/piece-placement.md": "2552db4e27a68f4f0854de71f582d5d5b76a273a956930c38cb34a13e939e67c",
     "generated/runtime.md": "db5b8ff44587670b46a3a8efebb5702a36abc7aa5251d0a9e18d2a843da1c741",
-    "generated/mcu-control.md": "0f14a011c1e58e65c73b5ccca018e6e8f8016a4938878772857a3dc41e6642ff"
+    "generated/mcu-control.md": "ef61e61d02cb18c100f2c2792ebf1309f38efe57be13c4a09c411d6bce38bade"
   }
 }

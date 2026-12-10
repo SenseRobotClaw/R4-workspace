@@ -18,7 +18,7 @@
 | 类别 | 源应用 | 最小演示 |
 | --- | --- | --- |
 | 相机 | `web-camera` | 查能力 → 开会话 → 一帧 JPEG → 确认关闭。连续预览、拍照和镜头切换留给完整应用。 |
-| 视觉 | `gesture-demo`、`vision-detector` | 单次识别并显示同一次观察的结果。覆盖无识别和观察身份不符。 |
+| 视觉 | `gesture-demo`、`pose-demo`、`vision-detector` | 单次识别并显示同一次观察的结果。覆盖无识别和观察身份不符。人体姿态示例持续显示同帧骨架和动作结果。 |
 | 音频与进度 | `pomodoro`、`va-demo-counter`、`word-games` | 一段随包音频和一条私有记录。音频不可用时视觉反馈仍可用。 |
 | 棋盘动作 | `robot-bots-demo`、`word-games`、`web-xiangqi` | 移一个对象，目标占用时拒绝，动作后取新观察。 |
 | 游戏与交互 | `pomodoro`、`word-games`、`web-tetris` | 番茄钟展示一轮计时与提示；拼词展示一个词、一次提交和反馈；俄罗斯方块展示单局、落块、消行和暂停。省去统计、词库、关卡、排行和复杂规则。 |
@@ -45,4 +45,5 @@
 | --- | --- |
 | [单局俄罗斯方块](../examples/tetris/DEMO.md) | 浏览器交互与 Node 消行回归。 |
 | [单次手势](../examples/gesture-once/DEMO.md) | 浏览器测试图和 SDK 路由测试；真机待验。 |
+| [人体姿态识别](../examples/pose-demo/DEMO.md#真机验收) | 浏览器合成骨架与动作规则回归；0.3.21 已验证 Face 连续识别、骨架对齐、手臂动作、浅蹲和实体 Home。 |
 | [目标检测](../examples/detect-objects/DEMO.md) | 浏览器测试框及分页身份回归；真机待验。 |

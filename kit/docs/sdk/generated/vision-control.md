@@ -9,7 +9,7 @@
 | `visionControl.initialize` | `visionControl.initialize` | `1.0` | `vision.observe` | `camera` |
 | `visionControl.classify` | `visionControl.classify` | `1.0` | `vision.observe` | `camera` |
 | `visionControl.locate` | `visionControl.locate` | `1.0` | `vision.observe` | `camera` |
-| `visionControl.observe` | `visionControl.observe` | `1.0` | `vision.observe` | `camera` |
+| `visionControl.observe` | `visionControl.observe` | `1.1` | `vision.observe` | `camera` |
 | `visionControl.release` | `visionControl.release` | `1.0` | `vision.observe` | `camera` |
 | `visionControl.moveResources` | `visionControl.moveResources` | `1.1` | `vision.observe` | `camera` |
 | `visionControl.resolveCoordinates` | `visionControl.resolveCoordinates` | `1.1` | `vision.observe` | `camera` |
@@ -18,7 +18,7 @@
 {
   "id": "vision-control",
   "package": "sdk-plugin-vision-control",
-  "packageVersion": "0.3.0-r16",
+  "packageVersion": "0.3.0-r17",
   "minimumServiceVersion": "0.3.0-r69",
   "methods": [
     {
@@ -130,12 +130,25 @@
       "operation": "execute",
       "executionDomain": "camera",
       "capability": "visionControl.observe",
-      "contractVersion": "1.0",
+      "contractVersion": "1.1",
       "permission": "vision.observe",
       "resource": "camera",
       "policy": "native.v1",
       "visibility": "web",
-      "access": "hardware"
+      "access": "hardware",
+      "options": {
+        "includePieces": true,
+        "maxPieces": 64,
+        "pieceTuple": [
+          "classId",
+          "boardX",
+          "boardY",
+          "confidence"
+        ],
+        "pieceCoordinates": "same-detection-snapshot",
+        "frame": "board",
+        "unit": "grid"
+      }
     },
     {
       "name": "visionControl.release",

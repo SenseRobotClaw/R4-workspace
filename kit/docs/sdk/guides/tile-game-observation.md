@@ -1,6 +1,6 @@
 # 字母与字块游戏的四区观察
 
-**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.3.0）。
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.17.0）。
 
 **验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收真实观察、分区和同帧分页。
 

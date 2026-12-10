@@ -2,7 +2,7 @@
 
 **验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收设备公告的对弈能力和实际回执。
 
-**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.3.0）。**主参考**：`web-apps@7e6d854f` 的 `play-chess/device.js`；变体为 `web-xiangqi/game.js`、`web-xiangqi-coach/engine-session.js`。
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.17.0）。**主参考**：`web-apps@7e6d854f` 的 `play-chess/device.js`；变体为 `web-xiangqi/game.js`、`web-xiangqi-coach/engine-session.js`。
 
 **适用**：棋类规则校验、人机对弈、计划机器人走法，或需要把引擎局面与实体棋盘/机械臂组合。**不适用**：整盘摆棋任务用 `piecePlacement.*`；只做棋盘视觉定位用 `visionControl.*`。实体对弈还要按实际调用增加视觉、运动或摆棋权限。
 

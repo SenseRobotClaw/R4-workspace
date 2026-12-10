@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人体姿态识别</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="preview" aria-label="识别画面">
+      <p id="empty">等待识别画面</p>
+      <canvas id="result" aria-label="输入图像和人体关键点" hidden></canvas>
+    </section>
+    <section class="panel" aria-labelledby="title">
+      <h1 id="title">人体姿态识别</h1>
+      <p id="source" class="source"></p>
+      <p id="status" role="status">正在初始化</p>
+      <div class="controls">
+        <button id="camera" type="button" hidden>开始摄像头</button>
+        <button id="example" type="button" hidden>查看示例</button>
+        <button id="back" type="button" hidden>返回桌面</button>
+      </div>
+      <section id="actions" class="actions" aria-label="动作识别结果" hidden>
+        <dl class="action-results">
+          <dt>候选动作</dt><dd id="candidate">—</dd>
+          <dt>最近确认</dt><dd id="confirmed">—</dd>
+          <dt>拒绝原因</dt><dd id="rejection">请开始摄像头</dd>
+        </dl>
+        <p id="trace-status" class="legend" hidden>逐帧日志待开始</p>
+      </section>
+      <figure class="skeleton">
+        <figcaption>
+          <strong>关键点骨架</strong>
+          <span id="skeleton-count" class="legend">—</span>
+        </figcaption>
+        <div class="skeleton-view">
+          <p id="skeleton-empty" class="legend">等待姿态结果</p>
+          <canvas id="skeleton" width="360" height="228" aria-label="检测结果关键点和骨架连线" hidden></canvas>
+        </div>
+        <div class="skeleton-info">
+          <span class="side-key"><i></i>左侧</span>
+          <span class="side-key right-key"><i></i>右侧</span>
+          <span class="model-time">推理 <span id="time">—</span></span>
+        </div>
+      </figure>
+    </section>
+  </main>
+  <footer id="keys">方向键选择 · OK 确认</footer>
+  <script src="./app-lifecycle.js" data-lifecycle="explicit"></script>
+  <script src="./sdk.js"></script>
+  <script src="./pose.js"></script>
+  <script src="./arm-actions.js"></script>
+  <script src="./squat.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

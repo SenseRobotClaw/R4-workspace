@@ -2,7 +2,7 @@
 
 **验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收真实检测和同帧证据。
 
-**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.3.0）。**主参考**：`web-apps@7e6d854f` 的 `gesture-demo/app.js`（手势）、`vision-detector/app.js`（目标检测）。
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.17.0）。**主参考**：`web-apps@7e6d854f` 的 `gesture-demo/app.js`（手势）、`vision-detector/app.js`（目标检测）。
 
 **适用**：识别手部关键点/手势，或统计完整投正图中的目标类别。**不适用**：字母/字块分区观察用[字母观察](tile-game-observation.md)；棋类棋盘用[视觉与搬运](../vision-and-motion.md)；需要相机原始会话时用[相机](camera.md)。
 

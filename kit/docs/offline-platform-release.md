@@ -4,17 +4,17 @@
 
 ## 检查与安装
 
-从工作区根目录运行。`--target` 是明确的 ADB 序列号，Agent 可先通过 `adb devices -l` 发现设备。
+将 `release_version` 设为发行索引中的版本后，从工作区根目录运行。`--target` 是明确的 ADB 序列号，Agent 可先通过 `adb devices -l` 发现设备。
 
 ```sh
-./r4 platform --release 2026.11.18 \
+./r4 platform --release "$release_version" \
   --adapter kit/tools/adb-platform-adapter.py --target <ADB序列号>
 ```
 
 默认只读检查。先校验本地包，再核对设备和升级路径，输出 `ready` 或 `update-required`。用户确认本次平台更新和安全停机后，使用计划中的 `approval`：
 
 ```sh
-./r4 platform --release 2026.11.18 \
+./r4 platform --release "$release_version" \
   --adapter kit/tools/adb-platform-adapter.py --target <ADB序列号> \
   --apply --approve-update <approval>
 ```
@@ -50,9 +50,9 @@ packages/*.ipk
 
 ## 随附发行
 
-当前随附 `2026.11.18`，绑定 SDK 契约 1.3.0，与当前工作区匹配，来源为签名 Tag `v2026.11.18`。归档完整保留 App、SDK 和冻结契约，体积约 102 MiB，新增归档的精确大小和 SHA-256 以实际文件和索引为准。
+当前工作区锁定 SDK 契约 1.17.0。可用归档及其来源、契约和 SHA-256 见[随附发行索引](../../packages/releases/index.json)。选择与当前 SDK 契约匹配的归档。
 
-该初始归档没有声明任何旧组件组合的升级路径：可以验证归档、检查已安装同版的设备；其他设备会返回“无已批准的更新路径”。这不表示已完成真机升级认证。维护者应在导出前用 `--upgrade-from` 明确经过审核的来源版本；已交付的同版本归档不可覆盖，后续更改需要新的发行版本。2026.11.23 只认证契约 1.4.0，不能用于当前 1.3.0 工作区；应交付匹配的工作区更新。
+历史归档 `2026.11.18` 绑定 SDK 契约 1.3.0，应与锁定 1.3.0 的工作区配套使用。该归档未声明旧组件组合的升级路径。新导出如需允许从旧版本升级，维护者须在首次交付前通过 `--upgrade-from` 明确列出审核过的来源。
 
 ## 维护者导出
 
