@@ -14,18 +14,6 @@
       "sdkContractVersion": "1.3.0"
     },
     {
-      "id": "2026.12.4",
-      "file": "web-platform-2026.12.4.tar.gz",
-      "sha256": "57681a4caab66c60496e14326dca5ac141156edc4db6b6bde6f33e8b8267ecef",
-      "signer": "pengenhou@sensetime.com",
-      "source": {
-        "tag": "v2026.12.4",
-        "commit": "9a98a9373f0a195f6da4d9072ac0c352b1198a87",
-        "manifestSha256": "89803dc12edda06da06c7d6fa79b1ec6f3f628485e32ee33ad96416c060dcdc8"
-      },
-      "sdkContractVersion": "1.14.0"
-    },
-    {
       "id": "2026.12.9.1",
       "file": "web-platform-2026.12.9.1.tar.gz",
       "sha256": "b3e61972a62ab951d216d3626cca740a013568ce9f95d14d464102f0d8d024ae",
