@@ -1,0 +1,119 @@
+{
+  "camera": "board-left",
+  "capturedAtMs": 123456789,
+  "coordinateFrame": "projected-pixel",
+  "width": 1046,
+  "height": 1084,
+  "hands": [
+    {
+      "palmBox": [
+        -10,
+        0,
+        523,
+        542
+      ],
+      "palmConfidence": 0.9,
+      "rotationDegrees": 17.5,
+      "handConfidence": 0.8,
+      "rightHandProbability": 0.7,
+      "valid": true,
+      "gesture": "Rock",
+      "extendedFingers": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "extendedCount": 0,
+      "landmarks": [
+        [
+          -10.25,
+          0.5
+        ],
+        [
+          -9.25,
+          1.5
+        ],
+        [
+          -8.25,
+          2.5
+        ],
+        [
+          -7.25,
+          3.5
+        ],
+        [
+          -6.25,
+          4.5
+        ],
+        [
+          -5.25,
+          5.5
+        ],
+        [
+          -4.25,
+          6.5
+        ],
+        [
+          -3.25,
+          7.5
+        ],
+        [
+          -2.25,
+          8.5
+        ],
+        [
+          -1.25,
+          9.5
+        ],
+        [
+          -0.25,
+          10.5
+        ],
+        [
+          0.75,
+          11.5
+        ],
+        [
+          1.75,
+          12.5
+        ],
+        [
+          2.75,
+          13.5
+        ],
+        [
+          3.75,
+          14.5
+        ],
+        [
+          4.75,
+          15.5
+        ],
+        [
+          5.75,
+          16.5
+        ],
+        [
+          6.75,
+          17.5
+        ],
+        [
+          7.75,
+          18.5
+        ],
+        [
+          8.75,
+          19.5
+        ],
+        [
+          9.75,
+          20.5
+        ]
+      ]
+    }
+  ],
+  "inferenceMs": 1.25,
+  "previewAvailable": false
+}

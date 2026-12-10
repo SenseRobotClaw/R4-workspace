@@ -14,7 +14,7 @@
 | 在真实棋盘进行人机对弈 | [`play-chess`](play-chess/DEMO.md) | 从 `core.js` 的棋种配置和 `view.js` 的设置页开始。 | 用 `?mock=1` 验证设置、棋钟、落子提交与退出；Mock 不证明真实规则或动作。 |
 | 读取并显示一张预览帧 | [`camera-single-frame`](camera-single-frame/DEMO.md) | 在 `style.css` 调整预览区域。 | 用 `preview` 分别打开 `?fixture=frame` 和 `?fixture=unavailable`。点击按钮确认测试图可见，缺能力时提示且无图。 |
 | 做一个实时方块游戏 | [`tetris`](tetris/DEMO.md) | 修改 `app.js` 的 `dropMs`。 | 检查移动、旋转、暂停、重开和消行规则。 |
-| 按 OK 识别一次手势 | [`gesture-once`](gesture-once/DEMO.md) | 修改 `observe.js` 的手势显示文字。 | 验证测试手势、无手势和观察不一致。 |
+| 连续识别手势 | [`gesture-demo`](gesture-demo/DEMO.md) | 修改 `gesture.js` 的手势显示文字。 | 预览加 `?demo=1` 查看演示结果，用 Node 回归核对连帧、分类器与镜头切换。 |
 | 观察人体骨架和动作 | [`pose-demo`](pose-demo/DEMO.md) | 在 `arm-actions.js` 调整动作判定。 | 用浏览器查看合成骨架，用 Node 回归验证姿态结果、手臂动作和浅蹲。 |
 | 显示一帧里的物体与检测框 | [`detect-objects`](detect-objects/DEMO.md) | 修改 `observe.js` 的检测阈值。 | 验证测试框、空结果和观察不一致。 |
 | 发送一次语音播报 | [`speech-sample`](speech-sample/) | 修改 `actions.js` 的 `text`。 | 用 `mock` 验证回执，再用 `mock --fail tts.speak:TIMEOUT` 验证超时提示。 |

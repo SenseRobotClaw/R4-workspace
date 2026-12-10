@@ -1,0 +1,91 @@
+/* 职责：Chromium 69 双栏相机工作台，固定画面与底部提示，结果在右栏独立滚动。 */
+:root { --page:#070c15; --panel:#0f1a2b; --ink:#edf4ff; --muted:#a9bdd5; --line:#304761; --accent:#5ad8c5; --safe-top:0px; --safe-right:0px; --safe-bottom:0px; --safe-left:0px; }
+* { box-sizing:border-box; }
+html,body { height:100%; }
+body { margin:0; display:flex; flex-direction:column; overflow:hidden; background:var(--page); color:var(--ink); font:20px/1.45 "Noto Sans CJK SC","Microsoft YaHei",sans-serif; padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left); }
+[hidden] { display:none!important; }
+button { font:inherit; min-height:56px; padding:12px 10px; border:1px solid var(--line); border-radius:8px; background:#192c44; color:var(--ink); cursor:pointer; }
+button:disabled { opacity:.45; cursor:default; }
+button:focus,summary:focus,[tabindex]:focus { outline:3px solid #ffe07a; outline-offset:3px; }
+.primary { background:var(--accent); color:#06221f; border-color:var(--accent); font-weight:700; }
+.shell { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); grid-gap:24px; flex:1; min-height:0; padding:24px; }
+.studio { display:flex; flex-direction:column; min-width:0; min-height:0; }
+.toolbar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-gap:12px; flex:none; margin-top:16px; }
+#image-source { flex:none; margin-top:10px; min-height:44px; padding:6px; font-size:16px; }
+.toolbar button { min-height:62px; font-size:18px; padding:10px 6px; }
+.classifier-panel { flex:none; margin:8px 0 12px; }
+.classifier-panel h2 { margin:0 0 8px; font-size:18px; font-weight:500; }
+.classifier-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-gap:8px; }
+.classifier-options button { min-height:48px; padding:8px 6px; font-size:18px; }
+.classifier-options .selected { border:2px solid var(--accent); background:#173b3b; }
+.classifier-options .selected::before { content:'✓ '; color:var(--accent); }
+#classifier-hint { margin:8px 0 0; color:var(--muted); font-size:14px; min-height:21px; }
+.hand-result .raw-label { font-size:15px; overflow-wrap:break-word; }
+.gesture-labels { padding:0; margin:0; list-style:none; display:flex; flex-wrap:wrap; }
+.gesture-labels li { margin:0 6px 6px 0; padding:2px 6px; border:1px solid var(--line); border-radius:4px; }
+.panel-title { display:flex; justify-content:space-between; align-items:center; min-height:48px; padding:8px 0; }
+.panel-title strong { font-size:18px; font-weight:500; }
+#frame-info { color:var(--muted); font-size:15px; }
+.viewport { position:relative; flex:1; min-height:0; overflow:hidden; background:#000; border:1px solid var(--line); border-radius:10px; }
+.viewport img { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:contain; }
+.skeleton { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
+.skeleton polyline { fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.empty { position:absolute; top:50%; left:0; right:0; margin:0; transform:translateY(-50%); text-align:center; color:var(--muted); }
+.demo-badge { position:absolute; left:12px; bottom:12px; background:#172839; color:var(--muted); padding:6px 10px; font-size:16px; }
+.result-panel { display:flex; flex-direction:column; min-width:0; min-height:0; padding:20px 0 0 24px; border-left:1px solid var(--line); }
+.heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+h1 { font-size:28px; margin:0; }
+#connection { font-size:16px; color:var(--muted); }
+.result-scroll { display:flex; flex:1; min-height:0; overflow:auto; padding:16px 6px; margin:0 -6px; }
+.result-content { width:100%; margin:auto 0; }
+.result-heading { display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--line); }
+h2 { font-size:20px; font-weight:500; margin:0; }
+#count { color:var(--muted); font-size:16px; }
+.hand-result { padding:20px 0; border-bottom:1px solid var(--line); }
+.hand-title { display:flex; justify-content:space-between; align-items:center; }
+.hand-title strong { font-size:32px; }
+.hand-title span { color:var(--muted); font-size:16px; }
+.hand-result p { margin:10px 0 0; color:var(--muted); font-size:17px; }
+.hand-result .fingers { line-height:1.8; }
+.fingers span { display:inline-block; white-space:nowrap; margin-right:10px; }
+.result-empty { padding:32px 0; color:var(--muted); }
+.metrics { margin:20px 0 0; color:var(--muted); font-size:16px; }
+.metrics div { display:flex; justify-content:space-between; margin-top:8px; }
+.metrics dd { margin:0; font-variant-numeric:tabular-nums; }
+.key-hint { display:flex; align-items:center; justify-content:space-between; flex:none; min-height:52px; padding:10px 24px; border-top:1px solid var(--line); font-size:16px; color:var(--muted); }
+#status { min-width:0; max-height:72px; overflow:auto; margin:0 24px 0 0; }
+.key-hint>span { flex:none; font-size:15px; }
+.error,#connection.error { color:#ffb8ac; }
+@media(max-width:1050px),(max-height:600px) {
+  .shell { padding:16px; grid-gap:16px; }
+  .result-panel { padding:12px 0 0 16px; }
+  .toolbar { grid-gap:8px; }
+  .toolbar button { min-height:52px; font-size:17px; padding:8px 6px; }
+  .classifier-panel { margin:4px 0 8px; }
+  .classifier-options button { min-height:42px; font-size:16px; padding:6px 4px; }
+  h1 { font-size:24px; }
+  .hand-title strong { font-size:26px; }
+  .hand-result { padding:14px 0; }
+  .hand-result p { font-size:16px; }
+  #frame-info { font-size:13px; }
+  .key-hint { padding:8px 16px; font-size:15px; }
+  .key-hint>span { font-size:13px; }
+}
+@media(max-width:700px) {
+  .shell { grid-template-columns:minmax(0,3fr) minmax(0,2fr); grid-gap:12px; padding:12px; }
+  .result-panel { padding-left:12px; }
+  .panel-title { flex-wrap:wrap; }
+  .key-hint { align-items:flex-start; flex-direction:column; }
+  #status { margin-right:0; }
+}
+
+/* 小屏给可滚动结果保留可读高度，按钮仍在固定操作区。 */
+@media(max-height:520px) {
+  .result-panel { padding-top:0; }
+  .classifier-panel h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+  .classifier-options button { min-height:38px; }
+  .toolbar { margin-top:8px; }
+  .toolbar button { min-height:44px; font-size:15px; }
+  #image-source { min-height:40px; margin-top:6px; font-size:15px; }
+  .result-scroll { padding-top:8px; padding-bottom:8px; }
+}

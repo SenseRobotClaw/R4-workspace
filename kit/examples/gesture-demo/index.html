@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- 职责：稳定显示同帧相机标注预览；左侧预览、右侧只读结果与底部相机操作、全屏底部提示。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手势识别</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="studio" aria-label="相机画面">
+      <div class="panel-title"><strong id="source">Face 相机</strong><span id="frame-info"></span></div>
+      <div id="viewport" class="viewport">
+        <img id="preview" alt="同帧相机预览" hidden>
+        <svg id="skeleton" class="skeleton" preserveAspectRatio="xMidYMid meet" aria-hidden="true" hidden>
+          <defs><clipPath id="gesture-image-clip" clipPathUnits="userSpaceOnUse"><rect id="skeleton-clip" x="0" y="0" /></clipPath></defs>
+          <g id="skeleton-lines" clip-path="url(#gesture-image-clip)"></g>
+        </svg>
+        <p id="empty" class="empty">等待相机预览</p>
+        <span id="demo-badge" class="demo-badge" hidden>演示数据 · 非真实识别</span>
+      </div>
+    </section>
+    <aside class="result-panel" aria-label="识别结果与相机操作">
+      <header class="heading"><h1>手势识别</h1><span id="connection">连接中</span></header>
+      <section class="classifier-panel" aria-labelledby="classifier-title">
+        <h2 id="classifier-title">分类器</h2>
+        <div class="classifier-options" role="group" aria-label="选择手势分类器">
+          <button id="classifier-rps" aria-pressed="true" disabled>猜拳</button>
+          <button id="classifier-17" aria-pressed="false" disabled>17 类规则</button>
+          <button id="classifier-chinese-number" aria-pressed="false" disabled>中国数字</button>
+        </div>
+        <p id="classifier-hint">连接后读取可用分类器</p>
+      </section>
+      <div class="result-scroll" tabindex="0" aria-label="识别结果，可滚动">
+        <div class="result-content">
+          <div class="result-heading"><h2>识别结果</h2><span id="count">—</span></div>
+          <div id="hands" class="hands"><p class="result-empty">等待识别结果</p></div>
+          <details id="label-coverage" open hidden>
+            <summary>支持的手势</summary>
+            <ul id="supported-labels" class="gesture-labels"></ul>
+          </details>
+          <dl class="metrics"><div><dt>推理耗时</dt><dd><span id="inference">—</span> ms</dd></div><div><dt>本次请求</dt><dd><span id="elapsed">—</span> ms</dd></div></dl>
+        </div>
+      </div>
+      <button id="image-source" disabled>识别图像：相机原图</button>
+      <div class="toolbar" aria-label="选择相机并开始或停止识别">
+        <button id="face-continuous" class="primary">Face 相机 · 开始</button>
+        <button id="continuous">棋盘相机 · 开始</button>
+      </div>
+    </aside>
+  </main>
+  <footer class="key-hint"><p id="status" tabindex="0" role="status" aria-live="polite">正在连接相机…</p><span>方向键 选择 · OK 确认 · Home 桌面</span></footer>
+  <script src="./app-lifecycle.js" data-lifecycle="explicit"></script>
+  <script src="sdk.js"></script><script src="gesture.js"></script><script src="view.js"></script><script src="app.js"></script>
+</body>
+</html>

@@ -411,7 +411,7 @@ def execute(args, run_log=None):
 
 def create_arguments(parser, default):
     parser.add_argument("app", type=Path)
-    parser.add_argument("--example", choices=("move-letter-block", "pomodoro", "word-game", "play-chess", "tetris", "gesture-once",
+    parser.add_argument("--example", choices=("move-letter-block", "pomodoro", "word-game", "play-chess", "tetris", "gesture-demo",
                                               "detect-objects", "pose-demo", *CAPABILITY_EXAMPLES, *EXAMPLE_ALIASES))
     parser.add_argument("--template", choices=("js", "ts-vite", "app"), default=default)
     parser.add_argument("--name", help="App 在设备上显示的名称")
