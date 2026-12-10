@@ -1,6 +1,11 @@
 // GENERATED: tools/sdk_contracts.py; source platform.lock.json and platform Web contract.
 export type JsonValue = null | boolean | number | string | JsonValue[] | {[key: string]: JsonValue};
 export type JsonObject = {[key: string]: JsonValue};
+// 字段类型来自平台 schema；数值范围、预览互斥和分类器/标签关联需运行时校验。
+export type VisionObservePoseParams = {"camera": "face-front"; "modelId"?: "yolov8n-pose"; "includeInputPreview"?: boolean};
+export type VisionObservePoseResult = {"camera": "face-front"; "modelId": "yolov8n-pose"; "frame": {"captureSessionId": string; "id": number; "capturedAtMs": number; "capturedMonotonicMs": number; "width": number; "height": number; "coordinateFrame": "camera-pixel"; "mirrored": false; "source": "camera" | "replay"}; "inferenceMs": number; "people": Array<{"score": number; "keypoints": [(null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject]), (null | [JsonObject, JsonObject, JsonObject])]}>; "previewAvailable": boolean; "observationId"?: string};
+export type VisionRecognizeGesturesParams = {"camera": "board-left" | "face-front"; "includeVisualization"?: boolean; "includeInputPreview"?: boolean; "classifier"?: "rps" | "17" | "chinese-number"; "imageSource"?: "projected" | "raw"};
+export type VisionRecognizeGesturesResult = {"camera": "board-left" | "face-front"; "coordinateFrame": "projected-pixel" | "camera-pixel"; "width": number; "height": number; "capturedAtMs": number; "inferenceMs": number; "hands": Array<{"valid": boolean; "palmBox": [number, number, number, number]; "landmarks": [[number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number], [number, number]]; "gesture": "Rock" | "Paper" | "Scissors" | "Other" | "call" | "rock" | "four" | "thumb_up" | "ok" | "one" | "paper" | "scissors" | "rock_horns" | "stop" | "three" | "three2" | "two_up" | "grabbing" | "pinkie" | "mid_finger" | "thumb_down" | "other" | "two" | "three1" | "three3" | "five" | "six" | "seven" | "eight" | "nine" | "ten" | null; "extendedFingers": (null | [boolean, boolean, boolean, boolean, boolean]); "extendedCount": (number | null); "rotationDegrees": number; "palmConfidence": number; "handConfidence": number; "rightHandProbability": number}>; "previewAvailable": boolean; "observationId"?: string; "classifier": "rps" | "17" | "chinese-number"; "previewMode"?: "input"; "imageSource"?: "projected" | "raw"};
 export interface PluginMethods {
   "arm.confirmTransferRecovery": {params: JsonObject; result: JsonObject};
   "arm.getStatus": {params: JsonObject; result: JsonObject};
@@ -174,7 +179,6 @@ export interface PluginMethods {
   "system.getVoiceInteraction": {params: JsonObject; result: JsonObject};
   "system.scanWifi": {params: JsonObject; result: JsonObject};
   "system.setVoiceInteraction": {params: JsonObject; result: JsonObject};
-  "system.switchUiMode": {params: JsonObject; result: JsonObject};
   "tts.speak": {params: {"language": "zh-CN"; "text": string; "volume"?: 0.5; "tts_provider"?: "azure" | "aliyun" | "sensetime"; "voice_id"?: string}; result: JsonObject};
   "tts.stop": {params: JsonObject; result: JsonObject};
   "tts.stream.cancel": {params: JsonObject; result: JsonObject};
@@ -199,10 +203,11 @@ export interface PluginMethods {
   "vision.getSudokuSupplyTarget": {params: JsonObject; result: JsonObject};
   "vision.getSudokuTransferTrial": {params: JsonObject; result: JsonObject};
   "vision.observeLetters": {params: JsonObject; result: JsonObject};
+  "vision.observePose": {params: VisionObservePoseParams; result: VisionObservePoseResult};
   "vision.observePrintedSudoku": {params: JsonObject; result: JsonObject};
   "vision.observeSudoku": {params: JsonObject; result: JsonObject};
   "vision.observeSudokuSupply": {params: JsonObject; result: JsonObject};
-  "vision.recognizeGestures": {params: JsonObject; result: JsonObject};
+  "vision.recognizeGestures": {params: VisionRecognizeGesturesParams; result: VisionRecognizeGesturesResult};
   "vision.releaseGestureCamera": {params: JsonObject; result: JsonObject};
   "vision.releaseModel": {params: JsonObject; result: JsonObject};
   "visionChess.boardClassify": {params: JsonObject; result: JsonObject};
@@ -446,7 +451,6 @@ export interface ContractSdk {
     "getVoiceInteraction": (params?: PluginMethods["system.getVoiceInteraction"]["params"]) => Promise<PluginMethods["system.getVoiceInteraction"]["result"]>;
     "scanWifi": (params?: PluginMethods["system.scanWifi"]["params"]) => Promise<PluginMethods["system.scanWifi"]["result"]>;
     "setVoiceInteraction": (params?: PluginMethods["system.setVoiceInteraction"]["params"]) => Promise<PluginMethods["system.setVoiceInteraction"]["result"]>;
-    "switchUiMode": (params?: PluginMethods["system.switchUiMode"]["params"]) => Promise<PluginMethods["system.switchUiMode"]["result"]>;
   };
   "tts": {
     "speak": (params?: PluginMethods["tts.speak"]["params"]) => Promise<PluginMethods["tts.speak"]["result"]>;
@@ -479,10 +483,11 @@ export interface ContractSdk {
     "getSudokuSupplyTarget": (params?: PluginMethods["vision.getSudokuSupplyTarget"]["params"]) => Promise<PluginMethods["vision.getSudokuSupplyTarget"]["result"]>;
     "getSudokuTransferTrial": (params?: PluginMethods["vision.getSudokuTransferTrial"]["params"]) => Promise<PluginMethods["vision.getSudokuTransferTrial"]["result"]>;
     "observeLetters": (params?: PluginMethods["vision.observeLetters"]["params"]) => Promise<PluginMethods["vision.observeLetters"]["result"]>;
+    "observePose": (params: PluginMethods["vision.observePose"]["params"]) => Promise<PluginMethods["vision.observePose"]["result"]>;
     "observePrintedSudoku": (params?: PluginMethods["vision.observePrintedSudoku"]["params"]) => Promise<PluginMethods["vision.observePrintedSudoku"]["result"]>;
     "observeSudoku": (params?: PluginMethods["vision.observeSudoku"]["params"]) => Promise<PluginMethods["vision.observeSudoku"]["result"]>;
     "observeSudokuSupply": (params?: PluginMethods["vision.observeSudokuSupply"]["params"]) => Promise<PluginMethods["vision.observeSudokuSupply"]["result"]>;
-    "recognizeGestures": (params?: PluginMethods["vision.recognizeGestures"]["params"]) => Promise<PluginMethods["vision.recognizeGestures"]["result"]>;
+    "recognizeGestures": (params: PluginMethods["vision.recognizeGestures"]["params"]) => Promise<PluginMethods["vision.recognizeGestures"]["result"]>;
     "releaseGestureCamera": (params?: PluginMethods["vision.releaseGestureCamera"]["params"]) => Promise<PluginMethods["vision.releaseGestureCamera"]["result"]>;
     "releaseModel": (params?: PluginMethods["vision.releaseModel"]["params"]) => Promise<PluginMethods["vision.releaseModel"]["result"]>;
   };

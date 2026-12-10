@@ -1,10 +1,10 @@
 {
-  "webAppsCommit": "002fb982a917f32b46a1fb664a72e42012f1c803",
+  "webAppsCommit": "172a5b0592d86b9a0f38dc521be25aaff83fef50",
   "sha256": {
-    "sdk/sdk.js": "2c183ea0f50b1f2cf29764da142d5971f3a0322d1d37b511c641abbae1602045",
-    "sdk/sdk-generated.d.ts": "9a4a154e292e3dd0299d2b64d6697e6388225ccf46354e12e2f56b8e038caa9f",
-    "sdk/capabilities.json": "629ef10da7902eac0d7f87c4699cbca2af0b9f25c63aa66c840655dc9f06ad4c",
-    "platform.lock.json": "588a5121296ed109c90cb5e64e953f25fea5b5e290f7d9a088a20c823cd3cdfc",
+    "sdk/sdk.js": "d8e2bd4d185527abef8edf43c64525b105d5e45374d0f118be6b59d58e2e4a5a",
+    "sdk/sdk-generated.d.ts": "ae89213a9b7f04a48f4d452428e1b6c11c13cc1243711660aca5c93a0d7dd2e4",
+    "sdk/capabilities.json": "6ed0d9827375adc503f35d59064b35938e79b1e75a37e040b31f6daf02964d6e",
+    "platform.lock.json": "339c87ea3e80c2c8b859a696a0d3af784f3836c8a7bea346165376c498356737",
     "framework/app-lifecycle.js": "c8f99cb502a72c2c6d13f97695845bb71063f0ec11916211b42c5f267100b0aa",
     "framework/app-lifecycle.d.ts": "7aaf5c7e4a8854a30750ee2a9ab519e23a33d94f960b3bf4a6b7363f0ca62584"
   }

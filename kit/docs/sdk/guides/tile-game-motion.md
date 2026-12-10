@@ -1,6 +1,6 @@
 # 字块游戏取放：Home、复合取放与 ready 恢复
 
-**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.14.0）。
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.17.0）。
 
 **验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收实物取放和新观察复核。
 

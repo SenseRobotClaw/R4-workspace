@@ -1,5 +1,5 @@
 {
-  "catalogSha256": "b2d9d15277d615a6d412c46191b26263f64df4c6476ad15ea0325aa5b3b67ba2",
+  "catalogSha256": "862c74ce22627e35d29dc3dbf97a465e20274d44440e7e80c6f720a5ca122714",
   "methods": {
     "arm.confirmTransferRecovery": {
       "name": "arm.confirmTransferRecovery",
@@ -7088,25 +7088,6 @@
       },
       "provider": "system-setting"
     },
-    "system.switchUiMode": {
-      "name": "system.switchUiMode",
-      "capability": "system.uiModeSwitch",
-      "contractVersion": "1.0",
-      "permission": "system.uiMode.write",
-      "resource": "system",
-      "policy": "native.v1",
-      "visibility": "web",
-      "access": "hardware",
-      "options": {
-        "targets": [
-          "sensechess"
-        ],
-        "requiresConfirmation": true
-      },
-      "operation": "execute",
-      "executionDomain": "system",
-      "provider": "system-setting"
-    },
     "tts.speak": {
       "name": "tts.speak",
       "operation": "execute",
@@ -7784,7 +7765,7 @@
       "operation": "execute",
       "executionDomain": "camera",
       "capability": "vision.detectObjects",
-      "contractVersion": "2.2",
+      "contractVersion": "2.3",
       "permission": "vision.observe",
       "resource": "camera",
       "policy": "native.v1",
@@ -7800,6 +7781,15 @@
           "board-left"
         ],
         "recognitionScope": "projected-full",
+        "objectRegions": [
+          "full-frame",
+          "game-zone"
+        ],
+        "defaultObjectRegion": "full-frame",
+        "gameZoneInputSize": [
+          1046,
+          1084
+        ],
         "coordinateFrame": "projected-pixel",
         "classCount": 68,
         "classIndexBase": 0,
@@ -8182,6 +8172,36 @@
       },
       "provider": "vision-observe"
     },
+    "vision.observePose": {
+      "name": "vision.observePose",
+      "capability": "vision.observePose",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "executionDomain": "camera",
+      "options": {
+        "cameras": [
+          "face-front"
+        ],
+        "coordinateFrame": "camera-pixel",
+        "keypointLayout": "coco-17",
+        "landmarkCount": 17,
+        "maxPeople": 10,
+        "modelIds": [
+          "yolov8n-pose"
+        ],
+        "defaultModelId": "yolov8n-pose",
+        "inputPreviewAvailable": true,
+        "previewMethod": "vision.getObservationPreview",
+        "inputPreviewMode": "input-jpeg",
+        "releaseMethod": "vision.releaseGestureCamera"
+      },
+      "operation": "execute",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware",
+      "provider": "vision-observe"
+    },
     "vision.observePrintedSudoku": {
       "name": "vision.observePrintedSudoku",
       "operation": "execute",
@@ -8409,7 +8429,7 @@
       "operation": "execute",
       "executionDomain": "camera",
       "capability": "vision.recognizeGestures",
-      "contractVersion": "1.6",
+      "contractVersion": "1.7",
       "permission": "vision.observe",
       "resource": "camera",
       "policy": "native.v1",
@@ -8495,6 +8515,107 @@
             "ten",
             "other"
           ]
+        },
+        "imageSources": {
+          "board-left": [
+            "projected",
+            "raw"
+          ],
+          "face-front": [
+            "raw"
+          ]
+        },
+        "defaultImageSources": {
+          "board-left": "projected",
+          "face-front": "raw"
+        },
+        "coordinateFramesByImageSource": {
+          "projected": "projected-pixel",
+          "raw": "camera-pixel"
+        },
+        "discoveryVersion": "1.6",
+        "pagedDiscovery": true,
+        "discoveryOptions": {
+          "cameras": [
+            "board-left",
+            "face-front"
+          ],
+          "coordinateFrame": "projected-pixel",
+          "maxHands": 4,
+          "landmarkCount": 21,
+          "gestures": [
+            "Rock",
+            "Paper",
+            "Scissors",
+            "Other"
+          ],
+          "fingerOrder": [
+            "thumb",
+            "index",
+            "middle",
+            "ring",
+            "pinky"
+          ],
+          "experimental": true,
+          "visualizationAvailable": true,
+          "previewMethod": "vision.getObservationPreview",
+          "coordinateFrames": {
+            "board-left": "projected-pixel",
+            "face-front": "camera-pixel"
+          },
+          "releaseMethod": "vision.releaseGestureCamera",
+          "switchPolicy": "release-before-open",
+          "inputPreviewAvailable": true,
+          "inputPreviewMode": "input-jpeg",
+          "classifiers": [
+            "rps",
+            "17",
+            "chinese-number"
+          ],
+          "defaultClassifier": "rps",
+          "gesturesByClassifier": {
+            "rps": [
+              "Rock",
+              "Paper",
+              "Scissors",
+              "Other"
+            ],
+            "17": [
+              "call",
+              "rock",
+              "four",
+              "thumb_up",
+              "ok",
+              "one",
+              "paper",
+              "scissors",
+              "rock_horns",
+              "stop",
+              "three",
+              "three2",
+              "two_up",
+              "grabbing",
+              "pinkie",
+              "mid_finger",
+              "thumb_down",
+              "other"
+            ],
+            "chinese-number": [
+              "one",
+              "two",
+              "three1",
+              "three2",
+              "three3",
+              "four",
+              "five",
+              "six",
+              "seven",
+              "eight",
+              "nine",
+              "ten",
+              "other"
+            ]
+          }
         }
       },
       "provider": "vision-observe"

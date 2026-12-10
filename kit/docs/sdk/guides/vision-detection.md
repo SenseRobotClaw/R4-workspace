@@ -2,7 +2,7 @@
 
 **验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收真实检测和同帧证据。
 
-**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.14.0）。**主参考**：`web-apps@7e6d854f` 的 `gesture-demo/app.js`（手势）、`vision-detector/app.js`（目标检测）。
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.17.0）。**主参考**：`web-apps@7e6d854f` 的 `gesture-demo/app.js`（手势）、`vision-detector/app.js`（目标检测）。
 
 **适用**：识别手部关键点/手势，或统计完整投正图中的目标类别。**不适用**：字母/字块分区观察用[字母观察](tile-game-observation.md)；棋类棋盘用[视觉与搬运](../vision-and-motion.md)；需要相机原始会话时用[相机](camera.md)。
 
@@ -18,6 +18,10 @@
 | 读取同帧标注图 | `vision.getObservationPreview` | `vision.observe` | `vision.observationPreview` |
 
 调用前核对 `options`：镜头、坐标系、类别数、类别索引基数、分页大小、阈值范围、标注模式和关键点顺序都可能因插件版本而异。能力 `version` 不兼容时不要用旧结果解释新字段。
+
+契约 `1.17.0` 的 `vision.recognizeGestures` 方法版本为 `1.7`，支持 `classifier`（`rps`、`17`、`chinese-number`）和 `imageSource`（`projected`、`raw`）。`board-left` 默认投正图，也可显式选择原图；`face-front` 仅支持原图。结果坐标系随输入分别为 `projected-pixel` 或 `camera-pixel`，不能沿用另一输入源的坐标解释。`includeVisualization` 与 `includeInputPreview` 不能同时为真。
+
+分类标签识别另有 `vision.detectGestureLabels`，仅用于 `face-front`；它返回 `detections`，与关键点方法的 `hands` 结构分别处理。切换镜头前停止循环、等待当前推理与预览结束，调用 `vision.releaseGestureCamera({})` 并确认 `released: true`，再打开目标镜头。方法参数、响应 schema 和分页能力公告见[同版本生成参考](../generated/vision-observe.md)。
 
 ## 2. 手势链路
 

@@ -24,6 +24,18 @@
         "manifestSha256": "89803dc12edda06da06c7d6fa79b1ec6f3f628485e32ee33ad96416c060dcdc8"
       },
       "sdkContractVersion": "1.14.0"
+    },
+    {
+      "id": "2026.12.9.1",
+      "file": "web-platform-2026.12.9.1.tar.gz",
+      "sha256": "b3e61972a62ab951d216d3626cca740a013568ce9f95d14d464102f0d8d024ae",
+      "signer": "pengenhou@sensetime.com",
+      "source": {
+        "tag": "v2026.12.9.1",
+        "commit": "cb44642fed2ad9bc5b05c857b58c1183b40be715",
+        "manifestSha256": "329b951804251a7d2f89f3e43a484387fc4b5127a959cb77944b99507a6bd85b"
+      },
+      "sdkContractVersion": "1.17.0"
     }
   ]
 }

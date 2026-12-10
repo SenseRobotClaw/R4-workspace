@@ -2,7 +2,7 @@
 
 **验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收采音、识别和实际出声。
 
-**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.14.0）。**主参考**：`web-apps@7e6d854f` 的 `web-speech-test/app.js`。
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.17.0）。**主参考**：`web-apps@7e6d854f` 的 `web-speech-test/app.js`。
 
 **适用**：需要手动录音、用 VAD 切出语音片段、调用 ASR，或做 TTS/离线音频播报。**不适用**：语音助手自然语言分发见[语音助手](voice-assistant.md)；普通离线提示音只需要 `audio.play`，可先读[离线音频与存储](audio-storage.md)。
 

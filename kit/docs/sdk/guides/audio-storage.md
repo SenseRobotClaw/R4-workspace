@@ -1,6 +1,6 @@
 # 离线音频与 App 私有存储
 
-**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.14.0）。
+**契约**：[platform.lock.json](../../../platform.lock.json)（当前 1.17.0）。
 
 **验证边界** · 主机用测试桩检查调用及失败分支。Device Local 验收实际出声与设备上的数据读回。
 

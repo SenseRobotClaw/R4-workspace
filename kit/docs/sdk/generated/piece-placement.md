@@ -217,14 +217,6 @@
       }
     }
   ],
-  "events": [
-    {
-      "topic": "piece.placement.job",
-      "role": "event.pieceplacement.publisher",
-      "delivery": "scoped",
-      "subscriptionPermission": "piece.placement",
-      "payload": "object.v1"
-    }
-  ]
+  "events": []
 }
 ```

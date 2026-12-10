@@ -11,8 +11,8 @@
 | `vision.getSudokuGamePage` | `vision.sudokuGamePage` | `1.1` | `vision.observe` | `vision-observation` |
 | `vision.checkSudokuHand` | `vision.sudokuHandCheck` | `1.2` | `vision.observe` | `camera` |
 | `vision.getObservationPreview` | `vision.observationPreview` | `1.3` | `vision.observe` | `vision-observation-preview` |
-| `vision.recognizeGestures` | `vision.recognizeGestures` | `1.6` | `vision.observe` | `camera` |
-| `vision.detectObjects` | `vision.detectObjects` | `2.2` | `vision.observe` | `camera` |
+| `vision.recognizeGestures` | `vision.recognizeGestures` | `1.7` | `vision.observe` | `camera` |
+| `vision.detectObjects` | `vision.detectObjects` | `2.3` | `vision.observe` | `camera` |
 | `vision.observeSudoku` | `vision.observeSudoku` | `1.0` | `vision.observe` | `camera` |
 | `vision.getSudokuPoint` | `vision.sudokuCalibrationPoint` | `1.0` | `vision.observe` | `vision-observation` |
 | `vision.getSudokuPaper` | `vision.sudokuPaperPreview` | `1.0` | `vision.observe` | `vision-observation-preview` |
@@ -25,13 +25,14 @@
 | `vision.releaseModel` | `vision.releaseModel` | `1.0` | `vision.observe` | `vision-model` |
 | `vision.releaseGestureCamera` | `vision.releaseGestureCamera` | `1.0` | `vision.observe` | `camera` |
 | `vision.detectGestureLabels` | `vision.detectGestureLabels` | `1.0` | `vision.observe` | `camera` |
+| `vision.observePose` | `vision.observePose` | `1.0` | `vision.observe` | `camera` |
 
 ```json
 {
   "id": "vision-observe",
   "package": "sdk-plugin-vision-observe",
-  "packageVersion": "0.3.0-r188",
-  "minimumServiceVersion": "0.3.0-r69",
+  "packageVersion": "0.3.0-r198",
+  "minimumServiceVersion": "0.3.0-r106",
   "methods": [
     {
       "name": "vision.observeLetters",
@@ -191,7 +192,7 @@
       "operation": "execute",
       "executionDomain": "camera",
       "capability": "vision.recognizeGestures",
-      "contractVersion": "1.6",
+      "contractVersion": "1.7",
       "permission": "vision.observe",
       "resource": "camera",
       "policy": "native.v1",
@@ -277,6 +278,107 @@
             "ten",
             "other"
           ]
+        },
+        "imageSources": {
+          "board-left": [
+            "projected",
+            "raw"
+          ],
+          "face-front": [
+            "raw"
+          ]
+        },
+        "defaultImageSources": {
+          "board-left": "projected",
+          "face-front": "raw"
+        },
+        "coordinateFramesByImageSource": {
+          "projected": "projected-pixel",
+          "raw": "camera-pixel"
+        },
+        "discoveryVersion": "1.6",
+        "pagedDiscovery": true,
+        "discoveryOptions": {
+          "cameras": [
+            "board-left",
+            "face-front"
+          ],
+          "coordinateFrame": "projected-pixel",
+          "maxHands": 4,
+          "landmarkCount": 21,
+          "gestures": [
+            "Rock",
+            "Paper",
+            "Scissors",
+            "Other"
+          ],
+          "fingerOrder": [
+            "thumb",
+            "index",
+            "middle",
+            "ring",
+            "pinky"
+          ],
+          "experimental": true,
+          "visualizationAvailable": true,
+          "previewMethod": "vision.getObservationPreview",
+          "coordinateFrames": {
+            "board-left": "projected-pixel",
+            "face-front": "camera-pixel"
+          },
+          "releaseMethod": "vision.releaseGestureCamera",
+          "switchPolicy": "release-before-open",
+          "inputPreviewAvailable": true,
+          "inputPreviewMode": "input-jpeg",
+          "classifiers": [
+            "rps",
+            "17",
+            "chinese-number"
+          ],
+          "defaultClassifier": "rps",
+          "gesturesByClassifier": {
+            "rps": [
+              "Rock",
+              "Paper",
+              "Scissors",
+              "Other"
+            ],
+            "17": [
+              "call",
+              "rock",
+              "four",
+              "thumb_up",
+              "ok",
+              "one",
+              "paper",
+              "scissors",
+              "rock_horns",
+              "stop",
+              "three",
+              "three2",
+              "two_up",
+              "grabbing",
+              "pinkie",
+              "mid_finger",
+              "thumb_down",
+              "other"
+            ],
+            "chinese-number": [
+              "one",
+              "two",
+              "three1",
+              "three2",
+              "three3",
+              "four",
+              "five",
+              "six",
+              "seven",
+              "eight",
+              "nine",
+              "ten",
+              "other"
+            ]
+          }
         }
       }
     },
@@ -285,7 +387,7 @@
       "operation": "execute",
       "executionDomain": "camera",
       "capability": "vision.detectObjects",
-      "contractVersion": "2.2",
+      "contractVersion": "2.3",
       "permission": "vision.observe",
       "resource": "camera",
       "policy": "native.v1",
@@ -301,6 +403,15 @@
           "board-left"
         ],
         "recognitionScope": "projected-full",
+        "objectRegions": [
+          "full-frame",
+          "game-zone"
+        ],
+        "defaultObjectRegion": "full-frame",
+        "gameZoneInputSize": [
+          1046,
+          1084
+        ],
         "coordinateFrame": "projected-pixel",
         "classCount": 68,
         "classIndexBase": 0,
@@ -852,8 +963,722 @@
         "inputPreviewMode": "input-jpeg",
         "releaseMethod": "vision.releaseGestureCamera"
       }
+    },
+    {
+      "name": "vision.observePose",
+      "capability": "vision.observePose",
+      "contractVersion": "1.0",
+      "permission": "vision.observe",
+      "executionDomain": "camera",
+      "options": {
+        "cameras": [
+          "face-front"
+        ],
+        "coordinateFrame": "camera-pixel",
+        "keypointLayout": "coco-17",
+        "landmarkCount": 17,
+        "maxPeople": 10,
+        "modelIds": [
+          "yolov8n-pose"
+        ],
+        "defaultModelId": "yolov8n-pose",
+        "inputPreviewAvailable": true,
+        "previewMethod": "vision.getObservationPreview",
+        "inputPreviewMode": "input-jpeg",
+        "releaseMethod": "vision.releaseGestureCamera"
+      },
+      "operation": "execute",
+      "resource": "camera",
+      "policy": "native.v1",
+      "visibility": "web",
+      "access": "hardware"
     }
   ],
   "events": []
+}
+```
+
+## vision.recognizeGestures 请求/返回 schema
+
+字段类型及默认值来自锁定契约；关联约束由调用方运行时校验。
+
+```json
+{
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "camera"
+    ],
+    "properties": {
+      "camera": {
+        "enum": [
+          "board-left",
+          "face-front"
+        ]
+      },
+      "includeVisualization": {
+        "type": "boolean"
+      },
+      "includeInputPreview": {
+        "type": "boolean"
+      },
+      "classifier": {
+        "type": "string",
+        "enum": [
+          "rps",
+          "17",
+          "chinese-number"
+        ],
+        "default": "rps",
+        "description": "省略时使用 RPS；17 使用 17 类规则另含 other；chinese-number 使用中国数字规则，three1/three2/three3 是数字三的不同手型，不折叠标签。非字符串、null 和未知值无效。"
+      },
+      "imageSource": {
+        "type": "string",
+        "enum": [
+          "projected",
+          "raw"
+        ],
+        "description": "可选识别输入；省略时 board-left 投正、face-front 原图。Face 不支持 projected。预览与结果使用同一帧、同一坐标系。"
+      }
+    },
+    "allOf": [
+      {
+        "not": {
+          "required": [
+            "includeVisualization",
+            "includeInputPreview"
+          ],
+          "properties": {
+            "includeVisualization": {
+              "const": true
+            },
+            "includeInputPreview": {
+              "const": true
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "camera": {
+              "const": "face-front"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "imageSource": {
+              "const": "raw"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "result": {
+    "type": "object",
+    "required": [
+      "camera",
+      "coordinateFrame",
+      "width",
+      "height",
+      "capturedAtMs",
+      "inferenceMs",
+      "hands",
+      "previewAvailable",
+      "classifier"
+    ],
+    "properties": {
+      "camera": {
+        "enum": [
+          "board-left",
+          "face-front"
+        ]
+      },
+      "coordinateFrame": {
+        "enum": [
+          "projected-pixel",
+          "camera-pixel"
+        ]
+      },
+      "width": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8192
+      },
+      "height": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8192
+      },
+      "capturedAtMs": {
+        "type": "number",
+        "minimum": 0
+      },
+      "inferenceMs": {
+        "type": "number",
+        "minimum": 0
+      },
+      "hands": {
+        "type": "array",
+        "maxItems": 4,
+        "items": {
+          "type": "object",
+          "required": [
+            "valid",
+            "palmBox",
+            "palmConfidence",
+            "handConfidence",
+            "rightHandProbability",
+            "rotationDegrees",
+            "landmarks",
+            "gesture",
+            "extendedFingers",
+            "extendedCount"
+          ],
+          "properties": {
+            "valid": {
+              "type": "boolean"
+            },
+            "palmBox": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            },
+            "landmarks": {
+              "type": "array",
+              "minItems": 21,
+              "maxItems": 21,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                }
+              }
+            },
+            "gesture": {
+              "enum": [
+                "Rock",
+                "Paper",
+                "Scissors",
+                "Other",
+                "call",
+                "rock",
+                "four",
+                "thumb_up",
+                "ok",
+                "one",
+                "paper",
+                "scissors",
+                "rock_horns",
+                "stop",
+                "three",
+                "three2",
+                "two_up",
+                "grabbing",
+                "pinkie",
+                "mid_finger",
+                "thumb_down",
+                "other",
+                "two",
+                "three1",
+                "three3",
+                "five",
+                "six",
+                "seven",
+                "eight",
+                "nine",
+                "ten",
+                null
+              ]
+            },
+            "extendedFingers": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "boolean"
+                  }
+                }
+              ]
+            },
+            "extendedCount": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 5
+            },
+            "rotationDegrees": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            },
+            "palmConfidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "handConfidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "rightHandProbability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "valid": {
+                    "const": false
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gesture": {
+                    "type": "null"
+                  },
+                  "extendedFingers": {
+                    "type": "null"
+                  },
+                  "extendedCount": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "gesture": {
+                    "type": "string"
+                  },
+                  "extendedFingers": {
+                    "type": "array"
+                  },
+                  "extendedCount": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "previewAvailable": {
+        "type": "boolean"
+      },
+      "observationId": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{32}$"
+      },
+      "classifier": {
+        "type": "string",
+        "enum": [
+          "rps",
+          "17",
+          "chinese-number"
+        ]
+      },
+      "previewMode": {
+        "const": "input"
+      },
+      "imageSource": {
+        "type": "string",
+        "enum": [
+          "projected",
+          "raw"
+        ],
+        "description": "1.7 起回显实际识别输入。可省略仅用于接收旧设备响应；此时沿用相机默认坐标。"
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "anyOf": [
+            {
+              "properties": {
+                "camera": {
+                  "const": "face-front"
+                }
+              }
+            },
+            {
+              "required": [
+                "imageSource"
+              ],
+              "properties": {
+                "imageSource": {
+                  "const": "raw"
+                }
+              }
+            }
+          ]
+        },
+        "then": {
+          "properties": {
+            "coordinateFrame": {
+              "const": "camera-pixel"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "coordinateFrame": {
+              "const": "projected-pixel"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "previewAvailable": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "observationId"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "classifier": {
+              "const": "rps"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "hands": {
+              "items": {
+                "properties": {
+                  "gesture": {
+                    "enum": [
+                      "Rock",
+                      "Paper",
+                      "Scissors",
+                      "Other",
+                      null
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "classifier": {
+              "const": "17"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "hands": {
+              "items": {
+                "properties": {
+                  "gesture": {
+                    "enum": [
+                      "call",
+                      "rock",
+                      "four",
+                      "thumb_up",
+                      "ok",
+                      "one",
+                      "paper",
+                      "scissors",
+                      "rock_horns",
+                      "stop",
+                      "three",
+                      "three2",
+                      "two_up",
+                      "grabbing",
+                      "pinkie",
+                      "mid_finger",
+                      "thumb_down",
+                      "other",
+                      null
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "classifier": {
+              "const": "chinese-number"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "hands": {
+              "items": {
+                "properties": {
+                  "gesture": {
+                    "enum": [
+                      "one",
+                      "two",
+                      "three1",
+                      "three2",
+                      "three3",
+                      "four",
+                      "five",
+                      "six",
+                      "seven",
+                      "eight",
+                      "nine",
+                      "ten",
+                      "other",
+                      null
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "camera": {
+              "const": "face-front"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "imageSource": {
+              "const": "raw"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
+```
+
+## vision.observePose 请求/返回 schema
+
+字段类型及默认值来自锁定契约；关联约束由调用方运行时校验。
+
+```json
+{
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "camera"
+    ],
+    "properties": {
+      "camera": {
+        "const": "face-front"
+      },
+      "modelId": {
+        "const": "yolov8n-pose"
+      },
+      "includeInputPreview": {
+        "type": "boolean",
+        "default": false
+      }
+    }
+  },
+  "result": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "camera",
+      "modelId",
+      "frame",
+      "inferenceMs",
+      "people",
+      "previewAvailable"
+    ],
+    "properties": {
+      "camera": {
+        "const": "face-front"
+      },
+      "modelId": {
+        "const": "yolov8n-pose"
+      },
+      "frame": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "captureSessionId",
+          "id",
+          "capturedAtMs",
+          "capturedMonotonicMs",
+          "width",
+          "height",
+          "coordinateFrame",
+          "mirrored",
+          "source"
+        ],
+        "properties": {
+          "captureSessionId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "capturedAtMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "capturedMonotonicMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "coordinateFrame": {
+            "const": "camera-pixel"
+          },
+          "mirrored": {
+            "const": false
+          },
+          "source": {
+            "enum": [
+              "camera",
+              "replay"
+            ]
+          }
+        }
+      },
+      "inferenceMs": {
+        "type": "number",
+        "minimum": 0
+      },
+      "people": {
+        "type": "array",
+        "maxItems": 10,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "keypoints"
+          ],
+          "properties": {
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "keypoints": {
+              "type": "array",
+              "minItems": 17,
+              "maxItems": 17,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    ],
+                    "items": false
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "previewAvailable": {
+        "type": "boolean"
+      },
+      "observationId": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{32}$"
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "previewAvailable": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "observationId"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "observationId"
+            ]
+          }
+        }
+      }
+    ]
+  }
 }
 ```

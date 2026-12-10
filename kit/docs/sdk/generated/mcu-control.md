@@ -54,7 +54,7 @@
 {
   "id": "mcu-control",
   "package": "sdk-plugin-mcu-control",
-  "packageVersion": "0.3.0-r43",
+  "packageVersion": "0.3.0-r44",
   "minimumServiceVersion": "0.3.0-r78",
   "methods": [
     {
@@ -645,19 +645,6 @@
       "gate": "SDK_MCU_MAINTENANCE"
     }
   ],
-  "events": [
-    {
-      "topic": "input.key",
-      "role": "event.input.publisher",
-      "delivery": "input",
-      "payload": "input.key.v1"
-    },
-    {
-      "topic": "input.system.capture",
-      "role": "event.systemcapture.publisher",
-      "delivery": "system-capture",
-      "payload": "empty.v1"
-    }
-  ]
+  "events": []
 }
 ```

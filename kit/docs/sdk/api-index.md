@@ -178,7 +178,6 @@
 | `system.getVoiceInteraction` | `system.read` | `system-setting` |
 | `system.scanWifi` | `network.read` | `system-setting` |
 | `system.setVoiceInteraction` | `system.voice.write` | `system-setting` |
-| `system.switchUiMode` | `system.uiMode.write` | `system-setting` |
 | `tts.speak` | `tts.speak` | `tts-control` |
 | `tts.stop` | `tts.speak` | `tts-control` |
 | `tts.stream.cancel` | `tts.speak` | `tts-control` |
@@ -203,6 +202,7 @@
 | `vision.getSudokuSupplyTarget` | `vision.observe` | `vision-observe` |
 | `vision.getSudokuTransferTrial` | `vision.observe` | `vision-observe` |
 | `vision.observeLetters` | `vision.observe` | `vision-observe` |
+| `vision.observePose` | `vision.observe` | `vision-observe` |
 | `vision.observePrintedSudoku` | `vision.observe` | `vision-observe` |
 | `vision.observeSudoku` | `vision.observe` | `vision-observe` |
 | `vision.observeSudokuSupply` | `vision.observe` | `vision-observe` |
