@@ -20,6 +20,8 @@
   var browserLanguageKey = 'r4.pomodoro.language';
   var deviceLanguageKey = 'language-preference';
   var deviceMode = window.qt || window.parent !== window;
+  var localization = window.PomodoroLocalization;
+  var browser = window.navigator;
   var languageChanged = false;
   var deviceStorage;
   var deviceSettingsReady = false;
@@ -27,11 +29,11 @@
   var savedLanguage;
   try {
     if (!deviceMode) savedLanguage = window.localStorage.getItem(browserLanguageKey);
-  } catch (error) {
+  } catch {
     // The timer can run in a view with storage disabled.
   }
-  var language = PomodoroLocalization.initialLanguage(savedLanguage,
-    [document.documentElement.dataset.r4Language || ''].concat(navigator.languages || [navigator.language || '']));
+  var language = localization.initialLanguage(savedLanguage,
+    [document.documentElement.dataset.r4Language || ''].concat(browser.languages || [browser.language || '']));
   var copy;
   var keyHint = document.getElementById('key-hint');
   var presets = document.getElementById('presets');
@@ -118,7 +120,7 @@
   }
 
   function updateLanguage() {
-    copy = PomodoroLocalization.messages[language];
+    copy = localization.messages[language];
     document.documentElement.lang = language;
     document.title = copy.title;
     document.getElementById('title').textContent = copy.title;
@@ -243,7 +245,7 @@
     deviceStorage = sdk;
     return deviceStorage.invoke('storage.getRecord', {key: deviceLanguageKey}).then(function (record) {
       if (!languageChanged && !page.isDisposed() && record.found && record.value && record.value.version === 1) {
-        language = PomodoroLocalization.initialLanguage(record.value.language, [language]);
+        language = localization.initialLanguage(record.value.language, [language]);
         updateLanguage();
       }
     });
