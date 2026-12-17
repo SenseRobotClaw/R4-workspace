@@ -1,5 +1,7 @@
 # R4 开发文档
 
+简体中文 · [English](en/README.md)
+
 按开发目标查[参考 Demo 分类与首批任务](reference-demo-plan.md)。
 
 | 当前任务 | 下一篇 |

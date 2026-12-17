@@ -84,13 +84,13 @@ class StandaloneProjectTest(unittest.TestCase):
             self.assertTrue((app / "agents.local.md").is_file())
             self.assertIn("agents.local.md", (app / ".gitignore").read_text().splitlines())
             self.assertEqual(json.loads((app / "app.json").read_text())["permissions"],
-                             ["input.keys", "audio.play", "device.read"])
+                             ["input.keys", "audio.play", "device.read", "storage.read", "storage.write"])
 
             result = self.run_cli(root, "test", "pomodoro")
             self.assertEqual(result.returncode, 0, result.stderr)
             evidence = json.loads(result.stdout)
             self.assertEqual(evidence["mode"], "host")
-            self.assertEqual(evidence["tests"], 9)
+            self.assertEqual(evidence["tests"], 11)
             self.assertFalse(evidence["deviceVerified"])
 
             (app / "timer.js").unlink()

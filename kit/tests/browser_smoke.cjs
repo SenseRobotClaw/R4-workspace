@@ -34,7 +34,7 @@ async function withApp(browser, root, example, mode, options, test) {
   try {
     const url = await ready;
     clearTimeout(timeout);
-    page = await browser.newPage();
+    page = await browser.newPage(options.page);
     page.setDefaultTimeout(8000);
     const pageErrors = [];
     page.on('pageerror', error => pageErrors.push(error.message));
@@ -55,14 +55,43 @@ async function main() {
   let browser;
   try {
     browser = await chromium.launch({executablePath: process.env.CHROME_EXECUTABLE});
-    await withApp(browser, root, 'pomodoro', 'dev', {}, async (page) => {
-      await page.getByRole('button', {name: '开始', exact: true}).click();
-      await page.locator('#clock', {hasText: '24:59'}).waitFor();
-      await page.getByRole('button', {name: '暂停', exact: true}).click();
-      await page.getByRole('button', {name: '继续', exact: true}).click();
-      await page.getByRole('button', {name: '暂停', exact: true}).waitFor();
+    await withApp(browser, root, 'pomodoro', 'dev', {
+      page: {locale: 'en-US', viewport: {width: 800, height: 480}},
+    }, async (page) => {
+      const clock = page.locator('#clock');
+      const toggle = page.locator('#toggle');
+      const language = page.locator('#language');
+      const html = page.locator('html');
+      assert.equal(await html.getAttribute('lang'), 'en');
+      assert(await toggle.evaluate(button => button === document.activeElement));
+
+      await page.keyboard.press('Enter');
+      await toggle.filter({hasText: /^Pause$/}).waitFor();
+      await clock.filter({hasText: '24:59'}).waitFor();
+      await page.context().setOffline(true);
+      await page.keyboard.press('ArrowUp');
+      assert(await language.evaluate(button => button === document.activeElement));
+      await page.keyboard.press('Enter');
+      assert.equal(await html.getAttribute('lang'), 'zh-CN');
+      await toggle.filter({hasText: /^暂停$/}).waitFor();
+      await clock.filter({hasText: '24:58'}).waitFor();
+      assert(await language.evaluate(button => button === document.activeElement));
+      await page.keyboard.press('ArrowDown');
+      assert(await toggle.evaluate(button => button === document.activeElement));
+      await page.keyboard.press('Enter');
+      await toggle.filter({hasText: /^继续$/}).waitFor();
+      await page.keyboard.press('Enter');
+      await toggle.filter({hasText: /^暂停$/}).waitFor();
       await page.getByRole('button', {name: '重置', exact: true}).click();
-      await page.locator('#clock', {hasText: '25:00'}).waitFor();
+      await clock.filter({hasText: '25:00'}).waitFor();
+      await page.context().setOffline(false);
+      await page.reload();
+      assert.equal(await html.getAttribute('lang'), 'zh-CN');
+      await page.keyboard.press('ArrowUp');
+      await page.keyboard.press('Enter');
+      assert.equal(await html.getAttribute('lang'), 'en');
+      const footer = await page.locator('#key-hint').boundingBox();
+      assert(footer.y >= 0 && footer.y + footer.height <= 480);
     });
     await withApp(browser, root, 'move-letter-block', 'dev', {}, async (page) => {
       await page.getByRole('button', {name: '开始移棋'}).click();

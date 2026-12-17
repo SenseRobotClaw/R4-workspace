@@ -11,6 +11,10 @@
     "sdk.js",
     "app-lifecycle.js",
     "controls.js",
+    "messages.js",
     "audio/finish.wav"
-  ]
+  ],
+  "plugins": {
+    "app-storage": "0.3.0-r7"
+  }
 }

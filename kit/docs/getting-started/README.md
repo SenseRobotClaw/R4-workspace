@@ -1,5 +1,7 @@
 # 原生 JavaScript
 
+简体中文 · [English](quickstart-en.md)
+
 先完成[主机准备](../../../.agents/skills/setup/SKILL.md)。
 
 ## 按用户目标选起点

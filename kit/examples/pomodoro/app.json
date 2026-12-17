@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "pomodoro",
   "name": "番茄钟",
-  "version": "0.1.7",
+  "version": "0.1.10",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {
@@ -12,7 +12,9 @@
   "permissions": [
     "input.keys",
     "audio.play",
-    "device.read"
+    "device.read",
+    "storage.read",
+    "storage.write"
   ],
   "network": {
     "mode": "deny"
