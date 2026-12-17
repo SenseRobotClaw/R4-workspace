@@ -10,3 +10,12 @@ declare global {
     };
   }
 }
+
+declare global {
+  const R4I18n: {
+    mount(): void;
+    set(element: HTMLElement, chinese: string, english: string): void;
+    bindDevice(connection: Connection): Promise<void>;
+    handleKey(key: string, primary: HTMLElement): boolean;
+  };
+}

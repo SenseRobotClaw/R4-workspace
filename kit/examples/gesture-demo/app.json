@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "gesture-demo",
   "name": "手势识别",
-  "version": "1.0.0-47",
+  "version": "1.0.0-48",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {
@@ -12,7 +12,9 @@
   "permissions": [
     "device.read",
     "input.keys",
-    "vision.observe"
+    "vision.observe",
+    "storage.read",
+    "storage.write"
   ],
   "network": {
     "mode": "deny"

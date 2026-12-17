@@ -2,14 +2,30 @@
 (function (root) {
   'use strict';
   const G = root.Gestures;
+  const t = root.R4I18n.text;
+  function classifierName(id) {
+    return t(G.classifierNames[id], {rps: 'Rock Paper Scissors', '17': '17 gesture rules',
+      'chinese-number': 'Chinese number gestures'}[id]);
+  }
   function create() {
     const ids = ['image-source','connection','continuous','face-continuous','classifier-rps','classifier-17','classifier-chinese-number','classifier-hint','label-coverage','supported-labels','source','frame-info','preview','viewport','empty','demo-badge','status','hands','count','inference','elapsed','skeleton','skeleton-clip','skeleton-lines'];
     const el = {};
     ids.forEach(id => { el[id] = document.getElementById(id); });
     let imageEpoch = 0;
-    Object.entries(G.ruleLabels['17']).forEach(([label, name]) => {
-      el['supported-labels'].appendChild(text('li', label === name ? label : name + ' · ' + label));
-    });
+    let lastResult;
+    let lastState;
+    function relabel() {
+      relabelCoverage();
+      if (lastResult) result.apply(null, lastResult);
+      if (lastState) render(lastState);
+    }
+    function relabelCoverage() {
+      el['supported-labels'].textContent = '';
+      Object.entries(G.ruleLabels['17']).forEach(([label, name]) => {
+        const value = name === label ? label : t(name + ' · ' + label, label.replace(/_/g, ' '));
+        el['supported-labels'].appendChild(text('li', value));
+      });
+    }
     const overlayTiming = {frames:0,totalMs:0,maxMs:0,minHands:4,maxHands:0};
     function text(tag, value, className) {
       const node = document.createElement(tag);
@@ -21,6 +37,7 @@
     // 清空只用于初始化和重新连接；逐帧识别与相机切换保留上一张完整画面。
     function clear() {
       cancelImage();
+      lastResult = null;
       el.preview.hidden = true;
       el.skeleton.setAttribute('hidden', '');
       el['skeleton-lines'].textContent = '';
@@ -28,7 +45,7 @@
       el.empty.hidden = false;
       el['demo-badge'].hidden = true;
       el.hands.textContent = '';
-      el.hands.appendChild(text('p', '等待识别结果', 'result-empty'));
+      el.hands.appendChild(text('p', t('等待识别结果', 'Waiting for results'), 'result-empty'));
       el.count.textContent = '—';
       el.inference.textContent = el.elapsed.textContent = '—';
       el['frame-info'].textContent = '';
@@ -36,16 +53,16 @@
     function card(hand, index, classifier) {
       const article = text('article', '', 'hand-result');
       const title = text('div', '', 'hand-title');
-      title.appendChild(text('strong', hand.valid ? G.ruleLabels[classifier][hand.gesture] : '无效手'));
-      const number = text('span', '手 ' + (index + 1));
+      title.appendChild(text('strong', hand.valid ? t(G.ruleLabels[classifier][hand.gesture], hand.gesture.replace(/_/g, ' ')) : t('无效手', 'Invalid hand')));
+      const number = text('span', t('手 ', 'Hand ') + (index + 1));
       number.style.color = G.colors[index % G.colors.length];
       title.appendChild(number);
       article.appendChild(title);
       if (hand.valid) article.appendChild(text('p', hand.gesture, 'raw-label'));
-      article.appendChild(text('p', '手部置信度 ' + (hand.handConfidence * 100).toFixed(1) + '%'));
-      article.appendChild(text('p', '手掌置信度 ' + (hand.palmConfidence * 100).toFixed(1) + '%'));
+      article.appendChild(text('p', t('手部置信度 ', 'Hand confidence ') + (hand.handConfidence * 100).toFixed(1) + '%'));
+      article.appendChild(text('p', t('手掌置信度 ', 'Palm confidence ') + (hand.palmConfidence * 100).toFixed(1) + '%'));
       const fingers = text('p', '', 'fingers');
-      ['拇指','食指','中指','无名指','小指'].forEach((name, n) => {
+      [t('拇指', 'Thumb'),t('食指', 'Index'),t('中指', 'Middle'),t('无名指', 'Ring'),t('小指', 'Pinky')].forEach((name, n) => {
         const value = hand.valid ? (hand.extendedFingers[n] ? ' ↑' : ' ·') : ' ?';
         fingers.appendChild(text('span', name + value));
       });
@@ -53,15 +70,16 @@
       return article;
     }
     function result(value, elapsed, demo) {
+      lastResult = [value, elapsed, demo];
       el['demo-badge'].hidden = !demo;
       const classifier = value.classifier || 'rps';
-      el.source.textContent = demo ? '演示数据' : (value.camera === 'face-front' ? 'Face' : '棋盘') + ' · ' + G.classifierNames[classifier];
-      el['frame-info'].textContent = (value.coordinateFrame === 'projected-pixel' ? '投正图' : '相机原图') + ' · ' + value.width + ' × ' + value.height + ' · ' + new Date(value.capturedAtMs).toLocaleTimeString();
-      el.count.textContent = value.hands.length + ' 只手';
+      el.source.textContent = demo ? t('演示数据', 'Demo data') : (value.camera === 'face-front' ? 'Face' : t('棋盘', 'Board')) + ' · ' + classifierName(classifier);
+      el['frame-info'].textContent = (value.coordinateFrame === 'projected-pixel' ? t('投正图', 'Rectified image') : t('相机原图', 'Camera frame')) + ' · ' + value.width + ' × ' + value.height + ' · ' + new Date(value.capturedAtMs).toLocaleTimeString();
+      el.count.textContent = value.hands.length + t(' 只手', ' hands');
       el.inference.textContent = value.inferenceMs.toFixed(1);
       el.elapsed.textContent = demo ? '—' : String(Math.round(elapsed));
       const content = document.createDocumentFragment();
-      if (!value.hands.length) content.appendChild(text('p', '本帧未检测到手', 'result-empty'));
+      if (!value.hands.length) content.appendChild(text('p', t('本帧未检测到手', 'No hands detected'), 'result-empty'));
       value.hands.forEach((hand, index) => content.appendChild(card(hand, index, classifier)));
       el.hands.textContent = '';
       el.hands.appendChild(content);
@@ -101,7 +119,7 @@
       const epoch = ++imageEpoch;
       return new Promise((resolve, reject) => {
         const loader = new Image();
-        const timer = AppLifecycle.page().timeout(() => finish(new Error('预览加载超时')), 8000);
+        const timer = AppLifecycle.page().timeout(() => finish(new Error(t('预览加载超时', 'Preview timed out'))), 8000);
         function finish(error) {
           AppLifecycle.page().clearTimeout(timer);
           loader.onload = loader.onerror = null;
@@ -109,10 +127,10 @@
           if (error) { reject(error); return; }
           const expected = resource;
           if (loader.naturalWidth !== expected.width || loader.naturalHeight !== expected.height) {
-            reject(new Error('预览尺寸与识别帧不一致')); return;
+            reject(new Error(t('预览尺寸与识别帧不一致', 'Preview dimensions do not match the recognition frame'))); return;
           }
           loader.id = 'preview';
-          loader.alt = '同帧相机预览';
+          loader.alt = t('同帧相机预览', 'Preview from the same frame');
           el.preview.parentNode.replaceChild(loader, el.preview);
           el.preview = loader;
           el.empty.hidden = true;
@@ -120,7 +138,7 @@
           resolve();
         }
         loader.onload = () => finish();
-        loader.onerror = () => finish(new Error('预览加载失败'));
+        loader.onerror = () => finish(new Error(t('预览加载失败', 'Could not load the preview')));
         loader.src = resource.uri;
       });
     }
@@ -129,6 +147,7 @@
       el.status.className = error ? 'error' : '';
     }
     function render(state) {
+      lastState = state;
       const focused = document.activeElement;
       el['label-coverage'].hidden = state.demo ||
         state.classifier !== '17' || !state.classifiers.includes('17');
@@ -137,20 +156,20 @@
       const sources = state.imageSources['board-left'];
       const canSwitch = board && sources.indexOf('raw') >= 0 && sources.indexOf('projected') >= 0;
       el['image-source'].disabled = !state.ready || !state.active || state.switching || !state.releaseCamera || !canSwitch;
-      el['image-source'].textContent = '识别图像：' + (board && state.boardSource === 'projected' ? '棋盘投正图' : '相机原图') +
-        (canSwitch ? ' · 切换' : board ? '（设备不支持切换）' : '（固定）');
-      [['face-continuous','face-front','Face 相机'],['continuous','board-left','棋盘相机']].forEach(item => {
+      el['image-source'].textContent = t('识别图像：', 'Input image: ') + (board && state.boardSource === 'projected' ? t('棋盘投正图', 'Rectified board frame') : t('相机原图', 'Camera frame')) +
+        (canSwitch ? t(' · 切换', ' · Switch') : board ? t('（设备不支持切换）', ' (switching unavailable)') : t('（固定）', ' (fixed)'));
+      [['face-continuous','face-front',t('Face 相机', 'Face camera')],['continuous','board-left',t('棋盘相机', 'Board camera')]].forEach(item => {
         const button = el[item[0]];
         const running = state.continuous && state.camera === item[1];
         button.disabled = !state.active || state.switching || (!state.connected && !state.demo) ||
           (item[1] === 'face-front' && !state.face && !state.demo) || (item[1] === 'board-left' && !state.demo && !state.board);
-        button.textContent = item[2] + (running ? ' · 停止' : ' · 开始');
+        button.textContent = item[2] + (running ? t(' · 停止', ' · Stop') : t(' · 开始', ' · Start'));
         button.classList.toggle('primary', state.camera === item[1]);
         button.setAttribute('aria-pressed', String(running));
         button.setAttribute('aria-disabled', String(button.disabled || state.switching));
         button.setAttribute('aria-busy', String(state.switching));
       });
-      el.connection.textContent = state.demo ? '演示数据' : state.ready ? '已连接' : state.connected ? '能力不可用' : '连接中';
+      el.connection.textContent = state.demo ? t('演示数据', 'Demo data') : state.ready ? t('已连接', 'Connected') : state.connected ? t('能力不可用', 'Capability unavailable') : t('连接中', 'Connecting');
       el.connection.className = !state.ready && !state.demo && state.connected ? 'error' : '';
       if (focused === document.body || (focused && (focused.disabled || focused.offsetParent === null))) {
         const fallback = [el['face-continuous'], el.continuous, el['classifier-rps'], el.status].filter(node => !node.disabled && node.offsetParent !== null)[0];
@@ -166,14 +185,14 @@
         button.disabled = !state.active || !state.connected || state.demo || state.switching || !supported;
         button.setAttribute('aria-pressed', String(selected === item[1]));
         button.classList.toggle('selected', selected === item[1]);
-        button.title = supported ? G.classifierNames[item[1]] : '设备未提供此分类器';
+        button.title = supported ? classifierName(item[1]) : t('设备未提供此分类器', 'Classifier unavailable on this device');
       });
       const limited = state.classifiers.length < 3;
-      el['classifier-hint'].textContent = state.switching ? '切换中 · 等待当前帧收尾' :
-        !state.connected ? '连接后读取可用分类器' :
-        '规则分类器可使用 Face 或棋盘相机' + (limited ? '；灰色项暂不可用' : '');
+      el['classifier-hint'].textContent = state.switching ? t('切换中 · 等待当前帧收尾', 'Switching · Waiting for current frame') :
+        !state.connected ? t('连接后读取可用分类器', 'Available classifiers appear after connecting.') :
+        t('规则分类器可使用 Face 或棋盘相机', 'Rule-based classifiers support the face or board camera') + (limited ? t('；灰色项暂不可用', '. Disabled options are unavailable.') : '');
     }
-    return {el, clear, cancelImage, result, image, status, render};
+    return {el, clear, cancelImage, result, image, status, render, relabel};
   }
-  root.GestureView = {create};
+  root.GestureView = {create, classifierName};
 }(this));

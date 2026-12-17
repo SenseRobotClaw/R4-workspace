@@ -1,53 +1,56 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-r4-language="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>人体姿态识别</title>
+  <title data-r4-en="Pose recognition">人体姿态识别</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <main class="shell">
-    <section class="preview" aria-label="识别画面">
-      <p id="empty">等待识别画面</p>
-      <canvas id="result" aria-label="输入图像和人体关键点" hidden></canvas>
+    <section class="preview" aria-label="识别画面" data-r4-en-label="Recognition view">
+      <p id="empty" data-r4-en="Waiting for an image">等待识别画面</p>
+      <canvas id="result" aria-label="输入图像和人体关键点" data-r4-en-label="Input image and keypoints" hidden></canvas>
     </section>
     <section class="panel" aria-labelledby="title">
-      <h1 id="title">人体姿态识别</h1>
+      <h1 id="title" data-r4-en="Pose recognition">人体姿态识别</h1>
       <p id="source" class="source"></p>
-      <p id="status" role="status">正在初始化</p>
+      <p id="status" role="status" data-r4-en="Initializing">正在初始化</p>
       <div class="controls">
-        <button id="camera" type="button" hidden>开始摄像头</button>
-        <button id="example" type="button" hidden>查看示例</button>
-        <button id="back" type="button" hidden>返回桌面</button>
+        <button id="camera" type="button" hidden data-r4-en="Start camera">开始摄像头</button>
+        <button id="example" type="button" hidden data-r4-en="Show example">查看示例</button>
+        <button id="back" type="button" hidden data-r4-en="Return to Launcher">返回桌面</button>
+      <button id="language" type="button" lang="en">English</button>
+      <p id="language-status" role="status" hidden></p>
       </div>
-      <section id="actions" class="actions" aria-label="动作识别结果" hidden>
+      <section id="actions" class="actions" aria-label="动作识别结果" data-r4-en-label="Action recognition results" hidden>
         <dl class="action-results">
-          <dt>候选动作</dt><dd id="candidate">—</dd>
-          <dt>最近确认</dt><dd id="confirmed">—</dd>
-          <dt>拒绝原因</dt><dd id="rejection">请开始摄像头</dd>
+          <dt data-r4-en="Candidate action">候选动作</dt><dd id="candidate">—</dd>
+          <dt data-r4-en="Last confirmed">最近确认</dt><dd id="confirmed">—</dd>
+          <dt data-r4-en="Rejection reason">拒绝原因</dt><dd id="rejection" data-r4-en="Start the camera">请开始摄像头</dd>
         </dl>
-        <p id="trace-status" class="legend" hidden>逐帧日志待开始</p>
+        <p id="trace-status" class="legend" hidden data-r4-en="Waiting for frame log">逐帧日志待开始</p>
       </section>
       <figure class="skeleton">
         <figcaption>
-          <strong>关键点骨架</strong>
+          <strong data-r4-en="Keypoint skeleton">关键点骨架</strong>
           <span id="skeleton-count" class="legend">—</span>
         </figcaption>
         <div class="skeleton-view">
-          <p id="skeleton-empty" class="legend">等待姿态结果</p>
-          <canvas id="skeleton" width="360" height="228" aria-label="检测结果关键点和骨架连线" hidden></canvas>
+          <p id="skeleton-empty" class="legend" data-r4-en="Waiting for pose results">等待姿态结果</p>
+          <canvas id="skeleton" width="360" height="228" aria-label="检测结果关键点和骨架连线" data-r4-en-label="Detected keypoints and skeleton" hidden></canvas>
         </div>
         <div class="skeleton-info">
-          <span class="side-key"><i></i>左侧</span>
-          <span class="side-key right-key"><i></i>右侧</span>
-          <span class="model-time">推理 <span id="time">—</span></span>
+          <span class="side-key"><i></i><span data-r4-en="Left">左侧</span></span>
+          <span class="side-key right-key"><i></i><span data-r4-en="Right">右侧</span></span>
+          <span class="model-time"><span data-r4-en="Inference ">推理 </span><span id="time">—</span></span>
         </div>
       </figure>
     </section>
   </main>
-  <footer id="keys">方向键选择 · OK 确认</footer>
+  <footer id="keys" data-r4-en="Arrows: Select · OK: Confirm">方向键选择 · OK 确认</footer>
   <script src="./app-lifecycle.js" data-lifecycle="explicit"></script>
+  <script src="./app-i18n.js"></script>
   <script src="./sdk.js"></script>
   <script src="./pose.js"></script>
   <script src="./arm-actions.js"></script>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-r4-language="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -12,35 +12,35 @@
     <header class="top-bar">
       <div>
         <p class="eyebrow">DEVICE WEB APP</p>
-        <h1>运行状态台</h1>
+        <h1 data-r4-en="Device dashboard">运行状态台</h1>
       </div>
       <div class="connection is-connecting" id="connection" role="status" aria-live="polite">
         <span class="connection-dot" aria-hidden="true"></span>
-        <span id="connection-label">正在连接 Runtime</span>
+        <span id="connection-label" data-r4-en="Connecting to Runtime">正在连接 Runtime</span>
       </div>
     </header>
 
     <main class="content">
       <section class="hero" aria-labelledby="hero-title">
         <p class="section-label">QUICK START</p>
-        <h2 id="hero-title">从设备能力开始，构建可靠交互。</h2>
-        <p class="hero-copy">模板演示清单权限、能力发现、实体按键、触摸操作、错误处理与离线运行。</p>
+        <h2 id="hero-title" data-r4-en="Explore device capabilities">从设备能力开始，构建可靠交互。</h2>
+        <p class="hero-copy" data-r4-en="Check permissions, device capabilities, input, and offline operation.">模板演示清单权限、能力发现、实体按键、触摸操作、错误处理与离线运行。</p>
 
-        <div class="metrics" aria-label="设备摘要">
+        <div class="metrics" aria-label="设备摘要" data-r4-en-label="Device summary">
           <article class="metric-card">
-            <span>可见能力</span>
+            <span data-r4-en="Capabilities">可见能力</span>
             <strong id="capability-count">--</strong>
-            <small id="capability-note">等待 Runtime</small>
+            <small id="capability-note" data-r4-en="Waiting for Runtime">等待 Runtime</small>
           </article>
           <article class="metric-card">
-            <span>逻辑分辨率</span>
+            <span data-r4-en="Logical resolution">逻辑分辨率</span>
             <strong id="display-size">--</strong>
-            <small id="display-note">横屏全屏</small>
+            <small id="display-note" data-r4-en="Full-screen landscape">横屏全屏</small>
           </article>
           <article class="metric-card">
-            <span>生命周期</span>
+            <span data-r4-en="Lifecycle">生命周期</span>
             <strong id="lifecycle-state">ACTIVE</strong>
-            <small>前台页面</small>
+            <small data-r4-en="Page state">前台页面</small>
           </article>
         </div>
       </section>
@@ -49,46 +49,51 @@
         <div class="panel-heading">
           <div>
             <p class="section-label">ACTIONS</p>
-            <h2 id="control-title">操作</h2>
+            <h2 id="control-title" data-r4-en="Actions">操作</h2>
           </div>
-          <span class="key-hint">← → 选择 · OK 执行</span>
+          <span class="key-hint" data-r4-en="← → Select · OK Confirm">← → 选择 · OK 执行</span>
         </div>
 
-        <div class="action-list" role="toolbar" aria-label="模板操作">
+        <div class="action-list" role="toolbar" aria-label="模板操作" data-r4-en-label="Template actions">
           <button class="action-button is-selected" type="button" data-action="refresh" aria-pressed="true" tabindex="0">
             <span class="action-index">01</span>
-            <span><strong>刷新设备信息</strong><small>串行读取能力与显示参数</small></span>
+            <span><strong data-r4-en="Refresh device info">刷新设备信息</strong><small data-r4-en="Read capabilities and display info in order">串行读取能力与显示参数</small></span>
             <span class="action-arrow" aria-hidden="true">→</span>
           </button>
           <button class="action-button" type="button" data-action="capabilities" aria-pressed="false" tabindex="-1">
             <span class="action-index">02</span>
-            <span><strong>查看能力摘要</strong><small>检查 available 与 actions</small></span>
+            <span><strong data-r4-en="Show capabilities">查看能力摘要</strong><small data-r4-en="Inspect available and actions">检查 available 与 actions</small></span>
             <span class="action-arrow" aria-hidden="true">→</span>
           </button>
           <button class="action-button" type="button" data-action="launcher" aria-pressed="false" tabindex="-1">
             <span class="action-index">03</span>
-            <span><strong>返回应用桌面</strong><small>独立预览时安全降级</small></span>
+            <span><strong data-r4-en="Return to Launcher">返回应用桌面</strong><small data-r4-en="Checks for a Launcher session">独立预览时安全降级</small></span>
             <span class="action-arrow" aria-hidden="true">→</span>
           </button>
+          <button class="action-button" id="language" type="button" data-action="language" aria-pressed="false" tabindex="-1">
+            <span></span><strong data-r4-language-label lang="en">English</strong>
+          </button>
         </div>
+        <p id="language-status" role="status" hidden></p>
 
         <div class="result-card" id="result-card" role="status" aria-live="polite">
           <span class="result-label">LATEST EVENT</span>
-          <p id="result-text">连接成功后会自动读取一次设备信息。</p>
+          <p id="result-text" data-r4-en="The App reads device info after connecting.">连接成功后会自动读取一次设备信息。</p>
         </div>
       </aside>
     </main>
 
     <footer class="footer-bar">
-      <span><kbd>←</kbd><kbd>→</kbd> 选择</span>
-      <span><kbd>OK</kbd> 执行</span>
-      <span><kbd>返回</kbd> 应用桌面</span>
+      <span><kbd>←</kbd><kbd>→</kbd><span data-r4-en=" Select"> 选择</span></span>
+      <span><kbd>OK</kbd><span data-r4-en=" Confirm"> 执行</span></span>
+      <span><kbd data-r4-en="Back">返回</kbd><span data-r4-en=" Launcher"> 应用桌面</span></span>
       <span class="footer-note">OFFLINE · WEB RUNTIME 0.3</span>
     </footer>
   </div>
 
   <script src="./sdk.js"></script>
   <script src="./app-lifecycle.js"></script>
+  <script src="./app-i18n.js"></script>
   <script src="./app-shell.js"></script>
   <script src="./app.js"></script>
 </body>

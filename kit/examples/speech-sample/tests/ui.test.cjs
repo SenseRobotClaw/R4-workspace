@@ -20,7 +20,9 @@ test('device OK shares the button path and a lost speech result prevents replay'
         return new Promise((resolve,reject) => { resolveCall=resolve;rejectCall=reject; }); }};
   },setStatus:(target,message,state) => {target.textContent=message;target.dataset.state=state;},
   showError:(target,error) => {target.textContent=error.message;}};
-  const window = {R4AppShell:shell,ProbeActions:{'tts.speak':['播报示例',{text:'你好，我是 R4。'}]}};
+  const i18n = {text: zh => zh, set: (target, zh) => { target.textContent = zh; },
+    mount() {}, handleKey() { return false; }, bindDevice: async () => {}};
+  const window = {R4AppShell:shell,R4I18n:i18n,ProbeActions:{'tts.speak':['播报示例',{text:'你好，我是 R4。'}]}};
   vm.runInNewContext(fs.readFileSync(require.resolve('../capability-probe.js'),'utf8'), {window,R4AppShell:shell,document});
   await new Promise(setImmediate);
   const button=document.getElementById('actions').children[0];

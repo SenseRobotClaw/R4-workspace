@@ -214,7 +214,13 @@ export interface R4AudioApi {
     play(options: { uri: string; volume?: number }): Promise<{ completed: boolean }>;
 }
 
+export interface R4PreferenceConnection {
+    device: R4DeviceApi;
+    invoke(method: 'storage.getRecord' | 'storage.putRecord', params: object): Promise<unknown>;
+}
+
 export interface R4Sdk {
+    preferences?: R4PreferenceConnection;
     navigation?: { showLauncher(): Promise<boolean> };
     device: R4DeviceApi;
     display: R4DisplayApi;

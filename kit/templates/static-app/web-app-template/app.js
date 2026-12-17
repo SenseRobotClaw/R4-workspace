@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  var i18n = window.R4I18n;
+  var lastResult;
   var state = {
     sdk: null,
     capabilities: [],
@@ -23,29 +25,34 @@
     buttons: Array.prototype.slice.call(document.querySelectorAll('[data-action]'))
   };
 
-  function setConnection(kind, label) {
+  function setConnection(kind, zh, en) {
     elements.connection.classList.remove('is-connecting', 'is-error');
     if (kind === 'connecting') elements.connection.classList.add('is-connecting');
     if (kind === 'error') elements.connection.classList.add('is-error');
-    elements.connectionLabel.textContent = label;
+    i18n.set(elements.connectionLabel, zh, en);
   }
 
   function setResult(message, isError) {
     elements.resultCard.classList.toggle('is-error', isError === true);
-    elements.resultText.textContent = message;
+    lastResult = message;
+    renderResult();
+  }
+
+  function renderResult() {
+    if (lastResult) elements.resultText.textContent = typeof lastResult === 'function' ? lastResult() : lastResult;
   }
 
   function errorLabel(error) {
     var code = error && typeof error.code === 'string' ? error.code : 'INTERNAL';
     var messages = {
-      PERMISSION_DENIED: '权限不足，请核对 app.json 与设备策略',
-      NOT_SUPPORTED: '当前设备不支持此操作',
-      UNAVAILABLE: '设备服务或能力当前不可用',
-      BUSY: '设备正忙，请稍后再试',
-      INVALID_ARGUMENT: '请求参数无效',
-      INVALID_RESPONSE: '设备返回的数据格式无效',
-      TIMEOUT: '等待设备响应超时，操作结果未知',
-      INTERNAL: '设备请求失败'
+      PERMISSION_DENIED: i18n.text('权限不足，请核对 app.json 与设备策略', 'Permission denied. Check app.json and device policy.'),
+      NOT_SUPPORTED: i18n.text('当前设备不支持此操作', 'This device does not support the action.'),
+      UNAVAILABLE: i18n.text('设备服务或能力当前不可用', 'Device service or capability unavailable.'),
+      BUSY: i18n.text('设备正忙，请稍后再试', 'Device busy. Try again later.'),
+      INVALID_ARGUMENT: i18n.text('请求参数无效', 'Invalid request parameters.'),
+      INVALID_RESPONSE: i18n.text('设备返回的数据格式无效', 'Invalid device response.'),
+      TIMEOUT: i18n.text('等待设备响应超时，操作结果未知', 'Device response timed out. The result is unknown.'),
+      INTERNAL: i18n.text('设备请求失败', 'Device request failed.')
     };
     return code + ' · ' + (messages[code] || messages.INTERNAL);
   }
@@ -86,7 +93,8 @@
       return item.available === true;
     }).length;
     elements.capabilityCount.textContent = String(available);
-    elements.capabilityNote.textContent = state.capabilities.length + ' 项可见，' + available + ' 项可用';
+    i18n.set(elements.capabilityNote, state.capabilities.length + ' 项可见，' + available + ' 项可用',
+      state.capabilities.length + ' listed, ' + available + ' available');
 
     if (state.display) {
       elements.displaySize.textContent = state.display.logicalWidth + '×' + state.display.logicalHeight;
@@ -102,17 +110,22 @@
   async function refreshDeviceInfo() {
     if (!state.sdk || state.busy) return;
     setBusy(true);
-    setResult('正在串行读取能力目录与显示信息…', false);
+    setResult(function () { return i18n.text('正在串行读取能力目录与显示信息…', 'Reading capabilities and display info in order…'); }, false);
     try {
-      state.capabilities = parseCapabilities(await state.sdk.device.getCapabilities());
+      var catalog = await state.sdk.device.getCapabilities();
+      state.capabilities = parseCapabilities(catalog);
+      if (!state.browserMock && !state.preferencesBound) {
+        state.preferencesBound = true;
+        void i18n.bindDevice(state.sdk, catalog);
+      }
       state.display = parseDisplay(await state.sdk.display.getInfo());
       R4AppShell.setSafeArea(state.display, document.documentElement.style);
       renderSummary();
-      setResult(state.browserMock
-        ? '浏览器 Mock 已刷新；真机结果必须在目标 Runtime 中验证。'
-        : '设备信息已刷新，SDK 请求按顺序完成。', false);
+      setResult(function () { return state.browserMock
+        ? i18n.text('浏览器 Mock 已刷新；真机结果必须在目标 Runtime 中验证。', 'Browser mock refreshed. Verify device results in the target Runtime.')
+        : i18n.text('设备信息已刷新，SDK 请求按顺序完成。', 'Device info refreshed. SDK requests completed in order.'); }, false);
     } catch (error) {
-      setResult(errorLabel(error), true);
+      setResult(function () { return errorLabel(error); }, true);
     } finally {
       setBusy(false);
     }
@@ -121,7 +134,7 @@
   function showCapabilities() {
     if (state.busy) return;
     if (!state.capabilities.length) {
-      setResult('尚未获得能力目录，请先执行“刷新设备信息”。', true);
+      setResult(function () { return i18n.text('尚未获得能力目录，请先执行“刷新设备信息”。', 'Refresh device info to load the capability catalog.'); }, true);
       return;
     }
     var availableNames = state.capabilities.filter(function (item) {
@@ -130,8 +143,11 @@
       var actions = Array.isArray(item.actions) ? item.actions.length : 0;
       return item.name + '（' + actions + ' actions）';
     });
-    setResult('当前可用：' + (availableNames.length ? availableNames.join('、') : '无')
-      + (state.capabilities.length > 4 ? '…' : ''), false);
+    setResult(function () {
+      return i18n.text('当前可用：', 'Available: ') + (availableNames.length
+        ? availableNames.join(i18n.text('、', ', ')) : i18n.text('无', 'None'))
+        + (state.capabilities.length > 4 ? '…' : '');
+    }, false);
   }
 
   async function showLauncher() {
@@ -141,9 +157,9 @@
       var accepted = state.sdk.navigation
         && typeof state.sdk.navigation.showLauncher === 'function'
         && await state.sdk.navigation.showLauncher();
-      if (!accepted) setResult('当前为独立运行或浏览器预览，Launcher 导航不可用。', false);
+      if (!accepted) setResult(function () { return i18n.text('当前为独立运行或浏览器预览，Launcher 导航不可用。', 'Launcher navigation is unavailable in this session.'); }, false);
     } catch (error) {
-      setResult(errorLabel(error), true);
+      setResult(function () { return errorLabel(error); }, true);
     } finally {
       setBusy(false);
     }
@@ -153,6 +169,7 @@
     if (action === 'refresh') return refreshDeviceInfo();
     if (action === 'capabilities') return showCapabilities();
     if (action === 'launcher') return showLauncher();
+    if (action === 'language') document.getElementById('language').click();
   }
 
   function selectButton(index, focus) {
@@ -207,12 +224,16 @@
     if (typeof next !== 'string') return;
     elements.lifecycleState.textContent = next.toUpperCase();
     if (next === 'background' || next === 'shutdown') {
-      setResult('页面已进入 ' + next + '；此处应停止轮询并释放业务会话。', false);
+      setResult(function () {
+        return i18n.text('页面已进入 ' + next + '；此处应停止轮询并释放业务会话。',
+          'Page state is ' + next + '. Pause polling and release App sessions.');
+      }, false);
     }
   }
 
   elements.buttons.forEach(function (button, index) {
     AppLifecycle.page().listen.bind(null, button)('focus', function () { selectButton(index, false); });
+    if (button.id === 'language') return;
     AppLifecycle.page().listen.bind(null, button)('click', function () {
       selectButton(index, false);
       runAction(button.getAttribute('data-action'));
@@ -239,9 +260,10 @@
     onLifecycle(document.hidden ? 'background' : 'active');
   });
 
+  i18n.mount({onChange: renderResult});
   R4AppShell.connect({onKey: handleKey, onState: onLifecycle}).then(function (sdk) {
     state.sdk = sdk;
-    setConnection('ready', 'Runtime 已连接');
+    setConnection('ready', 'Runtime 已连接', 'Runtime connected');
     refreshDeviceInfo();
   }).catch(function (error) {
     var localPreview = !window.qt
@@ -251,12 +273,12 @@
     if (localPreview) {
       state.browserMock = true;
       state.sdk = createBrowserMock();
-      setConnection('connecting', '浏览器 Mock 模式');
+      setConnection('connecting', '浏览器 Mock 模式', 'Browser mock mode');
       refreshDeviceInfo();
       return;
     }
-    setConnection('error', 'Runtime 连接失败');
-    setResult(errorLabel(error), true);
+    setConnection('error', 'Runtime 连接失败', 'Runtime connection failed');
+    setResult(function () { return errorLabel(error); }, true);
   });
 
   selectButton(0, false);

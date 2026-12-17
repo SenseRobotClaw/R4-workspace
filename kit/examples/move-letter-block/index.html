@@ -1,35 +1,39 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-r4-language="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>移动字母块</title>
+  <title data-r4-en="Move a letter block">移动字母块</title>
   <link rel="icon" href="./favicon.png">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <main class="shell">
-    <section class="board-panel" aria-label="13 路围棋棋盘">
+    <section class="board-panel" aria-label="13 路围棋棋盘" data-r4-en-label="13-line Go board">
       <div class="board-wrap"><div class="board" id="board"></div></div>
     </section>
     <section class="actions">
-      <p id="mode" class="mode">正在连接</p>
-      <h1>移动字母块</h1>
-      <p class="destination">目标交点 <strong id="destination"></strong></p>
-      <p id="status" tabindex="0" role="status" aria-live="polite">正在准备棋盘</p>
+      <p id="mode" class="mode" data-r4-en="Connecting">正在连接</p>
+      <h1 data-r4-en="Move a letter block">移动字母块</h1>
+      <p class="destination"><span data-r4-en="Target intersection ">目标交点 </span><strong id="destination"></strong></p>
+      <p id="status" tabindex="0" role="status" aria-live="polite" data-r4-en="Preparing board">正在准备棋盘</p>
       <div id="scenarios" hidden>
-        <label for="scenario">验收场景</label>
+        <label for="scenario" data-r4-en="Test scenario">验收场景</label>
         <select id="scenario">
-          <option value="empty">正常移棋</option>
-          <option value="occupied">目标格占用</option>
+          <option value="empty" data-r4-en="Normal transfer">正常移棋</option>
+          <option value="occupied" data-r4-en="Target occupied">目标格占用</option>
         </select>
       </div>
-      <button id="run" type="button" disabled>开始移棋</button>
+      <button id="run" type="button" disabled data-r4-en="Start transfer">开始移棋</button>
+      <button id="language" type="button" lang="en">English</button>
+      <p id="language-status" role="status" hidden></p>
+      <p class="language-hint" data-r4-en="↑ Language · ↓ Back">↑ 语言 · ↓ 返回</p>
     </section>
   </main>
-  <footer id="key-hint" class="key-hint" role="status">正在准备，请等待 · 请移开手</footer>
+  <footer id="key-hint" class="key-hint" role="status" data-r4-en="Preparing. Keep hands clear.">正在准备，请等待 · 请移开手</footer>
   <script src="./sdk.js"></script>
   <script src="./app-lifecycle.js"></script>
+  <script src="./app-i18n.js"></script>
   <script src="./board-task.js"></script>
   <script src="./simulation.js"></script>
   <script src="./board-setup.js"></script>

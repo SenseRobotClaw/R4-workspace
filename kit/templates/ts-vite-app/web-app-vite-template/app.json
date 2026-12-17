@@ -2,10 +2,20 @@
   "schemaVersion": 1,
   "id": "web-app-vite-template",
   "name": "R4 应用状态",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
-  "display": {"orientation": "landscape", "fullscreen": true},
-  "permissions": ["device.read", "input.keys"],
-  "network": {"mode": "deny"}
+  "display": {
+    "orientation": "landscape",
+    "fullscreen": true
+  },
+  "permissions": [
+    "device.read",
+    "input.keys",
+    "storage.read",
+    "storage.write"
+  ],
+  "network": {
+    "mode": "deny"
+  }
 }

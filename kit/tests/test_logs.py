@@ -22,10 +22,11 @@ class LogsTest(unittest.TestCase):
         self.workspace = Path(temp.name)
         tools = self.workspace / "kit/tools"
         tools.mkdir(parents=True)
-        for name in ("r4-app.py", "logs.py", "run_log.py", "ipk_archive.py", "validate_app.py"):
+        for name in ("r4-app.py", "cli_locale.py", "logs.py", "run_log.py", "ipk_archive.py", "validate_app.py"):
             shutil.copyfile(TOOLS / name, tools / name)
         self.cli = tools / "r4-app.py"
         self.env = os.environ.copy()
+        self.env.pop("R4_LANG", None)
 
     def invoke(self, *args, ok=True):
         result = subprocess.run([sys.executable, str(self.cli), "logs", *args],

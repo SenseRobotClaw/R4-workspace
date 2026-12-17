@@ -6,6 +6,7 @@ import os
 from pathlib import Path, PurePosixPath
 import tarfile
 import tempfile
+from cli_locale import tr
 
 
 def archive(files):
@@ -44,17 +45,17 @@ def write_package(output_dir, app, files, architecture, dependencies, *, force=F
         "data.tar.gz": archive({f"usr/share/web-apps/{app['id']}/{path}": body for path, body in files.items()}),
     })
     if len(payload) > 72 * 1024 * 1024:
-        raise ValueError("IPK 超过 72 MiB")
+        raise ValueError(tr("IPK 超过 72 MiB", 'The IPK exceeds 72 MiB'))
     output_dir.mkdir(parents=True, exist_ok=True)
     output = output_dir / f"{name}_{version}_{architecture}.ipk"
     lock = output.with_name(output.name + ".lock")
     try:
         lock.mkdir()
     except FileExistsError as error:
-        raise ValueError(f"该输出正在打包，请检查 {lock}") from error
+        raise ValueError(tr(f"该输出正在打包，请检查 {lock}", f"This output is being packaged. Check {lock}.")) from error
     try:
         if (output.exists() or output.is_symlink()) and not force:
-            raise ValueError(f"{output} 已存在。请提高版本、使用新目录，或用 --force 替换本地包")
+            raise ValueError(tr(f"{output} 已存在。请提高版本、使用新目录，或用 --force 替换本地包", f"{output} already exists. Bump the App version, use a new output directory, or use --force to replace the local package."))
         with tempfile.TemporaryDirectory(prefix=".r4-app-", dir=output_dir) as directory:
             temp = Path(directory) / output.name
             with temp.open("wb") as stream:

@@ -114,6 +114,10 @@ export function createApplicationApi(sdk: DeviceSdk, epoch: () => number, foregr
     }
   }
   return {
+    preferences: {
+      device: { getCapabilities: () => run(() => sdk.device.getCapabilities(), true) },
+      invoke: (method, params) => run(() => sdk.invoke(method, params), true),
+    },
     // 导航会使页面授权失效，不复用硬件事务的返回后授权校验。
     navigation: { showLauncher: () => sdk.navigation?.showLauncher() ?? Promise.resolve(false) },
     device: { getCapabilities: async () => {

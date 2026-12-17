@@ -120,6 +120,9 @@ pre { white-space: pre-wrap; word-break: break-all; background: #edeedf; padding
 .ring-art { position: absolute; width: 100%; height: 100%; left: 0; top: 0; pointer-events: none; }
 .ring-choice { position: absolute; width: 29%; height: 58%; border: 0; border-radius: 50%;
   background: transparent; padding: 0; min-height: 0; transform: translate(-50%, -50%); }
+.ring-language-label { position: absolute; left: 12%; right: 12%; bottom: 12%; padding: .2em .35em;
+  border-radius: .35em; background: #fffdf7; color: #2e2115; font-size: 15px; }
+.game-language { margin-top: 6px; }
 .ring-choice::after { content: ''; position: absolute; left: 5%; top: 5%; right: 5%; bottom: 5%;
   border: 10px solid transparent; border-radius: 50%; pointer-events: none; }
 .ring-choice:focus { position: absolute; outline: none; z-index: 2; }

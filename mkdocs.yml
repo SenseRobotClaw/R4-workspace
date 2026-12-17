@@ -16,6 +16,7 @@ validation:
 nav:
   - 文档地图: README.md
   - 快速开始: getting-started/README.md
+  - English documentation: en/README.md
   - English Quickstart: getting-started/quickstart-en.md
   - SDK 能力: sdk/README.md
   - App 示例画廊: gallery.md

@@ -9,13 +9,15 @@
     "view.js",
     "app.js",
     "sdk.js",
-    "app-lifecycle.js"
+    "app-lifecycle.js",
+    "app-i18n.js"
   ],
   "runtimeMinimum": "0.3.0-r127",
   "plugins": {
     "mcu-control": "0.3.0-r37",
     "vision-observe": "0.3.0-r167",
-    "camera-control": "0.3.0-r28"
+    "camera-control": "0.3.0-r28",
+    "app-storage": "0.3.0-r7"
   },
   "lifecycle": "explicit"
 }

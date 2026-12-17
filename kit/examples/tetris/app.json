@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "tetris",
+  "name": "单局俄罗斯方块",
+  "version": "0.1.2",
+  "minRuntimeVersion": "0.3.0",
+  "entry": "index.html",
+  "display": {
+    "orientation": "landscape",
+    "fullscreen": true
+  },
+  "permissions": [
+    "input.keys",
+    "storage.read",
+    "storage.write"
+  ],
+  "network": {
+    "mode": "deny"
+  }
+}

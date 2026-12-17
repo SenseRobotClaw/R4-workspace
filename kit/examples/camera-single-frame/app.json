@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "camera-single-frame",
   "name": "相机单帧预览",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {
@@ -13,7 +13,9 @@
     "device.read",
     "camera.read",
     "camera.control",
-    "input.keys"
+    "input.keys",
+    "storage.read",
+    "storage.write"
   ],
   "network": {
     "mode": "deny"

@@ -9,6 +9,10 @@
     "sdk.js",
     "app-lifecycle.js",
     "observe.js",
-    "app.js"
-  ]
+    "app.js",
+    "app-i18n.js"
+  ],
+  "plugins": {
+    "app-storage": "0.3.0-r7"
+  }
 }

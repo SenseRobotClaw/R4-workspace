@@ -17,7 +17,7 @@
 
 ### 手势俄罗斯方块
 
-- `--example web-tetris-gesture` 接替 `--example tetris`。示例可用手势、人体姿态或按键控制，沿用单局计分、消行和最高分。已有独立项目可按需迁移。见[创建、构建和操作说明](../kit/examples/web-tetris-gesture/DEMO.md)。
+- `--example web-tetris-gesture` 提供视觉控制版本，`--example tetris` 提供双语按键版本。视觉控制版可用手势、人体姿态或按键控制，沿用单局计分、消行和最高分。已有独立项目可按需迁移。见[创建、构建和操作说明](../kit/examples/web-tetris-gesture/DEMO.md)。
 - 普通浏览器可检查棋盘、焦点和相机不可用提示。两种识别控制、切换后保留棋盘与计分、退出后相机释放均需在候选版本上现场验收。
 
 ## v0.1.0 · 工作区基础能力

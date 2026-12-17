@@ -2,10 +2,21 @@
   "schemaVersion": 1,
   "id": "pose-demo",
   "name": "人体姿态识别",
-  "version": "0.3.21",
+  "version": "0.3.22",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
-  "display": {"orientation": "landscape", "fullscreen": true},
-  "permissions": ["device.read", "input.keys", "vision.observe"],
-  "network": {"mode": "deny"}
+  "display": {
+    "orientation": "landscape",
+    "fullscreen": true
+  },
+  "permissions": [
+    "device.read",
+    "input.keys",
+    "vision.observe",
+    "storage.read",
+    "storage.write"
+  ],
+  "network": {
+    "mode": "deny"
+  }
 }
