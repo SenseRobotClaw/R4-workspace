@@ -162,7 +162,7 @@ class OfflineReleaseTest(unittest.TestCase):
 
     def test_sdk_contract_mismatch_stops_before_device_access(self):
         tools = self.workspace / 'kit/tools'
-        for name in ('deploy-app.py', 'run_log.py'):
+        for name in ('deploy-app.py', 'cli_locale.py', 'run_log.py'):
             shutil.copyfile(KIT / 'tools' / name, tools / name)
         (self.workspace / 'kit/platform.lock.json').write_text(json.dumps({'contract': {'version': '1.4.0'}}))
         result = command(sys.executable, tools / 'deploy-app.py', '--workspace', self.workspace,
