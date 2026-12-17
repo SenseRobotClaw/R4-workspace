@@ -1,42 +1,53 @@
-/* 读取能力演示。开发预览和设备使用同一按钮，预览只显示模拟结果。 */
+/* The browser preview and robot share the same capability controls. */
 export {};
 
 const status = document.querySelector<HTMLParagraphElement>('#status');
 const refresh = document.querySelector<HTMLButtonElement>('#refresh');
 
-if (!status || !refresh) throw new Error('应用缺少状态或读取按钮');
+if (!status || !refresh) throw new Error('The App requires a status and a refresh button');
+R4I18n.mount();
 start(status, refresh);
 
 async function start(status: HTMLParagraphElement, refresh: HTMLButtonElement) {
-  let read: () => Promise<string>;
+  const setStatus = (zh: string, en: string) => R4I18n.set(status, zh, en);
+  let read: () => Promise<void>;
+
+  document.addEventListener('keydown', (event) => {
+    const key = event.key === 'Escape' ? 'Back' : event.key;
+    // Let Enter use the browser's native button click.
+    if (key !== 'Enter' && R4I18n.handleKey(key, refresh)) event.preventDefault();
+  });
+
   try {
     const sdk = await R4AppShell.connect({
       onKey(key: string) {
+        if (R4I18n.handleKey(key, refresh)) return;
         if (key === 'Enter' && document.activeElement === refresh) refresh.click();
-        if (key === 'ArrowLeft' || key === 'ArrowRight' || key === 'ArrowUp' || key === 'ArrowDown') {
-          refresh.focus();
-        }
+        if (key === 'ArrowLeft' || key === 'ArrowRight' || key === 'ArrowDown') refresh.focus();
         if (key === 'Back') {
           void sdk.navigation.showLauncher().then((returned) => {
-            if (!returned) status.textContent = '无法返回应用桌面';
-          }).catch(() => { status.textContent = '无法返回应用桌面'; });
+            if (!returned) setStatus('无法返回应用桌面', 'Could not return to Launcher');
+          }).catch(() => setStatus('无法返回应用桌面', 'Could not return to Launcher'));
         }
       },
     });
+
+    void R4I18n.bindDevice(sdk);
     read = async () => {
       const info = await sdk.device.getCapabilities();
       const count = Array.isArray(info.capabilities) ? info.capabilities.length : 0;
-      return `模式 ${String(info.runtimeMode)} · 公告 ${count} 项能力`;
+      const mode = String(info.runtimeMode);
+      setStatus(`模式 ${mode} · 公告 ${count} 项能力`, `Mode ${mode} · ${count} capabilities reported`);
     };
-    R4AppShell.setStatus(status, '已连接 SDK');
+    setStatus('已连接 SDK', 'SDK connected');
   } catch {
     const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
     if (!local || 'qt' in window) {
-      status.textContent = 'SDK 连接失败';
+      setStatus('SDK 连接失败', 'Could not connect to the SDK');
       return;
     }
-    read = async () => '浏览器模拟 · 尚未连接设备';
-    status.textContent = '浏览器模拟';
+    read = async () => setStatus('浏览器模拟 · 尚未连接设备', 'Browser mock · device disconnected');
+    setStatus('浏览器模拟', 'Browser mock');
   }
 
   refresh.disabled = false;
@@ -45,12 +56,12 @@ async function start(status: HTMLParagraphElement, refresh: HTMLButtonElement) {
     if (refresh.disabled) return;
     refresh.disabled = true;
     try {
-      status.textContent = await read();
+      await read();
     } catch {
-      status.textContent = '读取能力失败';
+      setStatus('读取能力失败', 'Could not read capabilities');
     } finally {
       refresh.disabled = false;
-      refresh.focus();
+      if (document.activeElement !== document.getElementById('language')) refresh.focus();
     }
   });
 }

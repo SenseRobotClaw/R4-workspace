@@ -1,0 +1,3 @@
+# Local project context
+
+Record the App ID, host environment, SDK version, target device model, task authorization, and pending checks. Use a nonsensitive device name. Keep credentials, serial numbers, and raw images out of this file.

@@ -16,6 +16,7 @@ from logs import ADB_SERIAL, LOG_PATHS, SESSION, export_report, matching_events,
 from platform_release import sha256
 from run_log import RunLog, label
 from validate_app import APP_ID, APP_VERSION, portable_path
+from cli_locale import tr
 
 
 RUNTIME = "/usr/bin/web-runtime"
@@ -307,12 +308,12 @@ def verify(workspace, device, path, expected, timeout):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="r4 deploy --verify", description=__doc__)
+    parser = argparse.ArgumentParser(prog="r4 deploy --verify", description=tr(__doc__, 'Install and verify an App on a connected R4 development device.'))
     parser.add_argument("--workspace", required=True, type=Path)
     parser.add_argument("--serial", required=True)
     parser.add_argument("--app", required=True, type=Path)
     parser.add_argument("--sha256", required=True)
-    parser.add_argument("--timeout", default=25, type=int, help="等待 App 结果的秒数")
+    parser.add_argument("--timeout", default=25, type=int, help=tr("等待 App 结果的秒数", 'Seconds to wait for the App result'))
     args = parser.parse_args()
     try:
         require(1 <= args.timeout <= 120 and re.fullmatch(r"[a-f0-9]{64}", args.sha256),
@@ -320,7 +321,7 @@ def main():
         device = AdbDevice(args.serial)
         verify(args.workspace.resolve(), device, args.app.resolve(), args.sha256, args.timeout)
     except (OSError, ValueError, tarfile.TarError, subprocess.SubprocessError) as error:
-        parser.exit(1, f"失败：{error}\n")
+        parser.exit(1, tr(f"失败：{error}\n", f"Error: {error}\n"))
 
 
 if __name__ == "__main__":

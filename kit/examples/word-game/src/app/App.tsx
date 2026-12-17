@@ -1,3 +1,4 @@
+import { t, lessonTitle } from './localization';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { initializePlatform, platformSnapshot, subscribePlatform, subscribeRobotKey, getR4Sdk } from '../platform/r4/client';
 import { pictureLessons } from '../domain/picture/lesson';
@@ -7,6 +8,8 @@ import { observePictureBoard, playPictureAudio } from './AppContext';
 import '../styles/global.css';
 
 export function App() {
+  const [, setLanguage] = useState(() => document.documentElement.lang);
+  const languageBound = useRef(false);
   const [platform, setPlatform] = useState(platformSnapshot);
   const [selected, select] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -14,6 +17,17 @@ export function App() {
   const [notice, setNotice] = useState('');
   const navigating = useRef(false);
   const usable = platform.connection === 'ready' && !['background', 'shutdown'].includes(platform.runtime);
+  useEffect(() => {
+    window.R4I18n?.mount({onChange: () => setLanguage(document.documentElement.lang)});
+  }, []);
+  useEffect(() => {
+    if (usable && platform.capabilities && !languageBound.current && window.R4I18n) {
+      languageBound.current = true;
+      void getR4Sdk().then(sdk => {
+        if (sdk.preferences) return window.R4I18n?.bindDevice(sdk.preferences, platform.capabilities);
+      }).catch(() => { languageBound.current = false; });
+    }
+  }, [usable, platform.capabilities]);
   useEffect(() => { const stop = subscribePlatform(setPlatform); void initializePlatform(); return stop; }, []);
   useEffect(() => {
     for (const side of ['top', 'right', 'bottom', 'left'] as const)
@@ -28,8 +42,8 @@ export function App() {
         else if (usable && !navigating.current) {
           navigating.current = true;
           void getR4Sdk().then(sdk => sdk.navigation?.showLauncher()).then(ok => {
-            if (ok !== true) setNotice('无法返回桌面，请从机器人桌面打开本应用。');
-          }).catch(() => setNotice('返回桌面失败，请稍后重试。')).finally(() => { navigating.current = false; });
+            if (ok !== true) setNotice(t('无法返回桌面，请从机器人桌面打开本应用。', 'Could not return to Launcher. Open this App from the robot desktop.'));
+          }).catch(() => setNotice(t('返回桌面失败，请稍后重试。', 'Could not return to Launcher. Try again later.'))).finally(() => { navigating.current = false; });
         }
         return;
       }
@@ -54,14 +68,15 @@ export function App() {
   if (playing) return <PictureLessonScreen key={round} lesson={pictureLessons[selected]} usable={usable}
     observe={observePictureBoard} play={playPictureAudio} onBack={() => setPlaying(false)} onRestart={() => setRound(value => value + 1)} />;
   return <main class="shell picture-menu">
-    <header><h1>看图拼词</h1></header>
+    <header><h1>{t('看图拼词', 'Picture spelling')}</h1></header>
     <div class="spelling-workspace">
       <section class="lesson-card"><PictureCard target={pictureLessons[selected].words[0]} />
-        <h2>{pictureLessons[selected].title}</h2><p>看图片、听发音，在棋盘拼词区从左往右摆字母。</p><p>先学 3 个词，再遮住答案练习。本游戏不移动机械臂。</p></section>
-      <aside class="word-learning-card theme-actions"><nav aria-label="主题选择">{pictureLessons.map((lesson, index) =>
-        <button data-theme aria-pressed={selected === index} onFocus={() => select(index)} onClick={() => { select(index); if (usable) setPlaying(true); else setNotice('请连接机器人后开始实体拼词。'); }}>{lesson.title.split(' · ')[0]}</button>)}</nav>
-        <p role="status">{notice || (usable ? '选择主题后按 OK 开始' : platform.connection === 'unavailable' ? '未连接机器人，可预览主题图片。' : '正在连接机器人…')}</p></aside>
+        <h2>{lessonTitle(pictureLessons[selected])}</h2><p>{t('看图片、听发音，在棋盘拼词区从左往右摆字母。', 'Look at the picture, listen, then place letters from left to right in the spelling area.')}</p><p>{t('先学 3 个词，再遮住答案练习。本游戏不移动机械臂。', 'Learn three words, then practice with the answer hidden. This game leaves the robot arm idle.')}</p></section>
+      <aside class="word-learning-card theme-actions"><nav aria-label={t('主题选择', 'Themes')}>{pictureLessons.map((lesson, index) =>
+        <button data-theme aria-pressed={selected === index} onFocus={() => select(index)} onClick={() => { select(index); if (usable) setPlaying(true); else setNotice(t('请连接机器人后开始实体拼词。', 'Connect to a robot to start physical spelling.')); }}>{lessonTitle(lesson, true)}</button>)}</nav>
+        <button type="button" lang={t('en', 'zh-CN')} onClick={() => window.R4I18n?.switchLanguage()}>{t('English', '简体中文')}</button>
+        <p role="status">{notice || (usable ? t('选择主题后按 OK 开始', 'Choose a theme, then press OK.') : platform.connection === 'unavailable' ? t('未连接机器人，可预览主题图片。', 'Robot disconnected. You can preview theme pictures.') : t('正在连接机器人…', 'Connecting to the robot…'))}</p></aside>
     </div>
-    <footer class="fixed-hint">方向键选择 · OK 确认 · 返回键退出 · 摆好字母后移开手</footer>
+    <footer class="fixed-hint">{t('方向键选择 · OK 确认 · 返回键退出 · 摆好字母后移开手', 'Arrows: Select · OK: Confirm · Back: Exit · Move your hands away when finished')}</footer>
   </main>;
 }

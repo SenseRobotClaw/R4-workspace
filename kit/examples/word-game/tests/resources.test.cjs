@@ -24,5 +24,9 @@ test('仅打包 18 个题目引用的图片和 36 个词音/拼读文件', () =>
   assert.equal(new Set(resources.map(x=>x.image)).size,18);
   assert.ok(read('app.json').permissions.includes('audio.read'), '自然播完查询需要 audio.read');
   assert.ok(read('app.json').permissions.includes('audio.play'));
-  assert.ok(!read('app.json').permissions.some(x=>x.startsWith('arm.')||x.startsWith('storage.')));
+  const permissions = read('app.json').permissions;
+  assert.ok(!permissions.some(permission => permission.startsWith('arm.')));
+  assert.deepEqual(permissions.filter(permission => permission.startsWith('storage.')),
+    ['storage.read', 'storage.write']);
+  assert.ok(read('r4.config.json').include.includes('app-i18n.js'));
 });

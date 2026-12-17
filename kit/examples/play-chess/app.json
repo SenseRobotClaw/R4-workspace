@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "play-chess",
   "name": "对弈游戏",
-  "version": "0.2.0-63",
+  "version": "0.2.0-64",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {

@@ -1,27 +1,31 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-r4-language="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>语音播报</title>
+  <title data-r4-en="Speech sample">语音播报</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <main class="shell">
-    <section class="speech-panel" aria-label="本次播报内容">
-      <p class="eyebrow">本次播报内容</p>
+    <section class="speech-panel" aria-label="本次播报内容" data-r4-en-label="Spoken text">
+      <p class="eyebrow" data-r4-en="Spoken text">本次播报内容</p>
       <div class="speech-content"><span class="voice-mark" aria-hidden="true">♪</span><p id="speech-text" class="speech-text"></p></div>
-      <p class="caption">按下 OK，听机器人读出这段话。</p>
+      <p class="caption" data-r4-en="Press OK to hear the Chinese speech sample.">按下 OK，听机器人读出这段话。</p>
     </section>
-    <section class="control-panel" aria-label="播报操作与状态">
-      <header><h1>语音播报</h1><p class="lede">把文字读给你听。</p></header>
+    <section class="control-panel" aria-label="播报操作与状态" data-r4-en-label="Speech controls and status">
+      <header><h1 data-r4-en="Speech sample">语音播报</h1><p class="lede" data-r4-en="Play a Chinese speech sample.">把文字读给你听。</p></header>
       <div id="actions"></div>
-      <div class="readout"><p class="label">当前状态</p><p id="status" role="status" tabindex="0">正在连接 Runtime</p><p id="result" class="result"></p></div>
+      <button id="language" type="button" lang="en">English</button>
+      <p id="language-status" role="status" hidden></p>
+      <p class="language-hint" data-r4-en="↑ Language · ↓ Back">↑ 语言 · ↓ 返回</p>
+      <div class="readout"><p class="label" data-r4-en="Status">当前状态</p><p id="status" role="status" tabindex="0" data-r4-en="Connecting to Runtime">正在连接 Runtime</p><p id="result" class="result"></p></div>
     </section>
   </main>
-  <footer id="key-hint" class="key-hint" role="status">正在连接，请等待</footer>
+  <footer id="key-hint" class="key-hint" role="status" data-r4-en="Connecting…">正在连接，请等待</footer>
   <script src="./sdk.js"></script>
   <script src="./app-lifecycle.js"></script>
+  <script src="./app-i18n.js"></script>
   <script src="./app-shell.js"></script>
   <script src="./actions.js"></script>
   <script src="./capability-probe.js"></script>

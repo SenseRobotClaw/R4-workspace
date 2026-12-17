@@ -1,6 +1,6 @@
 # R4 Workspace
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · [R4 product page](https://robot.sensetime.com/r4/)
 
 R4 is the SenseRobot all-in-one board game robot. R4 Workspace contains the SDK, examples, templates, and tools for building Web Apps for R4. Create your own Apps under `apps/`. Each App can have its own Git repository.
 

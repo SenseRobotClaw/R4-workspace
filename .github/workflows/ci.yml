@@ -100,4 +100,12 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/r4-browser" --no-audit --no-fund playwright@1.57.0
           "$RUNNER_TEMP/r4-browser/node_modules/.bin/playwright" install --with-deps chromium
+          ./r4 --lang en create apps/localized-js-smoke --template js --no-git
+          ./r4 --lang en create apps/localized-ts-smoke --template ts-vite --no-git
+          (cd apps/localized-ts-smoke && npm ci && npm run build)
+          ./r4 --lang en create apps/localized-word-smoke --example word-game --no-git
+          (cd apps/localized-word-smoke && npm ci && npm run build)
+          R4_LOCALIZED_JS="$PWD/apps/localized-js-smoke" \
+          R4_LOCALIZED_TS="$PWD/apps/localized-ts-smoke" \
+          R4_LOCALIZED_WORD_GAME="$PWD/apps/localized-word-smoke" \
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/r4-browser/node_modules/playwright" node kit/tests/browser_smoke.cjs

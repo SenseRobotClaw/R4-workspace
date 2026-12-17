@@ -1,5 +1,18 @@
 {
   "schemaVersion": 1,
   "manifest": "app.json",
-  "include": ["app.json", "index.html", "favicon.svg", "style.css", "sdk.js", "app-lifecycle.js", "preview.js", "app.js"]
+  "include": [
+    "app.json",
+    "index.html",
+    "favicon.svg",
+    "style.css",
+    "sdk.js",
+    "app-lifecycle.js",
+    "preview.js",
+    "app.js",
+    "app-i18n.js"
+  ],
+  "plugins": {
+    "app-storage": "0.3.0-r7"
+  }
 }

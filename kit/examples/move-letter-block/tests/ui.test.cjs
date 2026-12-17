@@ -14,7 +14,9 @@ test('footer follows task state and never offers retry after an unknown outcome'
   let release;
   let next = 'verified';
   const board = {reset:async () => {}, observe:async () => ({tiles:[]})};
-  const context = {document:doc, window:{}, console:{warn() {}},
+  const i18n = {text: zh => zh, set: (target, zh) => { target.textContent = zh; },
+    mount() {}, handleKey() { return false; }};
+  const context = {document:doc, window:{R4I18n:i18n}, console:{warn() {}},
     fetch:async () => ({ok:false}),
     AppLifecycle:{page:() => ({generation:() => 0, isCurrent:() => true, listen() {}})},
     LetterSimulation:{preview:() => board},

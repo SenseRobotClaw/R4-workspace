@@ -31,7 +31,7 @@
     // The timer can run in a view with storage disabled.
   }
   var language = PomodoroLocalization.initialLanguage(savedLanguage,
-    navigator.languages || [navigator.language || '']);
+    [document.documentElement.dataset.r4Language || ''].concat(navigator.languages || [navigator.language || '']));
   var copy;
   var keyHint = document.getElementById('key-hint');
   var presets = document.getElementById('presets');

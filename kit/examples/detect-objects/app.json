@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "detect-objects",
   "name": "单帧目标检测",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {
@@ -12,7 +12,9 @@
   "permissions": [
     "input.keys",
     "device.read",
-    "vision.observe"
+    "vision.observe",
+    "storage.read",
+    "storage.write"
   ],
   "network": {
     "mode": "deny"

@@ -1,30 +1,34 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-r4-language="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>相机单帧预览</title>
+  <title data-r4-en="Camera snapshot">相机单帧预览</title>
   <link rel="icon" href="./favicon.svg">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <main class="shell">
-    <section class="preview-panel" aria-label="相机画面">
+    <section class="preview-panel" aria-label="相机画面" data-r4-en-label="Camera view">
       <div class="preview-stage">
-        <div class="empty-state" aria-hidden="true"><span class="camera-icon">◎</span><p>等待读取画面</p><small>按 OK 查看一帧</small></div>
-        <img id="frame" alt="本次读取的相机预览帧" hidden>
+        <div class="empty-state" aria-hidden="true"><span class="camera-icon">◎</span><p data-r4-en="Waiting for a frame">等待读取画面</p><small data-r4-en="Press OK for a frame">按 OK 查看一帧</small></div>
+        <img id="frame" alt="本次读取的相机预览帧" data-r4-en-alt="Camera preview frame" hidden>
       </div>
     </section>
-    <section class="control-panel" aria-label="操作与提示">
-      <header><p class="eyebrow">CAMERA</p><h1>相机单帧预览</h1><p class="lede">按下 OK，查看此刻的画面。</p></header>
-      <button id="read" type="button">读取一帧</button>
-      <div class="readout"><p class="label">当前状态</p><p id="status" role="status">准备中</p></div>
-      <p class="key-hint"><kbd>OK</kbd> / Enter 读取一帧</p>
-      <p class="note">每次读取后自动关闭相机会话。<br>画面保留至下一次读取。</p>
+    <section class="control-panel" aria-label="操作与提示" data-r4-en-label="Controls and help">
+      <header><p class="eyebrow">CAMERA</p><h1 data-r4-en="Camera snapshot">相机单帧预览</h1><p class="lede" data-r4-en="Press OK to take a snapshot.">按下 OK，查看此刻的画面。</p></header>
+      <button id="read" type="button" data-r4-en="Read one frame">读取一帧</button>
+      <button id="language" type="button" lang="en">English</button>
+      <p id="language-status" role="status" hidden></p>
+      <p class="language-hint" data-r4-en="↑ Language · ↓ Back">↑ 语言 · ↓ 返回</p>
+      <div class="readout"><p class="label" data-r4-en="Status">当前状态</p><p id="status" role="status" data-r4-en="Preparing">准备中</p></div>
+      <p class="key-hint"><kbd>OK</kbd><span data-r4-en=" / Enter: Read one frame"> / Enter 读取一帧</span></p>
+      <p class="note"><span data-r4-en="The camera session closes after each read.">每次读取后自动关闭相机会话。</span><br><span data-r4-en="The frame stays visible until the next read.">画面保留至下一次读取。</span></p>
     </section>
   </main>
   <script src="./sdk.js"></script>
   <script src="./app-lifecycle.js"></script>
+  <script src="./app-i18n.js"></script>
   <script src="./preview.js"></script>
   <script src="./app.js"></script>
 </body>

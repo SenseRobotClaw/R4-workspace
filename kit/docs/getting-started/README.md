@@ -4,6 +4,8 @@
 
 先完成[主机准备](../../../.agents/skills/setup/SKILL.md)。
 
+使用 `./r4 --lang en 命令` 或设置 `R4_LANG=en` 可切换 CLI 输出语言。创建时可单独在 `app init` 或 `create` 后指定 `--lang en`，选择生成文档和已支持双语界面的初始语言。设备显示名通过 `--name` 设置。
+
 ## 按用户目标选起点
 
 创建前先查[示例索引](../../examples/README.md)。选最接近主流程的一个示例。组合需求先搭主流程，再参考相关能力卡。

@@ -11,12 +11,18 @@ uv python install 3.12
 uv sync --project kit --locked
 ```
 
+## Choose a language
+
+Use `./r4 --lang en COMMAND` for English CLI output. Set `R4_LANG=en` to make it the default in your shell. Use `./r4 app init ... --lang en` when you only want English project docs and the initial UI language in localized templates and examples. The App can change its language after launch. The device display name comes from `--name`.
+
+The JavaScript and TypeScript templates include an offline language switch. The examples use the same convention. In falling blocks, pause the game to change language. In board games and picture spelling, change language from the selection screen. The speech sample still plays Chinese, and device diagnostics can appear in their original language.
+
 ## Preview a Pomodoro timer
 
 Use a new App directory. Run:
 
 ```sh
-./r4 app init apps/pomodoro --template js --example pomodoro --name "Pomodoro"
+./r4 --lang en app init apps/pomodoro --template js --example pomodoro --name "Pomodoro"
 ./r4 dev apps/pomodoro
 ```
 
@@ -44,7 +50,7 @@ The test command checks the staged files and runs host tests. The package comman
 Create an App from the blank TypeScript template. Start in the workspace root.
 
 ```sh
-./r4 app init apps/my-typescript-app --template ts-vite
+./r4 --lang en app init apps/my-typescript-app --template ts-vite
 cd apps/my-typescript-app
 npm ci
 npm run build

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "pomodoro",
   "name": "番茄钟",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {

@@ -105,6 +105,8 @@ class DocumentationLinksTest(unittest.TestCase):
             links = re.findall(r'href="([^"]+)"', html)
             self.assertIn(other, links)
             for link in links:
+                if urlsplit(link).scheme:
+                    continue
                 self.assertTrue((ROOT / link).is_file(), f"{page} -> {link}")
 
     def test_task_skill_index_matches_inventory(self):

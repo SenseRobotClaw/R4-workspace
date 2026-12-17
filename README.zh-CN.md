@@ -1,6 +1,6 @@
 # R4 Workspace
 
-[English](README.md) · 简体中文
+[English](README.md) · 简体中文 · [R4 产品官网](https://robot.sensetime.com/r4/)
 
 **R4 是元萝卜多合一下棋机器人。** R4 Workspace 是面向第三方开发者的 R4 应用开发工作区。 获取本仓库后，即可使用 `kit/` 中的 SDK、示例、开发工具和 Agent 指引。新应用放在 `apps/`，每个应用独立管理 Git。
 
