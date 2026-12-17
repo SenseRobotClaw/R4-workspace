@@ -7,6 +7,7 @@ import subprocess
 from tempfile import NamedTemporaryFile
 
 from run_log import directory, label, log_directory, stamp
+from cli_locale import tr
 
 
 MAX_LOG_BYTES = 1024 * 1024
@@ -40,7 +41,7 @@ def show_recent(workspace):
     candidates = [path for path in folder.glob("*.jsonl")
                   if LOG_FILE.fullmatch(path.name) and path.is_file() and not path.is_symlink()]
     if not candidates:
-        print("暂无运行或部署日志。先运行 ./r4 dev、mock、simulate 或 deploy。")
+        print(tr("暂无运行或部署日志。先运行 ./r4 dev、mock、simulate 或 deploy。", 'No run or deployment logs yet. Run ./r4 dev, mock, simulate, or deploy first.'))
         return
     path = max(candidates)
     print(path.read_text(encoding="utf-8"), end="")
@@ -49,10 +50,10 @@ def show_recent(workspace):
 def device_command(args):
     if args.serial is not None:
         if not ADB_SERIAL.fullmatch(args.serial):
-            raise ValueError("ADB serial 格式无效")
+            raise ValueError(tr("ADB serial 格式无效", 'Invalid ADB serial format'))
         return ["adb", "-s", args.serial, "shell"]
     if not SSH_TARGET.fullmatch(args.target):
-        raise ValueError("SSH 目标须为 user@host")
+        raise ValueError(tr("SSH 目标须为 user@host", 'The SSH target must use user@host'))
     return ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", args.target]
 
 
@@ -147,15 +148,15 @@ def export_device(args, workspace):
 
 def add_arguments(parser):
     device = parser.add_mutually_exclusive_group()
-    device.add_argument("--serial", help="显式指定 ADB serial")
-    device.add_argument("--target", help="显式指定 SSH 用户与主机")
-    parser.add_argument("--session", help="设备会话 ID，默认读 Runtime 当前或最后会话")
+    device.add_argument("--serial", help=tr("显式指定 ADB serial", 'ADB device serial'))
+    device.add_argument("--target", help=tr("显式指定 SSH 用户与主机", 'SSH user and host'))
+    parser.add_argument("--session", help=tr("设备会话 ID，默认读 Runtime 当前或最后会话", 'Device session ID. Defaults to the current or last Runtime session.'))
 
 
 def run(args, workspace):
     if args.serial is not None or args.target is not None:
         export_device(args, workspace)
     elif args.session is not None:
-        raise ValueError("--session 仅用于指定设备")
+        raise ValueError(tr("--session 仅用于指定设备", '--session requires a device target'))
     else:
         show_recent(workspace)

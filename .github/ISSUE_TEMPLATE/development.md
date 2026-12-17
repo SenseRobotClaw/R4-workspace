@@ -1,12 +1,12 @@
 ---
-name: 开发问题
-about: 报告 R4 工作区的问题或改进需求
+name: Development issue / 开发问题
+about: Report an R4 Workspace issue or request an improvement / 报告问题或提出改进需求
 ---
 
-## 目标或现象
+## Goal or problem / 目标或现象
 
-## App 与运行模式
+## App and execution mode / App 与运行模式
 
-## 复现步骤、预期和实际结果
+## Steps, expected result, and actual result / 复现步骤、预期和实际结果
 
-## 第一条错误及脱敏证据
+## First error and redacted evidence / 第一条错误及脱敏证据

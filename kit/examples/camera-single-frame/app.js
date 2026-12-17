@@ -2,6 +2,8 @@
 (function () {
   'use strict';
 
+  var i18n = window.R4I18n;
+  var t = i18n.text;
   var lifecycle = AppLifecycle.page();
   var fixture = new URLSearchParams(location.search).get('fixture');
   var pc = fixture === 'frame' || fixture === 'unavailable';
@@ -57,22 +59,22 @@
     if ((!pc && (!/^https?:$/.test(uri.protocol) || uri.origin !== location.origin ||
         uri.username || uri.password || /[\x00-\x20\x7f]/.test(resource.uri))) ||
         (pc && !/^data:image\/jpeg;base64,/.test(resource.uri))) {
-      throw new Error('预览资源地址无效');
+      throw new Error(t('预览资源地址无效', 'Invalid preview URL'));
     }
     return new Promise(function (resolve, reject) {
       var image = new Image();
-      var timer = window.setTimeout(function () { reject(new Error('图片解码超时')); }, 3000);
+      var timer = window.setTimeout(function () { reject(new Error(t('图片解码超时', 'Image decode timed out'))); }, 3000);
       image.onload = function () {
         window.clearTimeout(timer);
         if (image.naturalWidth === resource.width && image.naturalHeight === resource.height) {
           resolve(uri.href);
         } else {
-          reject(new Error('图像尺寸不符'));
+          reject(new Error(t('图像尺寸不符', 'Image dimensions do not match')));
         }
       };
       image.onerror = function () {
         window.clearTimeout(timer);
-        reject(new Error('图片解码失败'));
+        reject(new Error(t('图片解码失败', 'Image decode failed')));
       };
       image.src = uri.href;
     });
@@ -82,7 +84,7 @@
     generation += 1;
     frame.hidden = true;
     frame.removeAttribute('src');
-    if (!blocked) status.textContent = '已暂停，返回页面后可重新读取';
+    if (!blocked) i18n.set(status, '已暂停，返回页面后可重新读取', 'Paused. Return to the App to read another frame.');
   }
 
   async function capture() {
@@ -91,7 +93,7 @@
     button.disabled = true;
     frame.hidden = true;
     frame.removeAttribute('src');
-    status.textContent = '正在读取…';
+    i18n.set(status, '正在读取…', 'Reading…');
     var request = generation;
     var active = function () {
       return request === generation && !document.hidden && !lifecycle.isDisposed();
@@ -104,17 +106,19 @@
       if (!active()) return;
       frame.src = uri;
       frame.hidden = false;
-      status.textContent = pc ? 'PC 测试图已显示，会话已关闭' : '预览帧已显示，会话已关闭';
+      if (pc) i18n.set(status, 'PC 测试图已显示，会话已关闭', 'PC fixture displayed. Session closed.');
+      else i18n.set(status, '预览帧已显示，会话已关闭', 'Frame displayed. Session closed.');
     } catch (failure) {
       var code = failure && failure.code;
       blocked = code === 'CLOSE_UNKNOWN' || code === 'OPEN_UNKNOWN';
-      if (blocked) status.textContent = '会话状态未确认，请退出应用后检查相机占用';
+      if (blocked) i18n.set(status, '会话状态未确认，请退出应用后检查相机占用', 'Camera session state is unknown. Exit the App and check camera use.');
       else if (active()) {
-        status.textContent = {
-          UNAVAILABLE: '相机预览能力不可用',
-          BUSY: '相机已被占用',
-          TIMEOUT: '本次未读到预览帧'
-        }[code] || '读取失败，请检查连接或帧数据';
+        var message = {
+          UNAVAILABLE: ['相机预览能力不可用', 'Camera preview is unavailable'],
+          BUSY: ['相机已被占用', 'Camera is in use'],
+          TIMEOUT: ['本次未读到预览帧', 'No frame arrived']
+        }[code] || ['读取失败，请检查连接或帧数据', 'Read failed. Check the connection or frame data.'];
+        i18n.set(status, message[0], message[1]);
       }
     } finally {
       pending = false;
@@ -127,17 +131,23 @@
     connection = pc ? Promise.resolve(fixtureSdk()) : AppLifecycle.connect({
       lifecycle: lifecycle, onKey: onKey
     });
+    if (!pc) void connection.then(i18n.bindDevice, function () {});
     connection.catch(function () {
       connection = null;
-      if (!pending && !lifecycle.isDisposed()) status.textContent = '未连接 Runtime，请检查连接';
+      if (!pending && !lifecycle.isDisposed()) i18n.set(status, '未连接 Runtime，请检查连接', 'Runtime disconnected. Check the connection.');
     });
   }
 
   function onKey(key) {
+    if (i18n.handleKey(key, button)) return;
     if (key === 'Enter') capture();
   }
 
+  i18n.mount();
   button.addEventListener('click', capture);
+  lifecycle.listen(document, 'keydown', function (event) {
+    if (event.key !== 'Enter' && i18n.handleKey(event.key === 'Escape' ? 'Back' : event.key, button)) event.preventDefault();
+  });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) invalidate();
   });
@@ -145,7 +155,8 @@
     if (state === 'background') invalidate();
   });
   lifecycle.onDispose(invalidate);
-  status.textContent = pc ? 'PC 测试模式' : '按 OK 或点击读取一帧';
+  if (pc) i18n.set(status, 'PC 测试模式', 'PC fixture mode');
+  else i18n.set(status, '按 OK 或点击读取一帧', 'Press OK or select Read one frame.');
   button.focus();
   connect();
 }());

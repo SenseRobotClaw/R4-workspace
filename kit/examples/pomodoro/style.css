@@ -205,3 +205,22 @@ button:disabled { opacity: .55; }
   #presets button { min-height: 48px; padding: 8px 2px; font-size: 18px; }
   .key-hint { padding: 10px 16px; font-size: 20px; }
 }
+
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+#language {
+  min-height: 48px;
+  margin: 4px 0 4px 4px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-strong);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+}
+html[lang="en"] .controls button { white-space: normal; font-size: 28px; }
+html[lang="en"] #presets button { font-size: 20px; }
+@media (max-width: 1000px), (max-height: 540px) {
+  html[lang="en"] .controls button { font-size: 20px; }
+  html[lang="en"] #presets button { font-size: 16px; }
+}

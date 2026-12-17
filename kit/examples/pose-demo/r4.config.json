@@ -10,12 +10,14 @@
     "squat.js",
     "app.js",
     "sdk.js",
-    "app-lifecycle.js"
+    "app-lifecycle.js",
+    "app-i18n.js"
   ],
   "lifecycle": "explicit",
   "runtimeMinimum": "0.3.0-r127",
   "plugins": {
     "mcu-control": "0.3.0-r37",
-    "vision-observe": "0.3.0-r194"
+    "vision-observe": "0.3.0-r194",
+    "app-storage": "0.3.0-r7"
   }
 }

@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  const i18n = window.R4I18n;
+  const t = i18n.text;
   const config = VisionSampleConfig;
   const page = AppLifecycle.page();
   const status = document.getElementById('status');
@@ -44,7 +46,7 @@
   function connect() {
     if (connection) return connection;
     connection = AppLifecycle.connect({lifecycle: page, onKey: key});
-    connection.catch(() => {connection = null;});
+    void connection.then(i18n.bindDevice, () => {connection = null;});
     return connection;
   }
 
@@ -60,25 +62,25 @@
     button.disabled = true;
     clear();
     status.dataset.state = 'running';
-    status.textContent = '正在读取一帧…';
+    i18n.set(status, '正在读取一帧…', 'Reading a frame…');
     const generation = page.generation();
     const guard = () => {
-      if (!page.isCurrent(generation) || document.hidden) throw new Error('页面已离开前台');
+      if (!page.isCurrent(generation) || document.hidden) throw new Error(t('页面已离开前台', 'The page left the foreground'));
     };
     try {
       const result = device ? await readDevice(guard) : fixture();
       guard();
-      if (result.id !== result.previewId) throw new Error('标注图与观察身份不一致');
+      if (result.id !== result.previewId) throw new Error(t('标注图与观察身份不一致', 'The annotation and observation IDs do not match'));
       await new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error('标注图加载超时')), 3000);
+        const timer = setTimeout(() => reject(new Error(t('标注图加载超时', 'Annotation load timed out'))), 3000);
         image.onload = () => {
           clearTimeout(timer);
           if (image.naturalWidth === result.width && image.naturalHeight === result.height) resolve();
-          else reject(new Error('标注图尺寸与观察不一致'));
+          else reject(new Error(t('标注图尺寸与观察不一致', 'Annotation and observation dimensions do not match')));
         };
         image.onerror = () => {
           clearTimeout(timer);
-          reject(new Error('标注图解码失败'));
+          reject(new Error(t('标注图解码失败', 'Could not decode the annotation')));
         };
         image.src = result.uri;
       });
@@ -90,11 +92,12 @@
       });
       image.hidden = false;
       status.dataset.state = result.labels.length ? 'success' : 'empty';
-      status.textContent = result.labels.length ? '同一观察已显示' : config.emptyText;
+      if (result.labels.length) i18n.set(status, '同一观察已显示', 'Observation displayed');
+      else i18n.set(status, config.emptyText, 'No objects detected');
     } catch (error) {
       clear();
       status.dataset.state = 'error';
-      status.textContent = error.message || '观察失败';
+      i18n.set(status, error.message || '观察失败', error.message || 'Observation failed');
     } finally {
       busy = false;
       button.disabled = false;
@@ -103,12 +106,18 @@
   }
 
   function key(name) {
+    if (i18n.handleKey(name, button)) return true;
     if (name === 'Enter') {run(); return true;}
     return false;
   }
 
-  document.getElementById('mode').textContent = device ? '机器人视觉' : 'PC 测试数据';
+  i18n.mount();
+  i18n.set(document.getElementById('mode'), device ? '机器人视觉' : 'PC 测试数据',
+    device ? 'Robot vision' : 'PC fixture');
+  page.listen(document, 'keydown', event => {
+    if (event.key !== 'Enter' && i18n.handleKey(event.key === 'Escape' ? 'Back' : event.key, button)) event.preventDefault();
+  });
   page.listen(button, 'click', run);
   button.focus();
-  if (device) connect().catch(error => {status.textContent = error.message || '设备连接失败';});
+  if (device) connect().catch(error => {i18n.set(status, error.message || '设备连接失败', error.message || 'Device connection failed');});
 }());

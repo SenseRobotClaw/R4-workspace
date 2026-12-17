@@ -71,6 +71,10 @@
     "images/words/swim.v.exercise.svg",
     "images/words/water.n.drink.svg",
     "licenses/source-notices.json",
-    "sdk.js"
-  ]
+    "sdk.js",
+    "app-i18n.js"
+  ],
+  "plugins": {
+    "app-storage": "0.3.0-r7"
+  }
 }

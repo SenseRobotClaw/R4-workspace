@@ -1,3 +1,4 @@
+import { t, lessonTitle } from '../app/localization';
 /** 主题学习与实体练习页面。共用图卡和设备端口，串行处理音频与棋盘观察。 */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { PictureLessonSession, type LessonState, type PictureLesson, type PictureLessonWord } from '../domain/picture/lesson';
@@ -78,8 +79,8 @@ export function PictureLessonScreen({ lesson, usable, observe, play, onBack, onR
       if (!active || exiting.current || session.snapshot() !== before) return;
       const valid = result?.kind === 'available' && session.observe(result.value);
       const handPresent = result?.kind === 'available' ? result.value.handPresent : result?.code === 'HAND_PRESENT';
-      const notice = valid ? '' : handPresent ? '请把手移开，让机器人看清字块'
-        : result?.kind === 'available' ? '暂时没看清字块，请摆正后稍等' : '暂时看不到棋盘，正在重试';
+      const notice = valid ? '' : handPresent ? t('请把手移开，让机器人看清字块', 'Move your hands away so the robot can see the letters.')
+        : result?.kind === 'available' ? t('暂时没看清字块，请摆正后稍等', 'The letters are unclear. Straighten them and wait.') : t('暂时看不到棋盘，正在重试', 'The board is out of view. Retrying.');
       if (!valid && result?.kind === 'available')
         reportVisionIssue(result.value.observationId, handPresent ? 'hand-present' : 'lesson-observation-rejected', notice);
       setBoardNotice(notice);
@@ -89,7 +90,7 @@ export function PictureLessonScreen({ lesson, usable, observe, play, onBack, onR
         try {
           await onAnswer(lesson.words[before.index], before.stage, usedHint);
         } catch {
-          if (active) setSaveNotice('有进度未能保存，相关词条可能仍待复习');
+          if (active) setSaveNotice(t('有进度未能保存，相关词条可能仍待复习', 'Some progress could not be saved. These words may still be due for review.'));
         }
       }
       return valid || handPresent ? boardPollDelayMs : idleDelayMs;
@@ -102,9 +103,9 @@ export function PictureLessonScreen({ lesson, usable, observe, play, onBack, onR
         const result = uri ? await play(uri).catch(() => null) : null;
         if (result?.kind === 'outcome-unknown') {
           speech.clips.length = 0;
-          speech.notice = `播放结果未确认：${result.reason}`;
+          speech.notice = t('播放结果未确认：', 'Playback result unknown: ') + result.reason;
         } else if (result?.kind !== 'available' || !result.value.completed) {
-          speech.notice = result?.kind === 'unavailable' ? `无法播放：${result.reason}` : '暂时无法完整播放读音';
+          speech.notice = result?.kind === 'unavailable' ? t('无法播放：', 'Playback unavailable: ') + result.reason : t('暂时无法完整播放读音', 'The pronunciation could not be played in full.');
         }
       }
       if (current()) {
@@ -157,65 +158,65 @@ export function PictureLessonScreen({ lesson, usable, observe, play, onBack, onR
     if (usable && !exiting.current && pending.current?.card !== target) pending.current = lessonSpeech(target);
   };
 
-  return <main ref={root} class="shell robot-game lesson-shell" aria-label="主题看图拼词">
-    <header class="robot-game-header"><h1>{lesson.title}</h1></header>
+  return <main ref={root} class="shell robot-game lesson-shell" aria-label={t('主题看图拼词', 'Picture spelling lesson')}>
+    <header class="robot-game-header"><h1>{lessonTitle(lesson)}</h1></header>
     <div class="spelling-workspace lesson-workspace">
-      <section class="spelling-board-column lesson-card" aria-label="图片和字母">
+      <section class="spelling-board-column lesson-card" aria-label={t('图片和字母', 'Picture and letters')}>
         {phase === 'complete' ? <>
-          <h2>{stage === 'learning' ? '学习完成' : '本关完成'}</h2>
+          <h2>{stage === 'learning' ? t('学习完成', 'Learning complete') : t('本关完成', 'Lesson complete')}</h2>
           <ul class="lesson-results">{state.solved.map(card => <li key={card.word}>
-            <PictureCard target={card} /><span>{card.meaning}</span><strong>{card.word}</strong>
+            <PictureCard target={card} /><span lang="zh-CN">{card.meaning}</span><strong>{card.word}</strong>
           </li>)}</ul>
         </> : <>
           <PictureCard target={target} />
-          <strong class="lesson-meaning">{target.meaning}</strong>
+          <strong class="lesson-meaning" lang="zh-CN">{target.meaning}</strong>
           {stage === 'learning' && <strong class="lesson-spelling">{target.word}</strong>}
           <LessonBoxes target={target.word} word={state.word} hint={hint} />
         </>}
       </section>
-      <aside class="word-learning-card lesson-sidebar" aria-label="进度、积分与操作">
-        <h2>{stage === 'learning' ? '学习' : '练习'}</h2>
+      <aside class="word-learning-card lesson-sidebar" aria-label={t('进度、积分与操作', 'Progress, score, and controls')}>
+        <h2>{stage === 'learning' ? t('学习', 'Learn') : t('练习', 'Practice')}</h2>
         <div class="picture-score">
-          <p><strong>{solvedCount}/{lesson.words.length}</strong><span>已拼对</span></p>
-          <p><strong>{score}</strong><span>本阶段积分</span></p>
+          <p><strong>{solvedCount}/{lesson.words.length}</strong><span>{t('已拼对', 'Solved')}</span></p>
+          <p><strong>{score}</strong><span>{t('本阶段积分', 'Stage score')}</span></p>
         </div>
         <div class="picture-hint">
           {phase !== 'complete' && <p class="lesson-instruction" role="status">{phase === 'feedback'
-            ? <><PictureSuccessIcon className="lesson-thumb" label="赞" /> 拼对了！</>
-            : state.word.length > target.word.length ? '拿掉多余的字母' : '在拼词区从左往右摆字母'}</p>}
-          {phase === 'spelling' && hint && <p>首字母是 {target.word[0]}</p>}
-          {!!state.missing.length && <p role="status">还需要 {state.missing.join('、')}</p>}
+            ? <><PictureSuccessIcon className="lesson-thumb" label={t('赞', 'Well done')} /> {t('拼对了！', 'Correct!')}</>
+            : state.word.length > target.word.length ? t('拿掉多余的字母', 'Remove the extra letters.') : t('在拼词区从左往右摆字母', 'Place letters from left to right in the spelling area.')}</p>}
+          {phase === 'spelling' && hint && <p>{t('首字母是 ', 'First letter: ')}{target.word[0]}</p>}
+          {!!state.missing.length && <p role="status">{t('还需要 ', 'You need ')}{state.missing.map(item => t(item, item.replace(' 块 ', ' × '))).join(t('、', ', '))}</p>}
           {(boardNotice || audioNotice || !usable) && <p role="status" class="lesson-notice">
-            {!usable ? '应用已暂停' : boardNotice || audioNotice}
+            {!usable ? t('应用已暂停', 'App paused') : boardNotice || audioNotice}
           </p>}
           {saveNotice && <p role="status" class="lesson-notice">{saveNotice}</p>}
         </div>
-        <nav class="robot-game-actions lesson-actions" aria-label="主题关操作">
-          {phase === 'spelling' && <button data-lesson-focus disabled={!usable || leaving} onClick={repeat}>重听</button>}
+        <nav class="robot-game-actions lesson-actions" aria-label={t('主题关操作', 'Lesson controls')}>
+          {phase === 'spelling' && <button data-lesson-focus disabled={!usable || leaving} onClick={repeat}>{t('重听', 'Listen again')}</button>}
           {phase === 'spelling' && stage !== 'learning' &&
             <button disabled={!usable || leaving || hint} onClick={() => {
               if (!exiting.current) { hinted.current = true; setHint(true); }
-            }}>提示</button>}
+            }}>{t('提示', 'Hint')}</button>}
           {phase === 'complete' && (stage === 'learning'
-            ? <button data-lesson-focus disabled={!usable || leaving} onClick={startPractice}>开始练习</button>
-            : stage === 'practice' && <button data-lesson-focus disabled={!usable || leaving} onClick={() => void leave(onRestart)}>再学一次</button>)}
+            ? <button data-lesson-focus disabled={!usable || leaving} onClick={startPractice}>{t('开始练习', 'Start practice')}</button>
+            : stage === 'practice' && <button data-lesson-focus disabled={!usable || leaving} onClick={() => void leave(onRestart)}>{t('再学一次', 'Learn again')}</button>)}
           <button data-picture-exit hidden={phase === 'feedback'} disabled={!usable || leaving}
-            onClick={() => void leave(onBack)}>{leaving ? '正在退出…' : '退出本关'}</button>
+            onClick={() => void leave(onBack)}>{leaving ? t('正在退出…', 'Exiting…') : t('退出本关', 'Exit lesson')}</button>
         </nav>
       </aside>
     </div>
-    <footer class="fixed-hint" role="status">{leaving ? '正在等待本次识别或播放结束…' : !usable ? '正在连接或应用已暂停' : phase === 'complete' ? '本阶段完成 · 方向键选择 · OK 确认' : phase === 'feedback' ? '拼对了！请听拼读，稍后进入下一词' : boardNotice || audioNotice || '从左往右摆字母，移开手后自动判断 · 方向键选择 · OK 确认 · 返回键退出'}</footer>
+    <footer class="fixed-hint" role="status">{leaving ? t('正在等待本次识别或播放结束…', 'Waiting for recognition or playback to finish…') : !usable ? t('正在连接或应用已暂停', 'Connecting or paused') : phase === 'complete' ? t('本阶段完成 · 方向键选择 · OK 确认', 'Stage complete · Arrows: Select · OK: Confirm') : phase === 'feedback' ? t('拼对了！请听拼读，稍后进入下一词', 'Correct! Listen to the spelling before the next word.') : boardNotice || audioNotice || t('从左往右摆字母，移开手后自动判断 · 方向键选择 · OK 确认 · 返回键退出', 'Place letters left to right, then move your hands away · Arrows: Select · OK: Confirm · Back: Exit')}</footer>
   </main>;
 }
 
 /** WORD ZONE 已排序序列按索引填框，空框和提示不作为识别结果。 */
 function LessonBoxes({ target, word, hint }: { target: string; word: string; hint: boolean }) {
-  return <div class="lesson-boxes" aria-label={`${target.length} 个字母框`}>
+  return <div class="lesson-boxes" aria-label={t(`${target.length} 个字母框`, `${target.length} letter slots`)}>
     {[...target].map((expected, index) => {
       const letter = word[index];
       const status = !letter ? 'empty' : letter === expected ? 'correct' : 'incorrect';
       return <span key={index} class={`lesson-box ${status}`}
-        aria-label={`第 ${index + 1} 格 ${letter ? `${letter} ${status === 'correct' ? '正确' : '请更换'}` : '空'}`}>
+        aria-label={`${t(`第 ${index + 1} 格`, `Slot ${index + 1}`)} ${letter ? `${letter} ${status === 'correct' ? t('正确', 'correct') : t('请更换', 'replace it')}` : t('空', 'empty')}`}>
         {letter || (hint && index === 0 ? <i>{expected}</i> : '')}
         {letter && <small aria-hidden="true">{status === 'correct' ? '✓' : '×'}</small>}
       </span>;

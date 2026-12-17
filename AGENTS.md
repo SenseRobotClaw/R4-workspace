@@ -1,6 +1,6 @@
 # R4 工作区 Agent 指南
 
-先读 [README](README.md)。套件在 [kit/](kit/README.md)。从工作区根目录运行 `./r4`。
+先读 [工作区说明](README.zh-CN.md)。套件在 [kit/](kit/README.md)。从工作区根目录运行 `./r4`。
 
 | 任务 | Skill |
 | --- | --- |

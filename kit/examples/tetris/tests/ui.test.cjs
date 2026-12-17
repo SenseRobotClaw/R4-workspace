@@ -8,15 +8,17 @@ test('footer tracks gameplay and background pause without changing the game cont
   const elements = new Map();
   function element() { return {textContent:'',dataset:{},width:200,height:400,focus() {},
     getContext:() => ({clearRect() {},fillRect() {}})}; }
-  const document = {getElementById(id) {
+  const document = {querySelector: () => element(), getElementById(id) {
     if (!elements.has(id)) elements.set(id,element()); return elements.get(id);
   }};
   let game, transition, key;
   class CapturedGame extends Game { constructor(...args) { super(...args); game=this; } }
   const page = {listen:(target,event,fn) => {target[event]=fn;}, interval() {},
     onTransition:fn => {transition=fn;}};
+  const i18n = {text: zh => zh, mount: options => options.onChange(),
+    handleKey: () => false, bindDevice: async () => {}};
   vm.runInNewContext(fs.readFileSync(require.resolve('../app.js'),'utf8'), {
-    TetrisGame:CapturedGame,document,window:{qt:{webChannelTransport:{}}},
+    TetrisGame:CapturedGame,document,window:{R4I18n:i18n,qt:{webChannelTransport:{}}},
     AppLifecycle:{page:() => page,connect:options => {key=options.onKey;return Promise.resolve({});}}
   });
   const hint=document.getElementById('key-hint'), button=document.getElementById('run');

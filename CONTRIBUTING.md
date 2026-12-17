@@ -1,5 +1,7 @@
 # 为 R4 Workspace 贡献改动
 
+简体中文 · [English](CONTRIBUTING.en.md)
+
 从工作区根目录阅读 [AGENTS.md](AGENTS.md)，再进入[开发文档](kit/docs/README.md)。应用有独立的 Git 仓库。工作区改动应使用套件示例或临时 App 验证。
 
 1. 在 issue 写清目标、首条失败、复现命令及运行模式。日志只保留相关且脱敏的片段。

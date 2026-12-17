@@ -16,6 +16,7 @@ from zipfile import BadZipFile
 from platform_release import fetch_release, json_object, require, safe_directory, sha256, token, verify_release
 from run_log import RunLog, label
 from platform_tar import local_release
+from cli_locale import tr
 
 
 KIT = Path(__file__).resolve().parents[1]
@@ -236,37 +237,37 @@ def sync_platform(args, profile, release, device, packages, state_dir):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=tr(__doc__, 'Inspect the platform or deploy an App through an approved adapter.'))
     parser.add_argument("--workspace", required=True, type=lambda p: Path(p).resolve())
     parser.add_argument("--target", required=True)
     parser.add_argument("--adapter", required=True, type=lambda p: Path(p).resolve())
     parser.add_argument("--app", type=lambda p: Path(p).resolve())
     parser.add_argument("--sha256")
-    parser.add_argument("--platform-only", action="store_true", help="只检查或更新机器人平台")
-    parser.add_argument("--keep-in-launcher", action="store_true", help="安装后验证 Launcher 持久登记")
+    parser.add_argument("--platform-only", action="store_true", help=tr("只检查或更新机器人平台", 'Only inspect or update the robot platform'))
+    parser.add_argument("--keep-in-launcher", action="store_true", help=tr("安装后验证 Launcher 持久登记", 'Verify persistent Launcher registration after installation'))
     parser.add_argument("--compat", type=Path, default=KIT / "platform-compat.json")
-    parser.add_argument("--bundle", type=Path, help="从本地读取旧版签名 ZIP；tar.gz 使用 --release")
-    parser.add_argument("--release", help="从 packages/releases 选择本地 tar.gz 发行版本")
-    parser.add_argument("--trust", type=Path, help="维护者交付的 allowed_signers，默认 kit/signing/allowed_signers")
-    parser.add_argument("--maintenance", action="store_true", help="显式授权的单次平台维护，允许未认证来源；计划绑定实际组件")
-    parser.add_argument("--allow-downgrade", action="store_true", help="与 --maintenance 一起确认组件降级；仍验证签名及依赖")
-    parser.add_argument("--refresh", action="store_true", help="跳过当日平台检查缓存")
-    parser.add_argument("--apply", action="store_true", help="执行已授权的 App 部署")
-    parser.add_argument("--approve-update", help="用户确认的平台更新计划标识")
+    parser.add_argument("--bundle", type=Path, help=tr("从本地读取旧版签名 ZIP；tar.gz 使用 --release", 'Read a legacy local signed ZIP. Use --release for tar.gz.'))
+    parser.add_argument("--release", help=tr("从 packages/releases 选择本地 tar.gz 发行版本", 'Select a local tar.gz release from packages/releases'))
+    parser.add_argument("--trust", type=Path, help=tr("维护者交付的 allowed_signers，默认 kit/signing/allowed_signers", 'Maintainer-supplied allowed_signers. Defaults to kit/signing/allowed_signers.'))
+    parser.add_argument("--maintenance", action="store_true", help=tr("显式授权的单次平台维护，允许未认证来源；计划绑定实际组件", 'Explicitly authorized maintenance for this run. The plan binds the actual components.'))
+    parser.add_argument("--allow-downgrade", action="store_true", help=tr("与 --maintenance 一起确认组件降级；仍验证签名及依赖", 'Authorize component downgrades with --maintenance. Signatures and dependencies are still verified.'))
+    parser.add_argument("--refresh", action="store_true", help=tr("跳过当日平台检查缓存", 'Refresh the cached platform check'))
+    parser.add_argument("--apply", action="store_true", help=tr("执行已授权的 App 部署", 'Apply the authorized App deployment'))
+    parser.add_argument("--approve-update", help=tr("用户确认的平台更新计划标识", 'Identifier of the platform update plan approved by the user'))
     args = parser.parse_args()
     if args.maintenance and (not args.platform_only or not args.release):
-        parser.error("--maintenance 仅支持 --platform-only 和本地 --release")
+        parser.error(tr("--maintenance 仅支持 --platform-only 和本地 --release", "--maintenance requires --platform-only and a local --release"))
     if args.allow_downgrade and not args.maintenance:
-        parser.error("--allow-downgrade 需要 --maintenance")
+        parser.error(tr("--allow-downgrade 需要 --maintenance", "--allow-downgrade requires --maintenance"))
     if args.release and args.bundle:
-        parser.error("--release 与 --bundle 不能同时指定")
+        parser.error(tr("--release 与 --bundle 不能同时指定", "Choose either --release or --bundle"))
     if args.trust and not args.release:
-        parser.error("--trust 仅用于本地 --release")
+        parser.error(tr("--trust 仅用于本地 --release", "--trust requires a local --release"))
     if args.platform_only:
         if args.app is not None or args.sha256 is not None or args.keep_in_launcher:
-            parser.error("平台操作不接受 App 或 Launcher 参数")
+            parser.error(tr("平台操作不接受 App 或 Launcher 参数", "Platform operations do not accept App or Launcher options"))
     elif args.app is None or not args.sha256:
-        parser.error("App 部署需要 --app 和 --sha256")
+        parser.error(tr("App 部署需要 --app 和 --sha256", "App deployment requires --app and --sha256"))
     try:
         operation = "platform" if args.platform_only else "deploy"
         with ExitStack() as stack:

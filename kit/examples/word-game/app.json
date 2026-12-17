@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "word-game",
   "name": "看图拼词",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minRuntimeVersion": "0.3.0",
   "entry": "index.html",
   "display": {
@@ -15,7 +15,9 @@
     "input.keys",
     "audio.play",
     "vision.observe",
-    "audio.read"
+    "audio.read",
+    "storage.read",
+    "storage.write"
   ],
   "network": {
     "mode": "deny"

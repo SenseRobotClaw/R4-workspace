@@ -5,6 +5,8 @@
 }(this, function (G) {
   'use strict';
   function create(options) {
+    const t = options.translate || ((zh) => zh);
+    const classifierName = options.classifierName || ((id) => G.classifierNames[id]);
     const view = options.view;
     const schedule = options.schedule || setTimeout;
     const cancel = options.cancel || clearTimeout;
@@ -26,19 +28,20 @@
     function stop() { state.continuous = false; if (timer !== null) cancel(timer); timer = null; render(); }
     function fail(error, message) {
       stop(); state.ready = false;
-      view.status((message || '请求失败') + '：' + (error.code ? error.code + ' · ' : '') + error.message + (sdk ? '。请检查设备后按开始重新检查能力。' : '。请重新打开页面连接设备。'), true);
+      view.status((message || t('请求失败', 'Request failed')) + t('：', ': ') + (error.code ? error.code + ' · ' : '') + error.message + (sdk ? t('。请检查设备后按开始重新检查能力。', '. Check the device, then select Start to check capabilities.') : t('。请重新打开页面连接设备。', '. Reopen the App to connect.')), true);
     }
     async function refresh() {
       if (!sdk || state.busy || !state.active) return;
       stop(); state.busy = true; state.ready = false; state.demo = false;
       const current = ++epoch;
-      view.clear(); view.status('正在检查设备能力…'); render();
+      view.clear(); view.status(t('正在检查设备能力…', 'Checking device capabilities…')); render();
       try {
         const catalog = await sdk.device.getCapabilities();
+        if (options.bindLanguage) void options.bindLanguage(sdk, catalog);
         if (current !== epoch || !state.active) return;
         const caps = G.capabilities(catalog);
         state.ready = true; state.visualization = caps.visualization;
-        if (options.rawPreview && !caps.inputPreview) throw new Error('设备未提供同帧无标注预览，请升级视觉插件');
+        if (options.rawPreview && !caps.inputPreview) throw new Error(t('设备未提供同帧无标注预览，请升级视觉插件', 'Same-frame preview without annotations is unavailable. Update the vision plugin.'));
         state.inputPreview = !!options.rawPreview && caps.inputPreview; state.previewMaxDimension = caps.scaledPreview ? 720 : 0;
         state.face = caps.face; state.board = caps.board; state.releaseCamera = caps.releaseCamera;
         state.classifiers = caps.classifiers; state.classifierEcho = caps.classifierEcho;
@@ -48,12 +51,12 @@
           initialMode = false;
         }
         if (!state.classifiers.includes(state.classifier)) {
-          throw new Error('设备不再支持已选分类器，请选择可用分类器');
+          throw new Error(t('设备不再支持已选分类器，请选择可用分类器', 'The selected classifier is unavailable. Select an available classifier.'));
         }
         if (!state.face) state.camera = 'board-left';
         else if (!state.board) state.camera = 'face-front';
-        view.status(caps.visualization ? '设备就绪 · 标注图来自同一次 SDK 识别' : '设备就绪 · 当前设备未提供图像预览');
-      } catch (error) { if (current === epoch) fail(error, '能力检查失败'); }
+        view.status(caps.visualization ? t('设备就绪 · 标注图来自同一次 SDK 识别', 'Ready · Preview and results share the same SDK observation.') : t('设备就绪 · 当前设备未提供图像预览', 'Ready · Device preview unavailable.'));
+      } catch (error) { if (current === epoch) fail(error, t('能力检查失败', 'Capability check failed')); }
       finally { state.busy = false; render(); if (exitRequested) await back(); }
     }
     // 一页只连接一次；连接失败不会自行回退到模拟设备。
@@ -61,11 +64,11 @@
       if (connection) return connection;
       connection = Promise.resolve().then(() => options.connect(callbacks || {})).then(async value => {
         sdk = value; state.connected = true; await refresh();
-      }).catch(error => { fail(error, '设备连接失败'); render(); });
+      }).catch(error => { fail(error, t('设备连接失败', 'Device connection failed')); render(); });
       return connection;
     }
     async function preview(result, current, raw) {
-      if (!result.previewAvailable) throw new Error('设备未返回请求的同帧标注快照');
+      if (!result.previewAvailable) throw new Error(t('设备未返回请求的同帧标注快照', 'The device did not return the same-frame annotated snapshot.'));
       const params = {observationId:result.observationId};
       if (raw) params.mode = 'input-jpeg';
       if (state.previewMaxDimension) params.maxDimension = state.previewMaxDimension;
@@ -81,30 +84,30 @@
       const start = clock();
       const classifier = state.classifier;
       const include = !!includeVisualization && state.visualization;
-      const progress = (state.camera === 'face-front' ? 'Face' : '棋盘') + ' · ' + G.classifierNames[classifier] + ' · 识别中';
+      const progress = (state.camera === 'face-front' ? 'Face' : t('棋盘', 'Board')) + ' · ' + classifierName(classifier) + t(' · 识别中', ' · Recognizing');
       view.status(progress); render();
       try {
         const params = {camera:state.camera};
         if (state.sourceExplicit) params.imageSource = state.camera === 'board-left' ? state.boardSource : 'raw';
-        if (state.imageSources[state.camera].indexOf(state.camera === 'board-left' ? state.boardSource : 'raw') < 0) throw new Error('设备不支持所选图像模式');
+        if (state.imageSources[state.camera].indexOf(state.camera === 'board-left' ? state.boardSource : 'raw') < 0) throw new Error(t('设备不支持所选图像模式', 'Image mode unavailable'));
         if (classifier !== 'rps') params.classifier = classifier;
         if (state.visualization) params.includeVisualization = state.inputPreview ? false : include;
         if (state.inputPreview && include) params.includeInputPreview = true;
         const value = await sdk.invoke('vision.recognizeGestures', params);
         const result = G.result(value, classifier, state.classifierEcho, params.imageSource);
-        if (result.camera !== params.camera) throw new Error('识别结果与所选相机不一致');
+        if (result.camera !== params.camera) throw new Error(t('识别结果与所选相机不一致', 'Recognition used a different camera'));
         if (current !== epoch || !state.active) return;
         if (include) await preview(result, current, state.inputPreview);
         if (current !== epoch || !state.active) return;
         view.result(result, clock() - start, false);
         if (!releaseRequested) {
-          const summary = result.hands.length ? '识别完成 · ' + result.hands.length + ' 只手' : '识别完成 · 本帧未检测到手';
+          const summary = result.hands.length ? t('识别完成 · ', 'Complete · ') + result.hands.length + t(' 只手', ' hands') : t('识别完成 · 本帧未检测到手', 'Complete · No hands detected');
           view.status(state.continuous ? progress : summary);
         }
       } catch (error) {
         if (current === epoch) {
           pendingCamera = null; pendingClassifier = null; pendingSource = null; resumeAfterSwitch = false; releaseRequested = state.releaseCamera;
-          fail(error, '识别或标注图获取失败');
+          fail(error, t('识别或标注图获取失败', 'Recognition or preview request failed'));
         }
       }
       finally {
@@ -127,7 +130,7 @@
       try {
         if (state.releaseCamera) {
           const result = await sdk.invoke('vision.releaseGestureCamera', {});
-          if (!result || result.released !== true) throw new Error('相机会话释放未确认');
+          if (!result || result.released !== true) throw new Error(t('相机会话释放未确认', 'Camera session release is unconfirmed'));
         }
         releaseRequested = false;
         const target = pendingCamera;
@@ -144,11 +147,11 @@
         state.busy = false; state.switching = false; render();
         if (exitRequested) { await back(); return; }
         if (target && resume && state.ready && state.active) return continuous();
-        if (state.ready) view.status(target ? '已选择 ' + G.classifierNames[state.classifier] + ' · 按相机按钮开始' : '已停止 · 相机会话已释放');
+        if (state.ready) view.status(target ? t('已选择 ', 'Selected ') + classifierName(state.classifier) + t(' · 按相机按钮开始', ' · Select a camera to start') : t('已停止 · 相机会话已释放', 'Stopped · Camera session released'));
       } catch (error) {
         pendingCamera = null; pendingClassifier = null; pendingSource = null; resumeAfterSwitch = false; releaseRequested = false;
         state.busy = false; state.switching = false;
-        fail(error, '释放相机失败'); render();
+        fail(error, t('释放相机失败', 'Could not release the camera')); render();
       }
     }
     async function toggle(camera) {
@@ -161,7 +164,7 @@
         pendingCamera = camera === selected ? null : camera;
         resumeAfterSwitch = !!pendingCamera;
         stop(); releaseRequested = true;
-        view.status(pendingCamera ? '正在切换 · 等待当前帧与预览完成' : '正在停止 · 等待当前帧完成');
+        view.status(pendingCamera ? t('正在切换 · 等待当前帧与预览完成', 'Switching · Waiting for current frame and preview') : t('正在停止 · 等待当前帧完成', 'Stopping · Waiting for current frame'));
         return finishSwitch();
       }
       if (state.demo) { demo(); return; }
@@ -179,7 +182,7 @@
       pendingCamera = state.camera === 'face-front' && !state.face ? 'board-left' : state.camera;
       resumeAfterSwitch = state.continuous;
       stop(); releaseRequested = true; state.switching = true;
-      view.status('正在切换到 ' + G.classifierNames[classifier] + ' · 等待当前帧和预览完成'); render();
+      view.status(t('正在切换到 ', 'Switching to ') + classifierName(classifier) + t(' · 等待当前帧和预览完成', ' · Waiting for current frame and preview')); render();
       return finishSwitch();
     }
     // 图像模式与相机共用串行释放队列；在途旧帧失效，停止态只选择不采集。
@@ -191,21 +194,21 @@
       ++epoch;
       if (view.cancelImage) view.cancelImage();
       stop(); releaseRequested = true; state.switching = true;
-      view.status('正在切换识别图像 · 等待当前帧释放'); render();
+      view.status(t('正在切换识别图像 · 等待当前帧释放', 'Switching input image · Waiting for current frame release')); render();
       return finishSwitch();
     }
     function demo() {
       if (state.busy || !state.active) return;
       stop(); ++epoch; state.demo = true; view.clear();
       view.result(G.demo(demoIndex++), 0, true);
-      view.status('演示数据 · 非真实识别 · 再次点击切换示例手势'); render();
+      view.status(t('演示数据 · 非真实识别 · 再次点击切换示例手势', 'Demo data · no live recognition · Select again for another gesture')); render();
     }
     function lifecycle(value) {
       if (['background','stopping','stopped','shutdown','hidden'].indexOf(value) >= 0) {
         ++epoch; state.active = false; state.ready = false; state.demo = false;
         if (view.cancelImage) view.cancelImage();
         pendingCamera = null; pendingClassifier = null; pendingSource = null; resumeAfterSwitch = false; releaseRequested = true;
-        stop(); finishSwitch(); view.status('页面已暂停 · 返回后按开始继续');
+        stop(); finishSwitch(); view.status(t('页面已暂停 · 返回后按开始继续', 'App paused · Select Start when you return'));
       } else if (value === 'foreground' || value === 'visible') {
         state.active = true;
       }
@@ -213,15 +216,15 @@
     }
     async function back() {
       stop(); pendingCamera = null; pendingClassifier = null; pendingSource = null; resumeAfterSwitch = false;
-      if (state.busy) { exitRequested = true; view.status('正在返回桌面 · 等待当前帧完成'); return; }
+      if (state.busy) { exitRequested = true; view.status(t('正在返回桌面 · 等待当前帧完成', 'Returning to Launcher · Waiting for current frame')); return; }
       if (state.releaseCamera && state.active) {
         exitRequested = true; releaseRequested = true; state.active = false;
         await finishSwitch(); return;
       }
       exitRequested = false; ++epoch; state.active = false; state.ready = false; render();
       try {
-        if (!sdk || !(await sdk.navigation.showLauncher())) view.status('请使用设备返回键退出，或关闭当前浏览器页面');
-      } catch (error) { view.status('返回桌面失败：' + error.message, true); }
+        if (!sdk || !(await sdk.navigation.showLauncher())) view.status(t('请使用设备返回键退出，或关闭当前浏览器页面', 'Use the device Back key to exit, or close this browser page.'));
+      } catch (error) { view.status(t('返回桌面失败：', 'Could not return to Launcher: ') + error.message, true); }
     }
     render();
     return {connect,refresh,recognize,continuous,toggle,selectClassifier,selectSource,stop,demo,lifecycle,back,state};
@@ -261,7 +264,11 @@
   }
   function bootstrap(root) {
     const view = root.GestureView.create();
-    const app = create({view,connect:options => AppLifecycle.connect(options),visualize:() => true,rawPreview:true});
+    const i18n = root.R4I18n;
+    i18n.mount({onChange: view.relabel});
+    const app = create({view, connect: options => AppLifecycle.connect(options), visualize: () => true,
+      rawPreview: true, translate: i18n.text, classifierName: root.GestureView.classifierName,
+      bindLanguage: i18n.bindDevice});
     [['classifier-rps','rps'],['classifier-17','17'],['classifier-chinese-number','chinese-number']].forEach(item => {
       view.el[item[0]].onclick = () => app.selectClassifier(item[1]);
     });

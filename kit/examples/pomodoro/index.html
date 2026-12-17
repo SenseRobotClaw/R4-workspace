@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-r4-language="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,7 +10,7 @@
 </head>
 <body>
   <main class="shell">
-    <section class="clock-panel" aria-label="倒计时表盘">
+    <section class="clock-panel" id="clock-panel" aria-label="倒计时表盘">
         <svg id="dial" class="clock" viewBox="0 0 400 400" width="520" height="520" role="img"
              aria-label="倒计时与剩余进度">
           <circle class="clock-bezel" cx="200" cy="200" r="188"></circle>
@@ -30,7 +30,14 @@
         </svg>
     </section>
     <section class="control-panel">
-      <header><h1>番茄钟</h1><p class="lede">选好时长，专注这一段。</p></header>
+      <header>
+        <div class="heading">
+          <h1 id="title">番茄钟</h1>
+          <button id="language" type="button" lang="en">English</button>
+        </div>
+        <p id="intro" class="lede">选好时长，专注这一段。</p>
+        <p id="language-status" role="status" hidden></p>
+      </header>
       <div class="readout">
         <time id="clock" aria-label="剩余时间">25:00</time>
         <p id="status" role="status">准备开始</p>
@@ -47,6 +54,7 @@
   <script src="./app-lifecycle.js"></script>
   <script src="./timer.js"></script>
   <script src="./controls.js"></script>
+  <script src="./messages.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

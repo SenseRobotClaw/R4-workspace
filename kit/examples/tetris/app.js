@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  const i18n = window.R4I18n;
+  const t = i18n.text;
   const dropMs = 800;
   const page = AppLifecycle.page();
   const game = new TetrisGame(10, 20);
@@ -24,19 +26,22 @@
     piece.matrix.forEach((row, y) => row.forEach((filled, x) => {
       if (filled) cell(piece.x + x, piece.y + y, piece.type);
     }));
+    document.getElementById('language').hidden = game.phase === 'running';
+    document.querySelector('.language-hint').hidden = game.phase === 'running';
     status.dataset.state = game.phase;
     document.getElementById('key-hint').textContent = {
-      ready:'OK / Enter 开始 · ← → 移动 · ↑ 旋转 · ↓ 下落',
-      running:'← → 移动 · ↑ 旋转 · ↓ 下落 · OK / Back 暂停',
-      paused:'已暂停 · OK / Enter 继续 · 点击重开可开始新局',
-      gameover:'本局结束 · OK / Enter 再来一局'
+      ready:t('OK / Enter 开始 · ← → 移动 · ↑ 旋转 · ↓ 下落', 'OK / Enter: Start · ↑ Language'),
+      running:t('← → 移动 · ↑ 旋转 · ↓ 下落 · OK / Back 暂停', '← → Move · ↑ Rotate · ↓ Drop · OK / Back: Pause'),
+      paused:t('已暂停 · OK / Enter 继续 · 点击重开可开始新局', 'Paused · OK / Enter: Resume · ↑ Language'),
+      gameover:t('本局结束 · OK / Enter 再来一局', 'Game over · OK / Enter: Play again · ↑ Language')
     }[game.phase];
-    status.textContent = {ready:'准备开始', running:'进行中', paused:'已暂停', gameover:'本局结束'}[game.phase];
-    toggle.textContent = {ready:'开始', running:'暂停', paused:'继续', gameover:'再来一局'}[game.phase];
+    status.textContent = {ready:t('准备开始', 'Ready to start'), running:t('进行中', 'Playing'), paused:t('已暂停', 'Paused'), gameover:t('本局结束', 'Game over')}[game.phase];
+    toggle.textContent = {ready:t('开始', 'Start'), running:t('暂停', 'Pause'), paused:t('继续', 'Resume'), gameover:t('再来一局', 'Play again')}[game.phase];
     document.getElementById('lines').textContent = String(game.lines);
   }
 
   function key(name) {
+    if (game.phase !== 'running' && i18n.handleKey(name, toggle)) return true;
     if (name === 'Enter') game.toggle();
     else if (name === 'Back' || name === 'Escape') game.pause();
     else {
@@ -65,10 +70,11 @@
     if (!context.foreground) {game.pause(); render();}
   });
   page.interval(() => {if (game.step()) render();}, dropMs);
-  render();
+  i18n.mount({onChange: render});
   toggle.focus();
   if ((window.qt && window.qt.webChannelTransport) || window.parent !== window) {
     AppLifecycle.connect({lifecycle: page, onKey: key})
-      .catch(() => {document.getElementById('input-status').textContent = '设备按键未连接';});
+      .then(i18n.bindDevice)
+      .catch(() => i18n.set(document.getElementById('input-status'), '设备按键未连接', 'Device keys disconnected'));
   }
 }());

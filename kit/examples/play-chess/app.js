@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var C = window.ChessCore;
+  var i18n = window.R4I18n;
+  var t = i18n.text;
   var device = null;
   var mock = null;
   var timer = null;
@@ -13,8 +15,8 @@
   var domEnabled = !window.qt;
   var local = ['127.0.0.1', 'localhost', '[::1]'].indexOf(window.location.hostname) >= 0;
   var lastAudit = '';
-  var ui = {catalog: [], config: null, loading: true, connection: '连接中', failed: false,
-    message: '正在读取设备能力…', allowMock: local && !window.qt, recovery: null, device: null};
+  var ui = {catalog: [], config: null, loading: true, connection: t('连接中', 'Connecting'), failed: false,
+    message: t('正在读取设备能力…', 'Reading device capabilities…'), allowMock: local && !window.qt, recovery: null, device: null};
   var controller = new ChessController(null, render);
   var view = new ChessView(document.getElementById('app'), dispatch);
 
@@ -58,19 +60,20 @@
       ui.catalog = await device.initialize();
       controller = new ChessController(device, render);
       ui.recovery = await device.load();
+      if (!mock) void i18n.bindDevice(sdk);
       if (ui.recovery && (ui.recovery.schemaVersion !== 1 || !ui.recovery.config || ui.recovery.result)) ui.recovery = null;
-      ui.connection = mock ? '浏览器 Mock · 无真实规则 / 设备' : device.runtimeMode === 'mock' ? 'Runtime Mock' : '设备已连接';
-      ui.message = device.missing.length ? '设备缺少必要能力：' + device.missing.join('、') : '请选择棋种，开始设置对局。';
+      ui.connection = mock ? t('浏览器 Mock · 无真实规则 / 设备', 'Browser mock · No real rules or hardware') : device.runtimeMode === 'mock' ? 'Runtime Mock' : t('设备已连接', 'Device connected');
+      ui.message = device.missing.length ? t('设备缺少必要能力：', 'Required capabilities unavailable: ') + device.missing.join('、') : t('请选择棋种，开始设置对局。', 'Choose a game to start.');
     } catch (error) {
-      ui.connection = '设备未就绪';
-      ui.message = (error.code || 'UNAVAILABLE') + ' · ' + (error.message || '无法连接设备');
+      ui.connection = t('设备未就绪', 'Device unavailable');
+      ui.message = (error.code || 'UNAVAILABLE') + ' · ' + (error.message || t('无法连接设备', 'Could not connect to the robot'));
       ui.failed = true;
     } finally { ui.loading = false; render(); }
   }
   function chooseGame(id) {
     if (ui.loading) return;
     var entry = ui.catalog.find(function (item) { return item.spec.id === id; });
-    if (!entry || !entry.available) { ui.homeError = entry ? entry.reason : ui.message || '设备能力尚未就绪'; render(); return; }
+    if (!entry || !entry.available) { ui.homeError = entry ? entry.reason : ui.message || t('设备能力尚未就绪', 'Device capabilities are not ready'); render(); return; }
     ui.homeError = '';
     ui.config = {game: id, profile: C.clone(entry.profiles[0]), level: entry.levels[0], humanSide: entry.spec.sides[0]};
     // 上局配置继续保存并按棋种复用，首页不再显示恢复提示横幅。
@@ -163,7 +166,7 @@
       if (accepted) homeRequested = false;
     } catch (error) {
       homeRequested = false;
-      controller.state.message = '返回桌面失败：' + (error.code || 'INTERNAL');
+      controller.state.message = t('返回桌面失败：', 'Could not return to Launcher: ') + (error.code || 'INTERNAL');
       // 清理失败仍必须尝试导航，Runtime 可根据在途/未知状态拒绝。
       try { accepted = await device.sdk.navigation.showLauncher(); } catch (_) {}
       if (!accepted) controller.resume();
@@ -187,12 +190,16 @@
         AppLifecycle.page().timeout(function () { dispatch('exit'); }, 500);
       } else {
         ui.exitPending = false;
-        if (!done) controller.state.error = {code: 'EXIT_FAILED', message: controller.state.message || '退出失败，请重试退出', retry: false};
+        if (!done) controller.state.error = {code: 'EXIT_FAILED', message: controller.state.message || t('退出失败，请重试退出', 'Exit failed. Try again.'), retry: false};
       }
     } finally { ui.exiting = false; render(); }
   }
   async function action(actionName) {
     var s = controller.state;
+    if (actionName === 'language' && s.page === 'games' && !s.busy) {
+      i18n.switchLanguage();
+      return;
+    }
     var parts = actionName.split(':');
     if (parts[0] === 'game') { chooseGame(parts[1]); return; }
     if (parts[0] === 'profile' && s.page === 'go-size') {
@@ -309,14 +316,14 @@
   AppLifecycle.page().listen.bind(null, document)('visibilitychange', function () { onLifecycle(document.hidden ? 'background' : 'active'); });
   AppLifecycle.page().listen.bind(null, window)('pagehide', function () { onLifecycle('shutdown'); });
   view.preloadAssets().then(function () {
-    render();
+    i18n.mount({onChange: render});
     startPulse();
     return initialize(ui.allowMock && /(?:^|[?&])mock=1(?:&|$)/.test(window.location.search));
   }).catch(function (error) {
     ui.loading = false;
     ui.failed = true;
-    ui.connection = '界面资源未就绪';
-    ui.message = error.message || '界面图片加载失败';
+    ui.connection = t('界面资源未就绪', 'UI assets unavailable');
+    ui.message = error.message || t('界面图片加载失败', 'Could not load UI images');
     render();
   });
 }());

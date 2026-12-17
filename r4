@@ -1,8 +1,30 @@
 #!/bin/sh
 set -eu
 root="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+case "${1:-}" in
+    --lang)
+        if [ "$#" -lt 2 ]; then
+            printf '%s\n' 'Usage: ./r4 --lang {en,zh-CN} COMMAND' >&2
+            exit 2
+        fi
+        R4_LANG="$2"
+        shift 2
+        ;;
+    --lang=*)
+        R4_LANG="${1#--lang=}"
+        shift
+        ;;
+esac
+export R4_LANG="${R4_LANG:-zh-CN}"
+case "$R4_LANG" in
+    en|zh-CN) ;;
+    *) printf '%s\n' 'Language must be en or zh-CN / 语言须为 en 或 zh-CN' >&2; exit 2 ;;
+esac
 if ! command -v uv >/dev/null 2>&1; then
-    printf '%s\n' '缺少 uv，请先按 .agents/skills/setup/SKILL.md 准备主机环境。' >&2
+    case "$R4_LANG" in
+        en) printf '%s\n' 'uv is required. See the English Quickstart in kit/docs/getting-started/quickstart-en.md.' >&2 ;;
+        zh-CN) printf '%s\n' '缺少 uv，请先按 .agents/skills/setup/SKILL.md 准备主机环境。' >&2 ;;
+    esac
     exit 1
 fi
 if [ "${1:-}" = platform ]; then

@@ -24,7 +24,9 @@ CAPABILITY_CARDS = [
 ]
 LINK_DOCUMENTS = [
     ROOT / "README.md",
+    ROOT / "README.zh-CN.md",
     ROOT / "CONTRIBUTING.md",
+    ROOT / "CONTRIBUTING.en.md",
     ROOT / ".agents/skills/README.md",
     ROOT / "AGENTS.md",
     KIT / "README.md",
@@ -82,6 +84,30 @@ class DocumentationLinksTest(unittest.TestCase):
         workspace_index = ROOT / "docs/README.md"
         self.assertIn(workspace_index, {target for _, target in local_links(ROOT / "README.md")})
         self.assertIn(docs / "README.md", {target for _, target in local_links(workspace_index)})
+
+    def test_language_entry_points(self):
+        pairs = [
+            (ROOT / "README.md", ROOT / "README.zh-CN.md"),
+            (ROOT / "CONTRIBUTING.md", ROOT / "CONTRIBUTING.en.md"),
+            (KIT / "docs/README.md", KIT / "docs/en/README.md"),
+            (KIT / "docs/getting-started/README.md", KIT / "docs/getting-started/quickstart-en.md"),
+        ]
+        for left, right in pairs:
+            self.assertIn(right, {target for _, target in local_links(left)})
+            self.assertIn(left, {target for _, target in local_links(right)})
+
+        for page, other, locale in (
+            ("START-HERE.html", "START-HERE.en.html", "zh-CN"),
+            ("START-HERE.en.html", "START-HERE.html", "en"),
+        ):
+            html = (ROOT / page).read_text(encoding="utf-8")
+            self.assertIn(f'<html lang="{locale}">', html)
+            links = re.findall(r'href="([^"]+)"', html)
+            self.assertIn(other, links)
+            for link in links:
+                if urlsplit(link).scheme:
+                    continue
+                self.assertTrue((ROOT / link).is_file(), f"{page} -> {link}")
 
     def test_task_skill_index_matches_inventory(self):
         skills = ROOT / ".agents/skills"

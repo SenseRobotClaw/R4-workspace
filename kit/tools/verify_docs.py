@@ -14,6 +14,8 @@ import subprocess
 import tarfile
 from urllib.parse import unquote, urlsplit
 
+from cli_locale import tr
+
 
 # These are technical abbreviations, not error-code claims. Unknown uppercase
 # inline identifiers remain errors; register error names in the applicable reference.
@@ -75,13 +77,13 @@ def run_tests(source):
     if not tests:
         return 0
     node = shutil.which("node")
-    require(node, "需要 Node 执行文档声明的 App 回归")
+    require(node, tr("需要 Node 执行文档声明的 App 回归", "Node.js is required to run the App tests"))
     result = subprocess.run([node, "--test", "--test-reporter=tap",
                              *[str(path.relative_to(source)) for path in tests]],
                             cwd=source, capture_output=True, text=True, timeout=180)
-    require(result.returncode == 0, "App 回归失败：\n" + (result.stdout + result.stderr)[-6000:])
+    require(result.returncode == 0, tr("App 回归失败：\n", "App tests failed:\n") + (result.stdout + result.stderr)[-6000:])
     total = re.search(r"^# tests (\d+)\s*$", result.stdout, re.MULTILINE)
-    require(total, "Node 未返回可核对的 TAP tests 总数")
+    require(total, tr("Node 未返回可核对的 TAP tests 总数", "Node did not return a TAP test count"))
     return int(total.group(1))
 
 

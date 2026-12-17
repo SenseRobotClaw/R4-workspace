@@ -1,30 +1,34 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-r4-language="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>单帧目标检测</title>
+  <title data-r4-en="Single-frame object detection">单帧目标检测</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="icon" href="./favicon.svg">
 </head>
 <body>
   <main class="shell">
-    <section class="preview-panel" aria-label="目标检测画面">
+    <section class="preview-panel" aria-label="目标检测画面" data-r4-en-label="Detection view">
       <div class="preview-stage">
-        <div class="empty-state" aria-hidden="true"><span class="camera-icon">◎</span><p>等待检测画面</p><small>按 OK 查看目标与标注</small></div>
-        <img id="image" alt="同一次观察的目标检测框" hidden>
+        <div class="empty-state" aria-hidden="true"><span class="camera-icon">◎</span><p data-r4-en="Waiting for a frame">等待检测画面</p><small data-r4-en="Press OK to see detected objects">按 OK 查看目标与标注</small></div>
+        <img id="image" alt="同一次观察的目标检测框" data-r4-en-alt="Detection boxes from the same observation" hidden>
       </div>
     </section>
-    <section class="control-panel" aria-label="检测操作与结果">
-      <header><p id="mode" class="eyebrow"></p><h1>单帧目标检测</h1><p class="lede">看见目标，查看识别结果。</p></header>
-      <button id="run" type="button">检测一次</button>
-      <div class="readout"><p class="label">当前状态</p><p id="status" role="status">按 OK 开始</p></div>
-      <div class="result-panel"><h2>检测目标</h2><ul id="results" aria-label="目标名称与置信度" tabindex="0"></ul></div>
+    <section class="control-panel" aria-label="检测操作与结果" data-r4-en-label="Detection controls and results">
+      <header><p id="mode" class="eyebrow"></p><h1 data-r4-en="Single-frame object detection">单帧目标检测</h1><p class="lede" data-r4-en="Read a frame and inspect the results.">看见目标，查看识别结果。</p></header>
+      <button id="run" type="button" data-r4-en="Detect once">检测一次</button>
+      <button id="language" type="button" lang="en">English</button>
+      <p id="language-status" role="status" hidden></p>
+      <p class="language-hint" data-r4-en="↑ Language · ↓ Back">↑ 语言 · ↓ 返回</p>
+      <div class="readout"><p class="label" data-r4-en="Status">当前状态</p><p id="status" role="status" data-r4-en="Press OK to start">按 OK 开始</p></div>
+      <div class="result-panel"><h2 data-r4-en="Detected objects">检测目标</h2><ul id="results" aria-label="目标名称与置信度" data-r4-en-label="Object names and confidence" tabindex="0"></ul></div>
     </section>
   </main>
-  <footer class="key-hint"><kbd>OK</kbd> / Enter 检测一次 · 画面与目标来自同一帧</footer>
+  <footer class="key-hint"><kbd>OK</kbd><span data-r4-en=" / Enter: Detect once · All results use the same frame"> / Enter 检测一次 · 画面与目标来自同一帧</span></footer>
   <script src="./sdk.js"></script>
   <script src="./app-lifecycle.js"></script>
+  <script src="./app-i18n.js"></script>
   <script src="./observe.js"></script>
   <script src="./app.js"></script>
 </body>

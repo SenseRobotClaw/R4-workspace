@@ -250,7 +250,7 @@ test('启动入口启用有序 Home 回调', async () => {
   let options;
   const view = {el:{continuous:{},'image-source':{},'classifier-rps':{},'classifier-17':{},'classifier-chinese-number':{},'face-continuous':{focus:()=>{}},empty:{textContent:''}},clear:()=>{},render:()=>{}};
   const context = {Gestures:G,GestureView:{create:()=>view},location:{search:''},document:{},
-    setTimeout,clearTimeout,AppLifecycle:{page:()=>({listen:()=>{}}),connect:value=>{options=value;return new Promise(()=>{});}}};
+    R4I18n:{mount:()=>{},text:zh=>zh},setTimeout,clearTimeout,AppLifecycle:{page:()=>({listen:()=>{}}),connect:value=>{options=value;return new Promise(()=>{});}}};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../app.js'),'utf8'),context);
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(options.orderlyHome,true);
